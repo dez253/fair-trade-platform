@@ -1,24 +1,28 @@
-# Django core
-Django>=5.1,<6.0
+# Digital Platform for Fair Trade and Farmer Cooperative Support in Uganda
+# Verified on Python 3.14.4 (Ubuntu 26.04 / WSL2) — versions pinned after
+# successful installation and import testing.
+
+# Django core (LTS)
+Django==5.2.19
 
 # PostgreSQL adapter
-psycopg[binary]>=3.2
+psycopg[binary]==3.3.9
 
 # Image processing (produce images, profile pictures)
-Pillow>=11.0
+Pillow==13.0.0
 
-# Machine learning and data (Modules 5 and 6)
-pandas>=2.2
-scikit-learn>=1.5
+# Machine learning and data (Modules 5 and 6: price records and prediction)
+pandas==3.1.1
+scikit-learn==1.9.1
 
-# QR codes (Module 8)
-qrcode>=8.0
+# QR codes (Module 8: produce traceability)
+qrcode==8.2
 
 # PDF contracts and reports (Modules 10 and 16)
-reportlab>=4.2
+reportlab==5.1.0
 
 # Production server
-gunicorn>=23.0
+gunicorn==27.0.1
 
-# WhiteNoise for serving static files in production
-whitenoise>=6.8
+# Serve static files efficiently in production
+whitenoise==6.12.0
