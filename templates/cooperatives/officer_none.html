@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}No Cooperative Assigned — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="ft-empty-state p-5 text-center">
+        <i class="bi bi-building-x fs-1 text-warning"></i>
+        <h1 class="h4 fw-bold mt-3">No cooperative assigned</h1>
+        <p class="text-muted">
+          Your officer account is not yet linked to a cooperative.
+          A platform administrator must assign you to a cooperative before
+          you can manage members or approve listings.
+        </p>
+        <div class="d-flex gap-2 justify-content-center">
+          <a href="{% url 'accounts:redirect_by_role' %}" class="btn btn-success">Back to dashboard</a>
+          <a href="{% url 'cooperatives:list' %}" class="btn btn-outline-secondary">View cooperatives</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

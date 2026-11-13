@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Join a Cooperative — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-person-plus me-2 text-success"></i>Join a Cooperative</h1>
+    <p class="text-muted mb-0">
+      Send a membership request — cooperative officers will review it.
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="ft-card p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_cooperative">
+              Cooperative <span class="text-danger">*</span>
+            </label>
+            {{ form.cooperative }}
+            {% for error in form.cooperative.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-semibold" for="id_message">Message (optional)</label>
+            {{ form.message }}
+            <div class="form-text">Tell the officers why you want to join.</div>
+            {% for error in form.message.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success fw-semibold">
+              <i class="bi bi-send me-1"></i>Send request
+            </button>
+            <a href="{% url 'cooperatives:list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="alert alert-info small mt-3">
+        <i class="bi bi-info-circle me-1"></i>
+        You can belong to <strong>one cooperative at a time</strong>. Your request status
+        appears on your farmer profile.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

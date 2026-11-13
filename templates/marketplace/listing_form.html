@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{% if creating %}New Listing{% else %}Edit Listing{% endif %} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1">
+      <i class="bi bi-{% if creating %}plus-circle{% else %}pencil{% endif %} me-2 text-success"></i>
+      {% if creating %}List Your Produce{% else %}Edit Listing{% endif %}
+    </h1>
+    <p class="text-muted mb-0">
+      {% if creating %}
+        Your listing will be reviewed by your cooperative officer before going live.
+      {% else %}
+        Editing sends the listing back for officer review.
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="ft-card p-4">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+          <div class="row g-3">
+            {% for field in form %}
+              <div class="{% if field.name == 'description' or field.name == 'image' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <hr>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success fw-semibold">
+              <i class="bi bi-{% if creating %}send{% else %}check-lg{% endif %} me-1"></i>
+              {% if creating %}Submit for approval{% else %}Save & resubmit{% endif %}
+            </button>
+            <a href="{% url 'marketplace:my_listings' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Guidance -->
+    <div class="col-lg-4">
+      <div class="ft-card p-4 mb-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">How approval works</h2>
+        <ol class="small ps-3 mb-0">
+          <li class="mb-2">You submit the listing — it starts as <strong>Pending</strong>.</li>
+          <li class="mb-2">Your cooperative officer reviews it.</li>
+          <li class="mb-2">If approved it goes <strong>Live</strong> in the marketplace; if rejected you'll see the officer's notes.</li>
+          <li>Mark it <strong>Sold</strong> or <strong>Withdraw</strong> it any time.</li>
+        </ol>
+      </div>
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Pricing tips</h2>
+        <ul class="small text-muted mb-0 ps-3">
+          <li class="mb-2">Prices are per unit in Uganda Shillings (UGX).</li>
+          <li class="mb-2">Check the Market Prices section for recent recorded prices before setting yours.</li>
+          <li>Be realistic — fair prices attract buyers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

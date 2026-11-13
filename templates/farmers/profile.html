@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Farmer Profile — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-person-rolodex me-2 text-success"></i>Farmer Profile</h1>
+    <p class="text-muted mb-0">
+      Your profile helps buyers and cooperatives find you. Contact details are never shown publicly.
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Profile form -->
+    <div class="col-lg-7">
+      <div class="ft-card p-4">
+        <h2 class="h5 fw-bold mb-4">Farm details</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+          <div class="row g-3">
+            {% for field in form %}
+              <div class="{% if field.name == 'primary_commodities' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                  <div class="form-text">{{ field.help_text }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <hr>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success fw-semibold">
+              <i class="bi bi-check-lg me-1"></i>Save profile
+            </button>
+            <a href="{% url 'accounts:redirect_by_role' %}" class="btn btn-outline-secondary">Back to dashboard</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Memberships -->
+    <div class="col-lg-5">
+      <div class="ft-card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5 fw-bold mb-0">Cooperative membership</h2>
+          <a href="{% url 'cooperatives:join' %}" class="btn btn-sm btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Join
+          </a>
+        </div>
+
+        {% if memberships %}
+          <div class="list-group list-group-flush">
+            {% for m in memberships %}
+              <div class="list-group-item px-0 py-3">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <a href="{% url 'cooperatives:detail' m.cooperative.pk %}" class="fw-semibold text-decoration-none">
+                      {{ m.cooperative.name }}
+                    </a>
+                    <div class="small text-muted">
+                      Requested {{ m.requested_at|date:"d/m/Y" }}
+                      {% if m.decided_at %} · Decided {{ m.decided_at|date:"d/m/Y" }}{% endif %}
+                    </div>
+                    {% if m.notes %}
+                      <div class="small text-muted fst-italic mt-1">“{{ m.notes|truncatechars:80 }}”</div>
+                    {% endif %}
+                  </div>
+                  {% if m.status == "ACTIVE" %}
+                    <span class="badge text-bg-success">Active</span>
+                  {% elif m.status == "PENDING" %}
+                    <span class="badge text-bg-warning text-dark">Pending</span>
+                  {% else %}
+                    <span class="badge text-bg-secondary">Rejected</span>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted small mb-0">
+            You have not requested to join any cooperative yet.
+            Joining a cooperative is required before you can list produce.
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="ft-card p-4">
+        <h2 class="h5 fw-bold mb-3">Next steps</h2>
+        <ul class="list-unstyled small mb-0">
+          <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Complete your farm details</li>
+          <li class="mb-2">
+            {% if farmer.has_cooperative %}
+              <i class="bi bi-check-circle-fill text-success me-2"></i>Approved cooperative member
+            {% else %}
+              <i class="bi bi-circle text-muted me-2"></i>Get approved by a cooperative
+            {% endif %}
+          </li>
+          <li>
+            <a href="{% url 'marketplace:listing_create' %}" class="text-decoration-none">
+              <i class="bi bi-arrow-right-circle me-2"></i>List your produce for sale
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

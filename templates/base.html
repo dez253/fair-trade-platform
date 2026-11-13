@@ -26,7 +26,9 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#marketplace">Browse Produce</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'marketplace:browse' %}">Browse Produce</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'cooperatives:list' %}">Cooperatives</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'commodities:list' %}">Commodities</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#prices">Market Prices</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#how-it-works">How It Works</a></li>
           {% if user.is_authenticated %}
@@ -87,7 +89,9 @@
         <div class="col-lg-4">
           <h6 class="fw-bold text-uppercase small">Platform</h6>
           <ul class="list-unstyled small">
-            <li><a href="{% url 'home' %}#marketplace" class="text-decoration-none opacity-75">Browse Produce</a></li>
+            <li><a href="{% url 'marketplace:browse' %}" class="text-decoration-none opacity-75">Browse Produce</a></li>
+            <li><a href="{% url 'cooperatives:list' %}" class="text-decoration-none opacity-75">Cooperatives</a></li>
+            <li><a href="{% url 'commodities:list' %}" class="text-decoration-none opacity-75">Commodities</a></li>
             <li><a href="{% url 'home' %}#prices" class="text-decoration-none opacity-75">Market Prices</a></li>
             <li><a href="{% url 'home' %}#how-it-works" class="text-decoration-none opacity-75">How It Works</a></li>
           </ul>

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{{ listing.commodity.name }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'marketplace:browse' %}">Marketplace</a></li>
+      <li class="breadcrumb-item active">{{ listing.commodity.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <!-- Image + description -->
+    <div class="col-lg-7">
+      {% if listing.image %}
+        <img src="{{ listing.image.url }}" alt="{{ listing.commodity.name }}"
+             class="ft-card w-100 mb-4" style="max-height: 420px; object-fit: cover;">
+      {% else %}
+        <div class="ft-card d-flex align-items-center justify-content-center mb-4 bg-success bg-gradient"
+             style="height: 320px;">
+          <i class="bi bi-flower1 display-1 text-white opacity-50"></i>
+        </div>
+      {% endif %}
+
+      <div class="ft-card p-4">
+        <h2 class="h5 fw-bold mb-3">Description</h2>
+        {% if listing.description %}
+          <p class="mb-0" style="white-space: pre-line;">{{ listing.description }}</p>
+        {% else %}
+          <p class="text-muted mb-0">The farmer has not added a description for this produce.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Price + facts -->
+    <div class="col-lg-5">
+      <div class="ft-card p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <span class="badge text-bg-success mb-2">Grade {{ listing.quality_grade }}</span>
+            <h1 class="h3 fw-bold mb-0">{{ listing.commodity.name }}</h1>
+          </div>
+          {% if listing.is_expired %}
+            <span class="badge text-bg-secondary">Expired</span>
+          {% endif %}
+        </div>
+
+        <div class="fs-2 fw-bold text-success my-3">
+          {{ listing.price_per_unit|floatformat:0 }} UGX
+          <span class="fs-5 fw-normal text-muted">per {{ listing.unit.name|lower }}</span>
+        </div>
+
+        <table class="table table-borderless small mb-0">
+          <tr>
+            <td class="text-muted">Quantity available</td>
+            <td class="text-end fw-semibold">{{ listing.quantity_available|floatformat:2 }} {{ listing.unit.symbol }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Total value</td>
+            <td class="text-end fw-semibold">{{ listing.total_value_ugx|floatformat:0 }} UGX</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Harvest date</td>
+            <td class="text-end fw-semibold">{{ listing.harvest_date|date:"d/m/Y" }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Available until</td>
+            <td class="text-end fw-semibold">{{ listing.available_until|date:"d/m/Y" }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Listed on</td>
+            <td class="text-end fw-semibold">{{ listing.created_at|date:"d/m/Y" }}</td>
+          </tr>
+        </table>
+
+        <div class="alert alert-info small mt-3 mb-0">
+          <i class="bi bi-info-circle me-1"></i>
+          Ordering and payment are arranged through the platform once
+          you contact this listing.
+        </div>
+      </div>
+
+      <!-- Farmer / cooperative provenance -->
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Produce origin</h2>
+        <div class="d-flex align-items-center mb-3">
+          <div class="ft-step-number me-3" style="width:2.75rem;height:2.75rem;">
+            <i class="bi bi-person"></i>
+          </div>
+          <div>
+            <div class="fw-semibold">{{ listing.farmer.public_name }}</div>
+            <div class="small text-muted">
+              {{ listing.farmer.sub_county }}, {{ listing.farmer.district }} District
+              {% if listing.farmer.parish %} · {{ listing.farmer.parish }} Parish{% endif %}
+            </div>
+          </div>
+        </div>
+        {% if listing.cooperative %}
+          <div class="d-flex align-items-center">
+            <div class="ft-step-number me-3" style="width:2.75rem;height:2.75rem;">
+              <i class="bi bi-building"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">{{ listing.cooperative.name }}</div>
+              <div class="small text-muted">Registered cooperative · {{ listing.cooperative.district }}</div>
+            </div>
+          </div>
+        {% else %}
+          <div class="small text-muted">Independent farmer (no cooperative affiliation recorded).</div>
+        {% endif %}
+        <hr>
+        <p class="small text-muted mb-0">
+          <i class="bi bi-shield-check me-1 text-success"></i>
+          Contact details are never shown publicly. Trade happens through
+          the platform's order process.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

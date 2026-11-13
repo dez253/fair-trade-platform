@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cooperative.name }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{% url 'cooperatives:list' %}">Cooperatives</a></li>
+      <li class="breadcrumb-item active">{{ cooperative.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="ft-card p-4 mb-4">
+        <div class="d-flex align-items-start mb-3">
+          <div class="ft-step-number me-3" style="width:3.25rem;height:3.25rem;">
+            <i class="bi bi-building fs-5"></i>
+          </div>
+          <div>
+            <h1 class="h3 fw-bold mb-1">{{ cooperative.name }}</h1>
+            <div class="text-muted small">Registration number: {{ cooperative.registration_number }}</div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div class="border rounded p-3 text-center h-100">
+              <div class="fs-4 fw-bold text-success">{{ member_count }}</div>
+              <div class="small text-muted">Active members</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="border rounded p-3 text-center h-100">
+              <div class="fs-4 fw-bold text-success">{{ officer_count }}</div>
+              <div class="small text-muted">Officer{{ officer_count|pluralize }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="border rounded p-3 text-center h-100">
+              <div class="fs-4 fw-bold text-success">{{ cooperative.listings.count }}</div>
+              <div class="small text-muted">Live listings</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-2">About</h2>
+        {% if cooperative.description %}
+          <p style="white-space: pre-line;">{{ cooperative.description }}</p>
+        {% else %}
+          <p class="text-muted">This cooperative has not added a description yet.</p>
+        {% endif %}
+      </div>
+
+      <!-- Public listings from this cooperative -->
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Produce from this cooperative</h2>
+        {% if public_listings %}
+          <div class="row g-3">
+            {% for listing in public_listings %}
+              <div class="col-md-6 col-xl-4">{% include "marketplace/_listing_card.html" %}</div>
+            {% endfor %}
+          </div>
+          <a href="{% url 'marketplace:browse' %}" class="btn btn-outline-success btn-sm mt-3">
+            Browse all produce <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        {% else %}
+          <p class="text-muted small mb-0">No live listings right now — check back soon.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <div class="ft-card p-4 mb-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Location</h2>
+        <p class="mb-1"><i class="bi bi-geo-alt me-2 text-success"></i>{{ cooperative.district }} District</p>
+        {% if cooperative.sub_county %}
+          <p class="mb-0"><i class="bi bi-pin-map me-2 text-success"></i>{{ cooperative.sub_county }} Sub-county</p>
+        {% endif %}
+        <hr>
+        <p class="small text-muted mb-0">
+          <i class="bi bi-shield-check me-1 text-success"></i>
+          Contact details are shared only with approved members.
+        </p>
+      </div>
+
+      {% if user.is_authenticated and user.role == "FARMER" %}
+        <div class="ft-card p-4">
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Join this cooperative</h2>
+          <p class="small text-muted">
+            Membership requests are reviewed by cooperative officers.
+          </p>
+          <a href="{% url 'cooperatives:join' %}" class="btn btn-success w-100">
+            <i class="bi bi-person-plus me-1"></i>Request to join
+          </a>
+        </div>
+      {% elif not user.is_authenticated %}
+        <div class="ft-card p-4">
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Join this cooperative</h2>
+          <p class="small text-muted">Create a farmer account to request membership.</p>
+          <a href="{% url 'accounts:register' %}" class="btn btn-success w-100">Get started</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

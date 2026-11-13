@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Produce — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-basket me-2 text-success"></i>Browse Produce</h1>
+    <p class="text-muted mb-0">
+      Available produce from verified farmers and cooperatives.
+      All prices in Uganda Shillings (UGX).
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Filters -->
+    <div class="col-lg-3">
+      <div class="ft-card p-4 sticky-lg-top" style="top: 5rem;">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-funnel me-2"></i>Filters
+        </h2>
+        <form method="get" action="{% url 'marketplace:browse' %}">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_q">Search</label>
+            {{ form.q }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_commodity">Commodity</label>
+            {{ form.commodity }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_district">District</label>
+            {{ form.district }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_grade">Quality grade</label>
+            {{ form.grade }}
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-semibold" for="id_price_min">Min UGX</label>
+              {{ form.price_min }}
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold" for="id_price_max">Max UGX</label>
+              {{ form.price_max }}
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="id_sort">Sort by</label>
+            {{ form.sort }}
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success">
+              <i class="bi bi-search me-1"></i>Apply
+            </button>
+            <a href="{% url 'marketplace:browse' %}" class="btn btn-outline-secondary btn-sm">Clear filters</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-muted small">
+          {{ listing_count }} listing{{ listing_count|pluralize }} found
+        </span>
+      </div>
+
+      {% if page_obj.object_list %}
+        <div class="row g-4">
+          {% for listing in page_obj %}
+            <div class="col-md-6 col-xl-4">
+              {% include "marketplace/_listing_card.html" %}
+            </div>
+          {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+          <nav class="mt-4" aria-label="Listing pages">
+            <ul class="pagination justify-content-center">
+              {% if page_obj.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+              {% endif %}
+              {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                  <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ num }}">{{ num }}</a>
+                </li>
+              {% endfor %}
+              {% if page_obj.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="ft-empty-state p-5 text-center">
+          <i class="bi bi-search fs-1 text-success"></i>
+          <h5 class="mt-3 fw-semibold">No listings match your filters</h5>
+          <p class="text-muted mb-3">
+            Try widening your search, or check back soon — farmers add
+            fresh produce regularly.
+          </p>
+          <a href="{% url 'marketplace:browse' %}" class="btn btn-success">Clear all filters</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

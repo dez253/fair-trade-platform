@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Commodities — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1 class="h3 fw-bold mb-1"><i class="bi bi-sliders me-2 text-success"></i>Manage Commodities</h1>
+        <p class="text-muted mb-0">
+          Add or deactivate commodities. Deactivating keeps historical listings intact.
+        </p>
+      </div>
+      <a href="{% url 'commodities:create' %}" class="btn btn-warning fw-semibold">
+        <i class="bi bi-plus-lg me-1"></i>Add commodity
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="ft-card p-4">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr class="small text-muted">
+            <th>Name</th>
+            <th>Category</th>
+            <th>Default unit</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for commodity in commodities %}
+            <tr class="{% if not commodity.is_active %}table-secondary{% endif %}">
+              <td class="fw-semibold">{{ commodity.name }}</td>
+              <td class="small">{{ commodity.get_category_display }}</td>
+              <td class="small">{{ commodity.default_unit }}</td>
+              <td>
+                {% if commodity.is_active %}
+                  <span class="badge text-bg-success">Active</span>
+                {% else %}
+                  <span class="badge text-bg-secondary">Inactive</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'commodities:edit' commodity.pk %}" class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <form method="post" action="{% url 'commodities:toggle' commodity.pk %}" class="d-inline m-0">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm {% if commodity.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                    {% if commodity.is_active %}Deactivate{% else %}Activate{% endif %}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">No commodities yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

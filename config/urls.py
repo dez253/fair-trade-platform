@@ -10,6 +10,10 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", home, name="home"),
     path("accounts/", include("accounts.urls")),
+    path("cooperatives/", include("cooperatives.urls")),
+    path("farmers/", include("farmers.urls")),
+    path("commodities/", include("commodities.urls")),
+    path("marketplace/", include("marketplace.urls")),
 ]
 
 if settings.DEBUG:
