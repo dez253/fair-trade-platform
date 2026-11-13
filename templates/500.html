@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="ft-card p-5 mx-auto" style="max-width: 560px;">
+    <i class="bi bi-server fs-1 text-danger"></i>
+    <h1 class="fw-bold mt-3">500</h1>
+    <p class="text-muted">Something went wrong on our side. Please try again shortly.</p>
+    <a href="{% url 'home' %}" class="btn btn-success">
+      <i class="bi bi-house me-2"></i>Back to Home
+    </a>
+  </div>
+</div>
+{% endblock %}

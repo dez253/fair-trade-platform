@@ -1,0 +1,189 @@
+/* =========================================================
+   FairTradeUG — Design system
+   Agricultural palette: green, white and neutral colours
+   ========================================================= */
+
+:root {
+  --ft-green-900: #14532d;
+  --ft-green-700: #15803d;
+  --ft-green-600: #16a34a;
+  --ft-green-500: #22c55e;
+  --ft-green-100: #dcfce7;
+  --ft-green-50: #f0fdf4;
+  --ft-yellow: #f59e0b;
+  --ft-neutral-50: #f8fafc;
+  --ft-neutral-100: #f1f5f9;
+  --ft-neutral-500: #64748b;
+  --ft-neutral-700: #334155;
+  --ft-neutral-900: #0f172a;
+  --ft-radius: 0.75rem;
+  --ft-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--ft-neutral-50);
+  color: var(--ft-neutral-900);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* ---------- Navbar ---------- */
+.ft-navbar {
+  background: linear-gradient(90deg, var(--ft-green-900), var(--ft-green-700));
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  box-shadow: 0 2px 12px rgba(20, 83, 45, 0.25);
+}
+
+.ft-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.ft-navbar .nav-link:hover,
+.ft-navbar .nav-link:focus {
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+.ft-hero {
+  background:
+    linear-gradient(135deg, rgba(20, 83, 45, 0.94), rgba(21, 128, 61, 0.88)),
+    url("../images/hero-farm.jpg") center/cover no-repeat;
+  color: #fff;
+  padding: 2.5rem 0;
+}
+
+.ft-stat-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--ft-radius);
+  box-shadow: var(--ft-shadow);
+}
+
+/* ---------- Cards ---------- */
+.ft-card {
+  background: #fff;
+  border: 1px solid var(--ft-neutral-100);
+  border-radius: var(--ft-radius);
+  box-shadow: var(--ft-shadow);
+}
+
+/* ---------- Steps ---------- */
+.ft-step-number {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--ft-green-100);
+  color: var(--ft-green-900);
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Empty states ---------- */
+.ft-empty-state {
+  background: var(--ft-green-50);
+  border: 1px dashed var(--ft-green-500);
+  border-radius: var(--ft-radius);
+}
+
+/* ---------- CTA ---------- */
+.ft-cta {
+  background: linear-gradient(90deg, var(--ft-green-700), var(--ft-green-600));
+}
+
+/* ---------- Footer ---------- */
+.ft-footer {
+  background: var(--ft-neutral-900);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2.5rem 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.ft-footer a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ft-footer a:hover {
+  color: var(--ft-yellow);
+}
+
+/* ---------- Status badges ---------- */
+.badge-status {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Data tables ---------- */
+.ft-table thead th {
+  background: var(--ft-green-900);
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: none;
+  white-space: nowrap;
+}
+
+.ft-table tbody tr:hover {
+  background: var(--ft-green-50);
+}
+
+/* ---------- Forms ---------- */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ft-green-600);
+  box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25);
+}
+
+.btn-success {
+  background-color: var(--ft-green-600);
+  border-color: var(--ft-green-600);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--ft-green-700);
+  border-color: var(--ft-green-700);
+}
+
+/* ---------- Loading indicator ---------- */
+.ft-loading {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.ft-loading.is-active {
+  display: flex;
+}
+
+/* ---------- Page headers (dashboards, later phases) ---------- */
+.ft-page-header {
+  background: #fff;
+  border-bottom: 1px solid var(--ft-neutral-100);
+  padding: 1.5rem 0;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 576px) {
+  .ft-hero h1 {
+    font-size: 1.75rem;
+  }
+}

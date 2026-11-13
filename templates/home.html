@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FairTradeUG — Fair Trade & Farmer Cooperative Platform{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="ft-hero">
+  <div class="container py-5">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-6">
+        <span class="badge text-bg-warning mb-3 px-3 py-2">Serving farmer cooperatives in Mukono District</span>
+        <h1 class="display-5 fw-bold text-white mb-3">
+          Fair prices. Transparent trade. Stronger cooperatives.
+        </h1>
+        <p class="lead text-white opacity-90 mb-4">
+          FairTradeUG connects smallholder farmers, cooperatives and buyers on one platform —
+          with transparent produce listings, market price information, contracts, deliveries,
+          payments and dispute resolution, all in Uganda Shillings (UGX).
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#marketplace" class="btn btn-warning btn-lg fw-semibold">
+            <i class="bi bi-basket me-2"></i>Browse Produce
+          </a>
+          <a href="#how-it-works" class="btn btn-outline-light btn-lg">How It Works</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="ft-stat-card text-center p-4 h-100">
+              <div class="fs-2 fw-bold text-success"><i class="bi bi-people-fill"></i></div>
+              <div class="fw-semibold mt-1">Farmers & Cooperatives</div>
+              <p class="small text-muted mb-0">Register, list produce and reach more buyers.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ft-stat-card text-center p-4 h-100">
+              <div class="fs-2 fw-bold text-success"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="fw-semibold mt-1">Market Prices</div>
+              <p class="small text-muted mb-0">Historical records and trend charts per commodity.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ft-stat-card text-center p-4 h-100">
+              <div class="fs-2 fw-bold text-success"><i class="bi bi-upc-scan"></i></div>
+              <div class="fw-semibold mt-1">QR Traceability</div>
+              <p class="small text-muted mb-0">Every batch traceable from farm to buyer.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="ft-stat-card text-center p-4 h-100">
+              <div class="fs-2 fw-bold text-success"><i class="bi bi-shield-check"></i></div>
+              <div class="fw-semibold mt-1">Fair-Trade Scoring</div>
+              <p class="small text-muted mb-0">Transparent scoring of every transaction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Browse produce -->
+<section id="marketplace" class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">Browse Available Produce</h2>
+      <p class="text-muted">Freshly listed agricultural commodities from verified farmers and cooperatives.</p>
+    </div>
+    <div class="ft-empty-state p-5 text-center">
+      <i class="bi bi-basket fs-1 text-success"></i>
+      <h5 class="mt-3 fw-semibold">The marketplace opens soon</h5>
+      <p class="text-muted mb-0">
+        Produce listings will appear here once farmers and cooperative officers publish them.
+        Check back shortly.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Market prices -->
+<section id="prices" class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">Market Price Information</h2>
+      <p class="text-muted">
+        Price records entered and verified by cooperative officers and administrators.
+        These are recorded market reference prices — not live feeds.
+      </p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="ft-card p-4 h-100">
+          <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-line me-2 text-success"></i>Price Trends</h6>
+          <div class="ft-empty-state text-center p-4">
+            <p class="text-muted mb-0">
+              Historical price charts will be displayed here once price records are entered
+              for each commodity.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ft-card p-4 h-100">
+          <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2 text-success"></i>Good to know</h6>
+          <ul class="small text-muted ps-3 mb-0">
+            <li>All prices are in <strong>Uganda Shillings (UGX)</strong>.</li>
+            <li>Each record shows its market, date and unit.</li>
+            <li>Verified records are clearly labelled.</li>
+            <li>Price predictions are estimates only, never guarantees.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how-it-works" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">How the Platform Works</h2>
+      <p class="text-muted">Four simple steps from farm to fair trade.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="ft-card p-4 h-100 text-center">
+          <div class="ft-step-number">1</div>
+          <h6 class="fw-bold mt-3">Register & Join</h6>
+          <p class="small text-muted mb-0">Farmers join a registered cooperative; buyers create a business profile.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ft-card p-4 h-100 text-center">
+          <div class="ft-step-number">2</div>
+          <h6 class="fw-bold mt-3">List & Discover</h6>
+          <p class="small text-muted mb-0">Cooperatives publish produce listings; buyers search and compare.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ft-card p-4 h-100 text-center">
+          <div class="ft-step-number">3</div>
+          <h6 class="fw-bold mt-3">Order & Contract</h6>
+          <p class="small text-muted mb-0">Buyers place orders, both parties agree terms and sign the contract.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="ft-card p-4 h-100 text-center">
+          <div class="ft-step-number">4</div>
+          <h6 class="fw-bold mt-3">Deliver & Settle</h6>
+          <p class="small text-muted mb-0">Deliveries are tracked, payments recorded and both parties leave a review.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="ft-cta py-5">
+  <div class="container text-center py-4">
+    <h3 class="fw-bold text-white mb-3">Ready to trade fairly?</h3>
+    <p class="text-white opacity-90 mb-4">Join the platform as a farmer, buyer or cooperative officer.</p>
+    <a href="#marketplace" class="btn btn-warning btn-lg fw-semibold me-2">
+      <i class="bi bi-basket me-2"></i>Browse Produce
+    </a>
+  </div>
+</section>
+{% endblock %}
