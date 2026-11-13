@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Your Account — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="ft-card p-4 p-md-5 text-center">
+        <i class="bi bi-envelope-check fs-1 text-success"></i>
+        <h1 class="h4 fw-bold mt-3">Check your email</h1>
+        {% if email %}
+          <p class="text-muted">
+            We sent a verification link to <strong>{{ email }}</strong>.
+            Open it to activate your account, then log in.
+          </p>
+        {% else %}
+          <p class="text-muted">We sent you a verification link. Open it to activate your account.</p>
+        {% endif %}
+
+        {% if verify_url %}
+          <div class="alert alert-info text-start">
+            <strong>Development mode:</strong> no real email was sent.
+            Open this link to verify your account:
+            <div class="mt-2">
+              <a href="{{ verify_url }}" class="word-break">{{ verify_url }}</a>
+            </div>
+          </div>
+        {% endif %}
+
+        <a href="{% url 'accounts:login' %}" class="btn btn-success">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Go to Login
+        </a>
+        <div class="mt-3">
+          <a href="{% url 'accounts:resend_verification' %}" class="small text-muted">Resend verification link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

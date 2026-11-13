@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Dashboard — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <h1 class="h4 fw-bold mb-1"><i class="bi bi-gear-wide-connected me-2 text-success"></i>Administrator Dashboard</h1>
+      <p class="text-muted mb-0">System overview — {{ user.get_full_name|default:user.username }}.</p>
+    </div>
+    <span class="badge text-bg-success badge-status">{{ user.get_role_display }}</span>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-muted text-uppercase">Total Users</div>
+            <div class="fs-3 fw-bold">{{ total_users }}</div>
+          </div>
+          <i class="bi bi-people fs-2 text-success opacity-75"></i>
+        </div>
+        <div class="small text-muted mt-2">All registered accounts.</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-muted text-uppercase">Farmers</div>
+            <div class="fs-3 fw-bold">{{ farmer_count }}</div>
+          </div>
+          <i class="bi bi-person-arms-up fs-2 text-success opacity-75"></i>
+        </div>
+        <div class="small text-muted mt-2">Registered farmer accounts.</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-muted text-uppercase">Buyers</div>
+            <div class="fs-3 fw-bold">{{ buyer_count }}</div>
+          </div>
+          <i class="bi bi-shop fs-2 text-success opacity-75"></i>
+        </div>
+        <div class="small text-muted mt-2">Registered buyer accounts.</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-muted text-uppercase">Unverified</div>
+            <div class="fs-3 fw-bold">{{ unverified_count }}</div>
+          </div>
+          <i class="bi bi-person-x fs-2 text-warning opacity-75"></i>
+        </div>
+        <div class="small text-muted mt-2">Accounts pending verification.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8">
+      <div class="ft-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-0">Recent registrations</h2>
+          <span class="small text-muted">{{ recent_users|length }} newest</span>
+        </div>
+        {% if recent_users %}
+          <div class="table-responsive">
+            <table class="table ft-table mb-0">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for u in recent_users %}
+                  <tr>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.get_full_name|default:"—" }}</td>
+                    <td><span class="badge text-bg-secondary">{{ u.get_role_display }}</span></td>
+                    <td>
+                      {% if u.is_verified %}
+                        <span class="badge text-bg-success">Verified</span>
+                      {% else %}
+                        <span class="badge text-bg-warning">Pending</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ u.created_at|date:"d/m/Y" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="ft-empty-state p-4 text-center text-muted">
+            No users registered yet.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="ft-card p-4 h-100">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Administration</h2>
+        <div class="d-grid gap-2">
+          <a href="{% url 'admin:index' %}" class="btn btn-outline-success">
+            <i class="bi bi-shield-lock me-2"></i>Django Admin
+          </a>
+          <a href="{% url 'accounts:profile' %}" class="btn btn-outline-success">
+            <i class="bi bi-person me-2"></i>My Profile
+          </a>
+        </div>
+        <hr>
+        <div class="small text-muted">
+          <div class="d-flex justify-content-between"><span>Officers</span><strong>{{ officer_count }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

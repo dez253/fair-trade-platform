@@ -73,9 +73,9 @@ class User(AbstractUser):
         from django.urls import reverse
 
         mapping = {
-            self.Role.FARMER: "farmer:dashboard",
-            self.Role.BUYER: "buyer:dashboard",
-            self.Role.OFFICER: "cooperative:dashboard",
-            self.Role.ADMIN: "admin_dashboard",
+            self.Role.FARMER: "accounts:farmer_dashboard",
+            self.Role.BUYER: "accounts:buyer_dashboard",
+            self.Role.OFFICER: "accounts:cooperative_dashboard",
+            self.Role.ADMIN: "accounts:admin_dashboard",
         }
         return reverse(mapping.get(self.role, "home"))

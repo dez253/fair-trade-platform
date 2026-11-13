@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+      <div class="ft-card p-4 p-md-5">
+        <div class="d-flex align-items-center mb-4">
+          <div class="ft-step-number me-3" style="width:3rem;height:3rem;">
+            <i class="bi bi-person"></i>
+          </div>
+          <div>
+            <h1 class="h4 fw-bold mb-0">My Profile</h1>
+            <span class="badge {% if user.is_verified %}text-bg-success{% else %}text-bg-warning{% endif %} badge-status">
+              {% if user.is_verified %}<i class="bi bi-check-circle me-1"></i>Verified{% else %}<i class="bi bi-clock me-1"></i>Unverified{% endif %}
+            </span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="ft-empty-state p-3">
+              <div class="small text-muted">Username</div>
+              <div class="fw-semibold">{{ user.username }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="ft-empty-state p-3">
+              <div class="small text-muted">Role</div>
+              <div class="fw-semibold">{{ user.get_role_display }}</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h6 fw-bold text-uppercase text-muted">Edit details</h2>
+        <form method="post" novalidate data-loading>
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.first_name.id_for_label }}">First name</label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}<div class="text-danger small">{{ form.first_name.errors|first }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.last_name.id_for_label }}">Last name</label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}<div class="text-danger small">{{ form.last_name.errors|first }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.email.id_for_label }}">Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors|first }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.phone_number.id_for_label }}">Phone number</label>
+              {{ form.phone_number }}
+              {% if form.phone_number.errors %}<div class="text-danger small">{{ form.phone_number.errors|first }}</div>{% endif %}
+              <div class="form-text">{{ form.phone_number.help_text }}</div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success mt-4 fw-semibold">
+            <i class="bi bi-check-lg me-2"></i>Save Changes
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
