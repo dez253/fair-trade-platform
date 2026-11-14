@@ -117,6 +117,50 @@
           the platform's order process.
         </p>
       </div>
+
+      <!-- Fair-trade score -->
+      <div class="ft-card p-4 mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-0">
+            <i class="bi bi-award me-2 text-success"></i>Fair-Trade Score
+          </h2>
+          <span class="fs-4 fw-bold text-success">{{ score.total }}<span class="fs-6 text-muted">/100</span></span>
+        </div>
+        <span class="badge text-bg-{% if score.band == 'Excellent' %}success{% elif score.band == 'Good' %}primary{% elif score.band == 'Fair' %}warning text-dark{% else %}secondary{% endif %} mb-3">
+          {{ score.band }}
+        </span>
+
+        <div class="mb-2 d-flex justify-content-between small">
+          <span class="text-muted">Criterion</span>
+          <span class="text-muted">Points</span>
+        </div>
+        {% for component in score.components %}
+          <div class="d-flex justify-content-between align-items-start py-2 border-top">
+            <div class="pe-3">
+              <div class="fw-semibold small">{{ component.label }}</div>
+              <div class="text-muted" style="font-size: 0.78rem;">{{ component.note }}</div>
+            </div>
+            <div class="text-nowrap small fw-bold {% if component.max == 0 %}text-muted{% else %}text-success{% endif %}">
+              {% if component.max == 0 %}n/a{% else %}{{ component.points }}/{{ component.max }}{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+        <hr>
+        <p class="small text-muted mb-0">
+          {% if score.normalised %}
+            No comparable price records exist yet, so the price criterion
+            was excluded and the total was normalised over the remaining
+            criteria.
+          {% else %}
+            Based on recorded prices from the last {{ score.reference_count }}
+            record{{ score.reference_count|pluralize }}
+            ({{ score.reference_scope }}).
+          {% endif %}
+        </p>
+        <a href="{% url 'market_intel:scores' %}" class="btn btn-outline-success btn-sm w-100 mt-3">
+          How scoring works <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
     </div>
   </div>
 </div>

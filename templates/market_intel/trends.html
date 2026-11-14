@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Price Trends — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-graph-up me-2 text-success"></i>Price Trends</h1>
+    <p class="text-muted mb-0">
+      Monthly average recorded prices, one line per district. From at least
+      {{ reference_window }} days of officer observations.
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  {% if empty %}
+    <div class="ft-empty-state p-5 text-center">
+      <i class="bi bi-graph-up fs-1 text-success"></i>
+      <h5 class="mt-3 fw-semibold">No price records yet</h5>
+      <p class="text-muted mb-0">
+        Trend charts appear once officers record prices for a commodity.
+      </p>
+      <a href="{% url 'market_intel:records' %}" class="btn btn-success mt-3">View price records</a>
+    </div>
+  {% else %}
+    <!-- Commodity switcher -->
+    <div class="ft-card p-4 mb-4">
+      <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label small fw-semibold" for="id_commodity">Commodity</label>
+          <select name="commodity" id="id_commodity" class="form-select" onchange="this.form.submit()">
+            {% for c in commodities %}
+              <option value="{{ c.pk }}" {% if commodity and c.pk == commodity.pk %}selected{% endif %}>
+                {{ c.name }} ({{ c.default_unit.symbol }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <a href="{% url 'market_intel:records' %}?commodity={{ commodity.pk }}" class="btn btn-outline-success">
+            <i class="bi bi-table me-1"></i>See raw records ({{ total_records }})
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <div class="ft-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-0">
+          Average price — {{ commodity.name }} (UGX / {{ commodity.default_unit.symbol }})
+        </h2>
+        <span class="badge text-bg-light border">Monthly averages</span>
+      </div>
+      <div style="position: relative; height: 380px;">
+        <canvas id="trendChart" aria-label="Price trend chart" role="img"></canvas>
+      </div>
+    </div>
+
+    <div class="alert alert-light border small mt-4">{{ disclaimer }}</div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {% if chart %}
+    <script>
+      const chartData = {{ chart|safe }};
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: chartData.labels.map(function (iso) {
+            const parts = iso.split("-");
+            return parts[2] + "/" + parts[1] + "/" + parts[0];
+          }),
+          datasets: chartData.datasets.map(function (ds) {
+            return Object.assign({}, ds, { borderWidth: 2, pointRadius: 3 });
+          }),
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            y: {
+              beginAtZero: false,
+              title: { display: true, text: "UGX per unit" },
+              ticks: {
+                callback: function (value) {
+                  return value.toLocaleString("en-UG");
+                },
+              },
+            },
+            x: { title: { display: true, text: "Month (dd/mm/yyyy)" } },
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return (
+                    ctx.dataset.label +
+                    ": " +
+                    ctx.parsed.y.toLocaleString("en-UG") +
+                    " UGX"
+                  );
+                },
+              },
+            },
+          },
+        },
+      });
+    </script>
+  {% endif %}
+{% endblock %}

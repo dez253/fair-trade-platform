@@ -1,11 +1,12 @@
-"""Forms for Modules 2-4: farmer profiles, cooperatives, commodities,
-produce listings and marketplace search."""
+"""Forms for Modules 2-4 and 5-7: farmer profiles, cooperatives,
+commodities, produce listings, marketplace search and price records."""
 from django import forms
 
 from commodities.models import Commodity, Unit
 from config.form_utils import bootstrapize
 from cooperatives.models import Cooperative, CooperativeMembership
-from farmers.models import Farmer
+from farmers.models import Farmer, UGANDA_DISTRICTS
+from market_intel.models import PriceRecord
 from marketplace.models import ProduceListing
 
 MAX_IMAGE_MB = 5
@@ -238,8 +239,6 @@ class ListingSearchForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        from farmers.models import UGANDA_DISTRICTS
-
         from marketplace.models import ProduceListing
 
         self.fields["district"].choices = [("", "All districts")] + [
@@ -252,3 +251,112 @@ class ListingSearchForm(forms.Form):
         # Restore select classes after bootstrapize.
         for name in ("commodity", "district", "grade", "sort"):
             self.fields[name].widget.attrs["class"] = "form-select"
+
+
+# ---------------------------------------------------------------------
+# Module 5: price records (market intelligence)
+# ---------------------------------------------------------------------
+
+class PriceRecordForm(forms.ModelForm):
+    """Officer/admin form to record an observed market price."""
+
+    class Meta:
+        model = PriceRecord
+        fields = (
+            "commodity",
+            "district",
+            "market",
+            "unit",
+            "price_per_unit",
+            "quantity_offered",
+            "recorded_on",
+            "notes",
+        )
+        widgets = {
+            "recorded_on": forms.DateInput(
+                attrs={"type": "date", "class": "form-control"}
+            ),
+            "market": forms.TextInput(
+                attrs={"placeholder": "e.g. Kajjansi market (optional)"}
+            ),
+            "notes": forms.Textarea(
+                attrs={
+                    "rows": 2,
+                    "placeholder": "Quality, variety, wholesale/retail... (optional)",
+                }
+            ),
+            "price_per_unit": forms.NumberInput(
+                attrs={"min": "1", "step": "1", "placeholder": "UGX per unit"}
+            ),
+            "quantity_offered": forms.NumberInput(
+                attrs={"min": "0", "step": "0.01", "placeholder": "Optional"}
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        bootstrapize(self)
+        self.fields["commodity"].queryset = Commodity.objects.filter(is_active=True)
+        for name in ("commodity", "district", "unit"):
+            self.fields[name].widget.attrs["class"] = "form-select"
+        for name in ("recorded_on",):
+            self.fields[name].widget.attrs["class"] = "form-control"
+            self.fields[name].widget.attrs["type"] = "date"
+        if not self.is_bound and not self.instance.pk:
+            from django.utils import timezone
+
+            self.initial.setdefault("recorded_on", timezone.localdate())
+
+    def clean_price_per_unit(self):
+        value = self.cleaned_data.get("price_per_unit")
+        if value is not None and value <= 0:
+            raise forms.ValidationError("Price must be greater than zero.")
+        return value
+
+    def clean_quantity_offered(self):
+        value = self.cleaned_data.get("quantity_offered")
+        if value is not None and value < 0:
+            raise forms.ValidationError("Quantity cannot be negative.")
+        return value
+
+    def clean_recorded_on(self):
+        from django.utils import timezone
+
+        value = self.cleaned_data.get("recorded_on")
+        if value and value > timezone.localdate():
+            raise forms.ValidationError(
+                "Price records cannot be dated in the future."
+            )
+        return value
+
+
+class PriceFilterForm(forms.Form):
+    """Public filtering of the price-record history."""
+
+    commodity = forms.ModelChoiceField(
+        required=False,
+        queryset=Commodity.objects.filter(is_active=True),
+        empty_label="All commodities",
+    )
+    district = forms.ChoiceField(
+        required=False,
+        choices=[("", "All districts")],
+    )
+    since = forms.DateField(
+        required=False,
+        label="From",
+        widget=forms.DateInput(
+            attrs={"type": "date", "class": "form-control"}
+        ),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["district"].choices = [("", "All districts")] + [
+            (d, d) for d in UGANDA_DISTRICTS
+        ]
+        bootstrapize(self)
+        for name in ("commodity", "district"):
+            self.fields[name].widget.attrs["class"] = "form-select"
+        self.fields["since"].widget.attrs["class"] = "form-control"
+        self.fields["since"].widget.attrs["type"] = "date"

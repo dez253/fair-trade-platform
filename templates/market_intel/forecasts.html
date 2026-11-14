@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Price Forecasts — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1 class="h3 fw-bold mb-1"><i class="bi bi-cpu me-2 text-success"></i>Price & Demand Outlook</h1>
+        <p class="text-muted mb-0">
+          Statistical estimates trained on recorded price history — never
+          live prices or guarantees.
+        </p>
+      </div>
+      {% if user.role == "OFFICER" or user.role == "ADMIN" or user.is_superuser %}
+        <form method="post" action="{% url 'market_intel:forecast_generate' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-warning fw-semibold"
+                  onclick="return confirm('Train models on the recorded price history? Existing forecasts for the same month will be replaced.');">
+            <i class="bi bi-stars me-1"></i>Generate forecasts
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Prominent estimate warning -->
+  <div class="alert alert-warning border-start border-4 border-warning">
+    <div class="d-flex">
+      <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+      <div>
+        <strong>Estimates only.</strong> {{ disclaimer }}
+        Do not make buying or selling decisions on these numbers alone.
+      </div>
+    </div>
+  </div>
+
+  {% if forecasts %}
+    <div class="ft-card p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-0">
+          Outlook for {{ latest_month|date:"F Y" }}
+        </h2>
+        <span class="badge text-bg-light border">Linear regression on price history</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr class="small text-muted">
+              <th>Commodity</th>
+              <th>District</th>
+              <th class="text-end">Predicted price (UGX)</th>
+              <th class="text-end">Predicted quantity</th>
+              <th class="text-end">Model fit (R²)</th>
+              <th class="text-end">Typical error</th>
+              <th class="text-end">Records used</th>
+              <th>Trained</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in forecasts %}
+              <tr>
+                <td class="fw-semibold">{{ f.commodity.name }}</td>
+                <td class="small">{{ f.district }}</td>
+                <td class="text-end fw-bold text-success">
+                  {{ f.predicted_price|floatformat:0 }}
+                  <span class="text-muted fw-normal small">/ {{ f.commodity.default_unit.symbol }}</span>
+                </td>
+                <td class="text-end small">
+                  {% if f.predicted_quantity %}
+                    {{ f.predicted_quantity|floatformat:2 }} {{ f.commodity.default_unit.symbol }}
+                  {% else %}—{% endif %}
+                </td>
+                <td class="text-end small">
+                  {% if f.r2_score is not None %}
+                    {% if f.r2_score >= 0.7 %}
+                      <span class="badge text-bg-success">{{ f.r2_score|floatformat:2 }}</span>
+                    {% elif f.r2_score >= 0.4 %}
+                      <span class="badge text-bg-warning text-dark">{{ f.r2_score|floatformat:2 }}</span>
+                    {% else %}
+                      <span class="badge text-bg-secondary">{{ f.r2_score|floatformat:2 }}</span>
+                    {% endif %}
+                  {% else %}—{% endif %}
+                </td>
+                <td class="text-end small">
+                  {% if f.mae is not None %}± {{ f.mae|floatformat:0 }} UGX{% else %}—{% endif %}
+                </td>
+                <td class="text-end small">{{ f.n_records }}</td>
+                <td class="small text-muted">{{ f.created_at|date:"d/m/Y" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small text-muted mt-3 mb-0">
+        <i class="bi bi-info-circle me-1"></i>
+        R² shows how well the model fit the training records (1.00 = perfect);
+        “typical error” is the average distance between predictions and
+        recorded prices. Low fit or high error means treat the estimate with
+        extra caution.
+      </p>
+    </div>
+  {% else %}
+    <div class="ft-empty-state p-5 text-center">
+      <i class="bi bi-cpu fs-1 text-success"></i>
+      <h5 class="mt-3 fw-semibold">No forecasts generated yet</h5>
+      <p class="text-muted mb-2">
+        A commodity/district pair needs at least 8 price records before a
+        model can be trained.
+      </p>
+      <a href="{% url 'market_intel:records' %}" class="btn btn-success">Browse price records</a>
+    </div>
+  {% endif %}
+
+  {% if insufficient %}
+    <div class="ft-card p-4 mt-4">
+      <h2 class="h6 fw-bold text-uppercase text-muted mb-2">
+        <i class="bi bi-hourglass-split me-2 text-warning"></i>Pairs below the 8-record minimum
+      </h2>
+      <p class="small text-muted mb-2">
+        These commodity/district pairs are skipped until enough records exist:
+      </p>
+      <ul class="small mb-0">
+        {% for pair in insufficient %}
+          <li>{{ pair }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="alert alert-light border small mt-4">
+    <i class="bi bi-signpost-split me-1 text-success"></i>
+    Forecasts are produced with a linear regression model
+    (<code>scikit-learn</code>) over the platform's own price records.
+    {{ disclaimer }}
+  </div>
+</div>
+{% endblock %}

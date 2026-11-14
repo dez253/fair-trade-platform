@@ -29,8 +29,24 @@ User = get_user_model()
 
 
 def home(request):
-    """Render the public homepage."""
-    return render(request, "home.html")
+    """Render the public homepage with live market-price highlights."""
+    from django.db.models import Count
+
+    from market_intel.models import PriceRecord
+
+    latest_records = PriceRecord.objects.select_related(
+        "commodity", "unit"
+    )[:6]
+    price_stats = PriceRecord.objects.aggregate(
+        n=Count("id"),
+        commodities=Count("commodity", distinct=True),
+        districts=Count("district", distinct=True),
+    )
+    return render(
+        request,
+        "home.html",
+        {"latest_records": latest_records, "price_stats": price_stats},
+    )
 
 
 def page_not_found(request, exception=None):

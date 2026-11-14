@@ -111,7 +111,13 @@ def listing_detail(request, pk):
         if not allowed:
             raise Http404("Listing not available.")
 
-    return render(request, "marketplace/detail.html", {"listing": listing})
+    from market_intel.scoring import score_listing
+
+    return render(
+        request,
+        "marketplace/detail.html",
+        {"listing": listing, "score": score_listing(listing)},
+    )
 
 
 # ------------------------------------------------------------------

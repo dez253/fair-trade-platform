@@ -23,6 +23,7 @@ from cooperatives.models import (
     CooperativeOfficer,
 )
 from farmers.models import Farmer
+from market_intel.models import Forecast, PriceRecord
 from marketplace.models import ProduceListing
 
 DEMO_PASSWORD = "FairTradeUG-demo"  # printed by the command; demo only.
@@ -32,7 +33,7 @@ DEMO_EMAIL_SUFFIX = "@demo.ftug.test"
 class Command(BaseCommand):
     help = (
         "Load fictional Ugandan demo data (units, commodities, "
-        "cooperatives, farmers, listings)."
+        "cooperatives, farmers, listings, price records, forecasts)."
     )
 
     # ------------------------------------------------------------------
@@ -197,6 +198,30 @@ class Command(BaseCommand):
          "Old groundnuts listing, no longer available."),
     ]
 
+    # Demo price history: (commodity, district, base UGX/unit,
+    # monthly upward step, typical quantity offered).
+    # 14 monthly observations per pair so forecasting (min 8) works.
+    PRICE_SERIES = [
+        ("Maize", "Mukono", 1150, 15, 300),
+        ("Maize", "Kayunga", 1100, 12, 400),
+        ("Beans", "Mukono", 5300, 40, 150),
+        ("Beans", "Luwero", 5200, 35, 200),
+        ("Coffee Arabica", "Kiira", 18000, 150, 120),
+        ("Coffee Robusta", "Kiira", 9500, 80, 250),
+        ("Matooke", "Masaka", 7000, 50, 60),
+        ("Groundnuts", "Luwero", 9000, 60, 80),
+        ("Sunflower", "Luwero", 2800, 20, 400),
+        ("Millet", "Kayunga", 3200, 25, 180),
+    ]
+
+    # Pairs with deliberately too few records (to demonstrate the
+    # "insufficient data" skip in forecasting).
+    # (commodity, district, base, step, qty, records)
+    SHORT_PRICE_SERIES = [
+        ("Onions", "Masaka", 4800, 30, 90, 3),
+        ("Cassava", "Masaka", 900, 5, 250, 5),
+    ]
+
     # ------------------------------------------------------------------
     def add_arguments(self, parser):
         parser.add_argument(
@@ -212,6 +237,7 @@ class Command(BaseCommand):
         self._seed_units_and_commodities()
         self._seed_cooperatives()
         self._seed_farmers_and_listings()
+        self._seed_price_records()
 
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
         self.stdout.write(
@@ -233,9 +259,12 @@ class Command(BaseCommand):
         Cooperative.objects.filter(
             registration_number__startswith="DEMO-COOP-"
         ).delete()
-        Commodity.objects.filter(
+        demo_commodities = Commodity.objects.filter(
             name__in=[name for name, _, _, _ in self.COMMODITIES]
-        ).delete()
+        )
+        Forecast.objects.filter(commodity__in=demo_commodities).delete()
+        PriceRecord.objects.filter(commodity__in=demo_commodities).delete()
+        demo_commodities.delete()
         Unit.objects.filter(symbol__in=[sym for _, sym in self.UNITS]).delete()
         self.stdout.write("Previous demo records removed.")
 
@@ -415,4 +444,78 @@ class Command(BaseCommand):
         self.stdout.write(
             f"  {ProduceListing.objects.count()} listings "
             f"({created_count} newly created)."
+        )
+
+    # ------------------------------------------------------------------
+    def _seed_price_records(self):
+        """14 months of fictional price history + demo forecasts."""
+        import random
+
+        from market_intel.forecasting import generate_forecasts
+
+        officer_by_district = {
+            district: username
+            for username, _, _, district in self.OFFICERS
+        }
+        today = timezone.localdate()
+        this_month = today.replace(day=1)
+
+        def load(commodity_name, district, base, step, qty_base, months):
+            commodity = Commodity.objects.get(name=commodity_name)
+            username = officer_by_district.get(district)
+            recorder = (
+                User.objects.filter(username=username).first()
+                if username
+                else None
+            )
+            # Deterministic noise so re-runs produce identical data.
+            rng = random.Random(f"ftug-demo-{commodity_name}-{district}")
+            created = 0
+            for i in range(1, months + 1):
+                month_start = (this_month - timedelta(days=32 * i)).replace(
+                    day=1
+                )
+                recorded_on = month_start.replace(day=5 + rng.randrange(0, 18))
+                # Gentle upward trend from oldest to newest, +/-5% noise.
+                trend = step * (months - i)
+                noise = rng.randrange(-base // 20, base // 20 + 1)
+                price = max(1, base + trend + noise)
+                qty = qty_base + rng.randrange(
+                    -qty_base // 4, qty_base // 4 + 1
+                )
+                _, was_created = PriceRecord.objects.get_or_create(
+                    commodity=commodity,
+                    district=district,
+                    recorded_on=recorded_on,
+                    defaults={
+                        "unit": commodity.default_unit,
+                        "price_per_unit": Decimal(price),
+                        "quantity_offered": Decimal(qty),
+                        "market": f"{district} demo market",
+                        "notes": "Fictional demo observation for testing.",
+                        "recorded_by": recorder,
+                    },
+                )
+                if was_created:
+                    created += 1
+            return created
+
+        new_records = 0
+        for series in self.PRICE_SERIES:
+            new_records += load(*series, months=14)
+        for series in self.SHORT_PRICE_SERIES:
+            commodity, district, base, step, qty, months = series
+            new_records += load(commodity, district, base, step, qty, months)
+
+        self.stdout.write(
+            f"  {PriceRecord.objects.count()} price records "
+            f"({new_records} newly created)."
+        )
+
+        result = generate_forecasts()
+        self.stdout.write(
+            f"  {result['created']} forecast(s) for "
+            f"{result['target_month']:%m/%Y}; "
+            f"{len(result['insufficient'])} pair(s) skipped "
+            f"(under {result['min_records']} records)."
         )

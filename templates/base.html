@@ -29,7 +29,10 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'marketplace:browse' %}">Browse Produce</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'cooperatives:list' %}">Cooperatives</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'commodities:list' %}">Commodities</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#prices">Market Prices</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'market_intel:records' %}">Market Prices</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'market_intel:trends' %}">Trends</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'market_intel:scores' %}">Fair-Trade Scores</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'market_intel:forecasts' %}">Forecasts</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#how-it-works">How It Works</a></li>
           {% if user.is_authenticated %}
             <li class="nav-item dropdown">
@@ -92,7 +95,10 @@
             <li><a href="{% url 'marketplace:browse' %}" class="text-decoration-none opacity-75">Browse Produce</a></li>
             <li><a href="{% url 'cooperatives:list' %}" class="text-decoration-none opacity-75">Cooperatives</a></li>
             <li><a href="{% url 'commodities:list' %}" class="text-decoration-none opacity-75">Commodities</a></li>
-            <li><a href="{% url 'home' %}#prices" class="text-decoration-none opacity-75">Market Prices</a></li>
+            <li><a href="{% url 'market_intel:records' %}" class="text-decoration-none opacity-75">Market Prices</a></li>
+            <li><a href="{% url 'market_intel:trends' %}" class="text-decoration-none opacity-75">Trends</a></li>
+            <li><a href="{% url 'market_intel:scores' %}" class="text-decoration-none opacity-75">Fair-Trade Scores</a></li>
+            <li><a href="{% url 'market_intel:forecasts' %}" class="text-decoration-none opacity-75">Forecasts</a></li>
             <li><a href="{% url 'home' %}#how-it-works" class="text-decoration-none opacity-75">How It Works</a></li>
           </ul>
         </div>
