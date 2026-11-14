@@ -1,5 +1,6 @@
-"""Forms for Modules 2-4 and 5-7: farmer profiles, cooperatives,
-commodities, produce listings, marketplace search and price records."""
+"""Forms for Modules 2-4, 5-7 and 8-10: farmer profiles, cooperatives,
+commodities, produce listings, marketplace search, price records,
+orders and payments."""
 from django import forms
 
 from commodities.models import Commodity, Unit
@@ -8,6 +9,7 @@ from cooperatives.models import Cooperative, CooperativeMembership
 from farmers.models import Farmer, UGANDA_DISTRICTS
 from market_intel.models import PriceRecord
 from marketplace.models import ProduceListing
+from orders.models import Order, Payment
 
 MAX_IMAGE_MB = 5
 
@@ -360,3 +362,111 @@ class PriceFilterForm(forms.Form):
             self.fields[name].widget.attrs["class"] = "form-select"
         self.fields["since"].widget.attrs["class"] = "form-control"
         self.fields["since"].widget.attrs["type"] = "date"
+
+
+# ---------------------------------------------------------------------
+# Modules 8-9: orders and payments
+# ---------------------------------------------------------------------
+
+class OrderForm(forms.ModelForm):
+    """Buyer's order form — quantity is validated against live stock."""
+
+    class Meta:
+        model = Order
+        fields = ("quantity", "notes")
+        widgets = {
+            "quantity": forms.NumberInput(
+                attrs={
+                    "min": "0.01",
+                    "step": "0.01",
+                    "placeholder": "Quantity to order",
+                }
+            ),
+            "notes": forms.Textarea(
+                attrs={
+                    "rows": 2,
+                    "placeholder": (
+                        "Message for the seller — delivery date, "
+                        "collection arrangements... (optional)"
+                    ),
+                }
+            ),
+        }
+
+    def __init__(self, *args, listing=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.listing = listing
+        bootstrapize(self)
+        self.fields["quantity"].widget.attrs.update(
+            {"class": "form-control", "min": "0.01", "step": "0.01"}
+        )
+
+    def clean_quantity(self):
+        quantity = self.cleaned_data.get("quantity")
+        if quantity is None:
+            return quantity
+        if quantity <= 0:
+            raise forms.ValidationError(
+                "Quantity must be greater than zero."
+            )
+        if self.listing is not None:
+            if not self.listing.is_publicly_visible:
+                raise forms.ValidationError(
+                    "This listing is no longer available."
+                )
+            available = self.listing.quantity_available
+            if quantity > available:
+                shown = format(available.normalize(), "f")
+                raise forms.ValidationError(
+                    f"Only {shown} {self.listing.unit.symbol} are "
+                    "available on this listing."
+                )
+        return quantity
+
+
+class PaymentForm(forms.ModelForm):
+    """Buyer's payment attempt — never above the outstanding balance."""
+
+    class Meta:
+        model = Payment
+        fields = ("amount", "method", "reference")
+        widgets = {
+            "amount": forms.NumberInput(
+                attrs={
+                    "min": "1",
+                    "step": "1",
+                    "placeholder": "UGX paid",
+                }
+            ),
+            "reference": forms.TextInput(
+                attrs={
+                    "placeholder": (
+                        "Transaction ID / receipt number (optional)"
+                    ),
+                }
+            ),
+        }
+
+    def __init__(self, *args, order=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.order = order
+        bootstrapize(self)
+        self.fields["amount"].widget.attrs.update(
+            {"class": "form-control", "min": "1", "step": "1"}
+        )
+        self.fields["method"].widget.attrs["class"] = "form-select"
+
+    def clean_amount(self):
+        amount = self.cleaned_data.get("amount")
+        if amount is None:
+            return amount
+        if amount <= 0:
+            raise forms.ValidationError("Amount must be greater than zero.")
+        if self.order is not None:
+            balance = self.order.balance_due
+            if amount > balance:
+                raise forms.ValidationError(
+                    f"Amount exceeds the outstanding balance of "
+                    f"{balance:,.0f} UGX."
+                )
+        return amount

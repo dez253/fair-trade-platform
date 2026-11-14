@@ -14,7 +14,7 @@ from commodities.models import Commodity
 from cooperatives.models import CooperativeMembership
 from farmers.models import Farmer
 
-from .forms import ListingSearchForm, ProduceListingForm
+from .forms import ListingSearchForm, OrderForm, ProduceListingForm
 from .models import ProduceListing
 
 
@@ -88,6 +88,35 @@ def browse(request):
     )
 
 
+def listing_detail_context(request, listing, order_form=None):
+    """Context for the listing detail page.
+
+    Shared with the order-creation view so a submission with errors
+    re-renders this same page instead of losing the form state.
+    """
+    from market_intel.scoring import score_listing
+
+    user = request.user
+    can_order = (
+        user.is_authenticated
+        and user.role == User.Role.BUYER
+        and listing.is_publicly_visible
+        and listing.farmer.user_id != user.id
+    )
+    context = {
+        "listing": listing,
+        "score": score_listing(listing),
+    }
+    if can_order:
+        context["order_form"] = order_form or OrderForm(listing=listing)
+    elif order_form is not None:
+        # Keep a submitted form (with its errors) visible.
+        context["order_form"] = order_form
+    elif not user.is_authenticated and listing.is_publicly_visible:
+        context["order_prompt"] = True
+    return context
+
+
 def listing_detail(request, pk):
     """Public detail page for one listing."""
     listing = get_object_or_404(
@@ -111,12 +140,10 @@ def listing_detail(request, pk):
         if not allowed:
             raise Http404("Listing not available.")
 
-    from market_intel.scoring import score_listing
-
     return render(
         request,
         "marketplace/detail.html",
-        {"listing": listing, "score": score_listing(listing)},
+        listing_detail_context(request, listing),
     )
 
 

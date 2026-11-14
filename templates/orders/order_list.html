@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1"><i class="bi bi-bag-check me-2 text-success"></i>{{ heading }}</h1>
+      <p class="text-muted mb-0">
+        Orders, payments and delivery status — every step is recorded on the platform.
+      </p>
+    </div>
+    <a href="{% url 'marketplace:browse' %}" class="btn btn-outline-light">
+      <i class="bi bi-shop me-1"></i>Browse marketplace
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Status filter pills -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'orders:list' %}"
+       class="btn btn-sm {% if not active_status %}btn-success{% else %}btn-outline-secondary{% endif %}">
+      All <span class="badge text-bg-light">{{ counts.all|default:0 }}</span>
+    </a>
+    {% for value, label, n in status_rows %}
+      <a href="{% url 'orders:list' %}?status={{ value }}"
+         class="btn btn-sm {% if active_status == value %}btn-success{% else %}btn-outline-secondary{% endif %}">
+        {{ label }} <span class="badge text-bg-light">{{ n }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.object_list %}
+    <div class="ft-card p-4">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr class="small text-muted">
+              <th>Order</th>
+              <th>Produce</th>
+              {% if user.role != "BUYER" %}<th>Buyer</th>{% endif %}
+              <th class="text-end">Quantity</th>
+              <th class="text-end">Total (UGX)</th>
+              <th>Status</th>
+              <th>Placed</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in page_obj %}
+              <tr>
+                <td class="small fw-semibold text-nowrap">{{ order.order_number }}</td>
+                <td>
+                  <a href="{% url 'marketplace:detail' order.listing.pk %}" class="text-decoration-none fw-semibold">
+                    {{ order.listing.commodity.name }}
+                  </a>
+                  <div class="small text-muted">
+                    Grade {{ order.listing.quality_grade }} · {{ order.listing.farmer.public_name }}
+                  </div>
+                </td>
+                {% if user.role != "BUYER" %}
+                  <td class="small">{{ order.buyer.get_full_name|default:order.buyer.username }}</td>
+                {% endif %}
+                <td class="text-end small text-nowrap">
+                  {{ order.quantity|floatformat:2 }} {{ order.listing.unit.symbol }}
+                </td>
+                <td class="text-end fw-semibold text-success">{{ order.total_ugx|floatformat:0 }}</td>
+                <td>
+                  <span class="badge text-bg-{% if order.status == 'COMPLETED' %}success{% elif order.status == 'ACCEPTED' %}primary{% elif order.status == 'PENDING' %}warning text-dark{% elif order.status == 'CANCELLED' or order.status == 'DECLINED' %}secondary{% endif %}">
+                    {{ order.get_status_display }}
+                  </span>
+                </td>
+                <td class="small text-nowrap">{{ order.created_at|date:"d/m/Y" }}</td>
+                <td class="text-end">
+                  <a href="{% url 'orders:detail' order.pk %}" class="btn btn-sm btn-outline-success">View</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if page_obj.has_other_pages %}
+        <nav class="mt-3" aria-label="Order pages">
+          <ul class="pagination pagination-sm justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+              </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+              <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ num }}">{{ num }}</a>
+              </li>
+            {% endfor %}
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="ft-empty-state p-5 text-center">
+      <i class="bi bi-bag-x fs-1 text-success"></i>
+      <h5 class="mt-3 fw-semibold">
+        {% if active_status %}No {{ active_status|lower }} orders{% else %}No orders yet{% endif %}
+      </h5>
+      <p class="text-muted mb-3">
+        {% if user.role == "BUYER" %}
+          Orders you place against live listings appear here, with payment and delivery tracking.
+        {% else %}
+          Orders against your produce appear here as buyers place them.
+        {% endif %}
+      </p>
+      {% if user.role == "BUYER" %}
+        <a href="{% url 'marketplace:browse' %}" class="btn btn-success">Browse produce</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

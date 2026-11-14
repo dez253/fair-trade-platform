@@ -25,6 +25,7 @@ from cooperatives.models import (
 from farmers.models import Farmer
 from market_intel.models import Forecast, PriceRecord
 from marketplace.models import ProduceListing
+from orders.models import Delivery, Order, Payment
 
 DEMO_PASSWORD = "FairTradeUG-demo"  # printed by the command; demo only.
 DEMO_EMAIL_SUFFIX = "@demo.ftug.test"
@@ -222,6 +223,17 @@ class Command(BaseCommand):
         ("Cassava", "Masaka", 900, 5, 250, 5),
     ]
 
+    # Demo orders: (order number, farmer username, commodity, quantity,
+    # target state). Buyer is always the seeded demo buyer.
+    # (number, farmer, commodity, qty, state)
+    DEMO_ORDERS = [
+        ("DEMO-ORD-001", "grace_nakato", "Maize", "100", "accepted"),
+        ("DEMO-ORD-002", "john_okello", "Beans", "50", "pending"),
+        ("DEMO-ORD-003", "mary_auma", "Matooke", "20", "completed"),
+        ("DEMO-ORD-004", "sarah_nabirye", "Maize", "100", "declined"),
+        ("DEMO-ORD-005", "samuel_ssekandi", "Beans", "30", "cancelled"),
+    ]
+
     # ------------------------------------------------------------------
     def add_arguments(self, parser):
         parser.add_argument(
@@ -237,6 +249,7 @@ class Command(BaseCommand):
         self._seed_units_and_commodities()
         self._seed_cooperatives()
         self._seed_farmers_and_listings()
+        self._seed_orders()
         self._seed_price_records()
 
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
@@ -251,6 +264,10 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
     def _clear(self):
         demo_users = User.objects.filter(email__endswith=DEMO_EMAIL_SUFFIX)
+        # Trade records must go before the users/listings they protect.
+        demo_orders = Order.objects.filter(buyer__in=demo_users)
+        Payment.objects.filter(order__in=demo_orders).delete()
+        demo_orders.delete()
         ProduceListing.objects.filter(farmer__user__in=demo_users).delete()
         CooperativeMembership.objects.filter(farmer__user__in=demo_users).delete()
         CooperativeOfficer.objects.filter(user__in=demo_users).delete()
@@ -444,6 +461,88 @@ class Command(BaseCommand):
         self.stdout.write(
             f"  {ProduceListing.objects.count()} listings "
             f"({created_count} newly created)."
+        )
+
+    # ------------------------------------------------------------------
+    def _seed_orders(self):
+        """Demo orders in every state (idempotent via order_number)."""
+        from cooperatives.models import CooperativeOfficer
+
+        buyer = User.objects.get(username="buyer_kampala")
+        created_count = 0
+
+        for number, farmer_user, commodity_name, qty, state in self.DEMO_ORDERS:
+            listing = ProduceListing.objects.filter(
+                farmer__user__username=farmer_user,
+                commodity__name=commodity_name,
+                status=ProduceListing.Status.APPROVED,
+            ).order_by("-created_at").first()
+            if listing is None:
+                self.stdout.write(
+                    self.style.WARNING(
+                        f"  Skipping {number}: no live listing for "
+                        f"{farmer_user}'s {commodity_name}."
+                    )
+                )
+                continue
+
+            officer_assignment = CooperativeOfficer.objects.filter(
+                cooperative=listing.cooperative
+            ).select_related("user").first()
+            actor = officer_assignment.user if officer_assignment else buyer
+
+            order, created = Order.objects.get_or_create(
+                order_number=number,
+                defaults={
+                    "buyer": buyer,
+                    "listing": listing,
+                    "quantity": Decimal(qty),
+                    "unit_price": listing.price_per_unit,
+                    "notes": "Please deliver on Monday morning.",
+                },
+            )
+            if not created:
+                continue
+            created_count += 1
+
+            if state == "pending":
+                continue
+            if state == "declined":
+                order.decline(
+                    actor,
+                    "Photos do not match the stated grade — please "
+                    "resubmit with fresh pictures.",
+                )
+                continue
+            if state == "cancelled":
+                order.cancel(
+                    buyer, "Buyer cancelled before acceptance."
+                )
+                continue
+
+            # accepted / completed: full payment + delivery movement
+            order.accept(actor)
+            payment = Payment.objects.create(
+                order=order,
+                amount=order.total_ugx,
+                method=Payment.Method.MOBILE_MONEY,
+                reference=f"DEMO-MMO-{number[-3:]}",
+                recorded_by=buyer,
+            )
+            payment.confirm(actor, "Mobile money receipt checked.")
+            delivery = order.delivery
+            delivery.dispatch(
+                actor, "Collected by cooperative transport, bagged and tagged."
+            )
+            if state == "completed":
+                delivery.receive(buyer)
+                order.complete(actor)
+
+        self.stdout.write(
+            f"  {Order.objects.count()} orders "
+            f"({created_count} newly created), "
+            f"{Payment.objects.count()} payments, "
+            f"{Delivery.objects.count()} deliveries."
         )
 
     # ------------------------------------------------------------------

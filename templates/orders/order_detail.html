@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block title %}Order {{ order.order_number }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'orders:list' %}" class="text-white-50">Orders</a></li>
+        <li class="breadcrumb-item active text-white">{{ order.order_number }}</li>
+      </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1 class="h3 fw-bold mb-1">
+          <i class="bi bi-receipt me-2"></i>{{ order.order_number }}
+        </h1>
+        <p class="text-white-75 mb-0 opacity-75">
+          {{ listing.commodity.name }} · placed {{ order.created_at|date:"d/m/Y" }}
+        </p>
+      </div>
+      <span class="badge text-bg-{% if order.status == 'COMPLETED' %}success{% elif order.status == 'ACCEPTED' %}primary{% elif order.status == 'PENDING' %}warning text-dark{% else %}secondary{% endif %} fs-6">
+        {{ order.get_status_display }}
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Left: order facts, payments, delivery -->
+    <div class="col-lg-7">
+
+      <!-- Summary -->
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Order summary</h2>
+        <table class="table table-borderless small mb-0">
+          <tr>
+            <td class="text-muted">Produce</td>
+            <td class="text-end fw-semibold">
+              <a href="{% url 'marketplace:detail' listing.pk %}" class="text-decoration-none">
+                {{ listing.commodity.name }} (Grade {{ listing.quality_grade }})
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Seller</td>
+            <td class="text-end fw-semibold">
+              {{ listing.farmer.public_name }}
+              {% if listing.cooperative %}<span class="text-muted">· {{ listing.cooperative.name }}</span>{% endif %}
+            </td>
+          </tr>
+          {% if not is_buyer %}
+            <tr>
+              <td class="text-muted">Buyer</td>
+              <td class="text-end fw-semibold">{{ order.buyer.get_full_name|default:order.buyer.username }}</td>
+            </tr>
+          {% endif %}
+          <tr>
+            <td class="text-muted">Quantity ordered</td>
+            <td class="text-end fw-semibold">{{ order.quantity|floatformat:2 }} {{ listing.unit.symbol }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Unit price (frozen at order)</td>
+            <td class="text-end fw-semibold">{{ order.unit_price|floatformat:0 }} UGX/{{ listing.unit.symbol }}</td>
+          </tr>
+          <tr class="border-top">
+            <td class="fw-bold">Order total</td>
+            <td class="text-end fw-bold text-success fs-5">{{ order.total_ugx|floatformat:0 }} UGX</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Confirmed payments</td>
+            <td class="text-end fw-semibold">{{ order.amount_paid|floatformat:0 }} UGX</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Balance due</td>
+            <td class="text-end fw-semibold {% if order.is_fully_paid %}text-success{% else %}text-danger{% endif %}">
+              {{ order.balance_due|floatformat:0 }} UGX
+              {% if order.is_fully_paid %}<i class="bi bi-check-circle-fill ms-1"></i>{% endif %}
+            </td>
+          </tr>
+        </table>
+        {% if order.notes %}
+          <hr>
+          <div class="small">
+            <span class="text-muted">Buyer's message:</span>
+            <div class="fst-italic">“{{ order.notes }}”</div>
+          </div>
+        {% endif %}
+        {% if order.decision_notes %}
+          <hr>
+          <div class="small">
+            <span class="text-muted">Decision notes:</span>
+            <div class="fst-italic">“{{ order.decision_notes }}”</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Payments -->
+      <div class="ft-card p-4 mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold text-uppercase text-muted mb-0">
+            <i class="bi bi-credit-card me-2 text-success"></i>Payments
+          </h2>
+          {% if order.is_fully_paid %}
+            <span class="badge text-bg-success">Fully paid</span>
+          {% else %}
+            <span class="badge text-bg-warning text-dark">{{ order.balance_due|floatformat:0 }} UGX due</span>
+          {% endif %}
+        </div>
+
+        {% if payment_rows %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead>
+                <tr class="small text-muted">
+                  <th class="text-end">Amount (UGX)</th>
+                  <th>Method</th>
+                  <th>Reference</th>
+                  <th>Status</th>
+                  <th>Recorded</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in payment_rows %}
+                  <tr>
+                    <td class="text-end fw-semibold">{{ row.payment.amount|floatformat:0 }}</td>
+                    <td class="small">{{ row.payment.get_method_display }}</td>
+                    <td class="small">{{ row.payment.reference|default:"—" }}</td>
+                    <td>
+                      <span class="badge text-bg-{% if row.payment.status == 'CONFIRMED' %}success{% elif row.payment.status == 'PENDING' %}warning text-dark{% else %}secondary{% endif %}">
+                        {{ row.payment.get_status_display }}
+                      </span>
+                    </td>
+                    <td class="small text-muted text-nowrap">
+                      {{ row.payment.recorded_at|date:"d/m/Y" }}
+                      {% if row.payment.decided_by %}
+                        <div>by {{ row.payment.decided_by.username }}</div>
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if row.can_decide %}
+                        <div class="d-flex gap-1 justify-content-end">
+                          <form method="post" action="{% url 'orders:payment_decide' row.payment.pk 'confirm' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="notes" value="">
+                            <button class="btn btn-sm btn-success" title="Confirm payment received">
+                              <i class="bi bi-check-lg"></i>
+                            </button>
+                          </form>
+                          <form method="post" action="{% url 'orders:payment_decide' row.payment.pk 'reject' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="notes" value="">
+                            <button class="btn btn-sm btn-outline-danger" title="Reject payment">
+                              <i class="bi bi-x-lg"></i>
+                            </button>
+                          </form>
+                        </div>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if actions.decide_payment %}
+            <p class="small text-muted mt-2 mb-0">
+              <i class="bi bi-info-circle me-1"></i>
+              Confirmed payments count towards the order total; rejected ones do not.
+            </p>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted mb-0">
+            {% if is_buyer %}
+              No payments recorded yet.
+            {% else %}
+              The buyer has not recorded a payment yet.
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if actions.record_payment %}
+          <hr>
+          <h3 class="h6 fw-bold mb-2">Record a payment</h3>
+          <form method="post" action="{% url 'orders:payment_create' order.pk %}">
+            {% csrf_token %}
+            <div class="row g-2">
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="id_amount">Amount (UGX)</label>
+                {{ payment_form.amount }}
+                {% for error in payment_form.amount.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="id_method">Method</label>
+                {{ payment_form.method }}
+                {% for error in payment_form.method.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="id_reference">Reference</label>
+                {{ payment_form.reference }}
+                {% for error in payment_form.reference.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              </div>
+            </div>
+            <button class="btn btn-success btn-sm mt-3">
+              <i class="bi bi-plus-lg me-1"></i>Record payment
+            </button>
+            <span class="small text-muted ms-2">
+              Outstanding balance: {{ order.balance_due|floatformat:0 }} UGX
+            </span>
+          </form>
+        {% endif %}
+      </div>
+
+      <!-- Delivery -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-truck me-2 text-success"></i>Delivery
+        </h2>
+        {% if delivery %}
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge text-bg-{% if delivery.status == 'RECEIVED' %}success{% elif delivery.status == 'DISPATCHED' %}primary{% else %}secondary{% endif %} fs-6">
+              {{ delivery.get_status_display }}
+            </span>
+            <span class="small text-muted">Opened {{ delivery.created_at|date:"d/m/Y" }}</span>
+          </div>
+          <table class="table table-borderless small mb-0">
+            {% if delivery.dispatched_at %}
+              <tr>
+                <td class="text-muted">Dispatched</td>
+                <td class="text-end fw-semibold">
+                  {{ delivery.dispatched_at|date:"d/m/Y H:i" }}
+                  {% if delivery.dispatched_by %}· {{ delivery.dispatched_by.username }}{% endif %}
+                </td>
+              </tr>
+            {% endif %}
+            {% if delivery.received_at %}
+              <tr>
+                <td class="text-muted">Received</td>
+                <td class="text-end fw-semibold">
+                  {{ delivery.received_at|date:"d/m/Y H:i" }}
+                  {% if delivery.received_by %}· {{ delivery.received_by.username }}{% endif %}
+                </td>
+              </tr>
+            {% endif %}
+            {% if delivery.notes %}
+              <tr>
+                <td class="text-muted">Notes</td>
+                <td class="text-end fst-italic">“{{ delivery.notes }}”</td>
+              </tr>
+            {% endif %}
+          </table>
+
+          {% if actions.dispatch %}
+            <hr>
+            <form method="post" action="{% url 'orders:delivery' order.pk 'dispatch' %}">
+              {% csrf_token %}
+              <label class="form-label small fw-semibold" for="id_dispatch_notes">Dispatch notes</label>
+              <textarea name="notes" id="id_dispatch_notes" rows="2" class="form-control mb-2"
+                        placeholder="Transport, date, condition of produce (optional)"></textarea>
+              <button class="btn btn-primary btn-sm">
+                <i class="bi bi-truck me-1"></i>Mark as dispatched
+              </button>
+            </form>
+          {% endif %}
+
+          {% if actions.receive %}
+            <hr>
+            <form method="post" action="{% url 'orders:delivery' order.pk 'receive' %}">
+              {% csrf_token %}
+              <button class="btn btn-success btn-sm">
+                <i class="bi bi-box-seam me-1"></i>I confirm receipt of this produce
+              </button>
+              <span class="small text-muted ms-2">Only confirm after checking the delivery.</span>
+            </form>
+          {% endif %}
+        {% else %}
+          <p class="small text-muted mb-0">
+            Delivery tracking opens automatically when the seller accepts
+            this order.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Right: actions and timeline -->
+    <div class="col-lg-5">
+
+      <!-- Actions -->
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Actions</h2>
+
+        {% if actions.accept or actions.decline %}
+          <div class="d-flex gap-2 mb-3">
+            {% if actions.accept %}
+              <form method="post" action="{% url 'orders:decide' order.pk 'accept' %}" class="flex-grow-1">
+                {% csrf_token %}
+                <button class="btn btn-success w-100">
+                  <i class="bi bi-check-lg me-1"></i>Accept order
+                </button>
+              </form>
+            {% endif %}
+            {% if actions.decline %}
+              <form method="post" action="{% url 'orders:decide' order.pk 'decline' %}" class="flex-grow-1">
+                {% csrf_token %}
+                <textarea name="notes" rows="2" class="form-control mb-2"
+                          placeholder="Reason (shared with the buyer)"></textarea>
+                <button class="btn btn-outline-danger w-100">
+                  <i class="bi bi-x-lg me-1"></i>Decline
+                </button>
+              </form>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if actions.cancel %}
+          <form method="post" action="{% url 'orders:decide' order.pk 'cancel' %}" class="mb-3">
+            {% csrf_token %}
+            <textarea name="notes" rows="2" class="form-control mb-2"
+                      placeholder="Cancellation reason (optional)"></textarea>
+            <button class="btn btn-outline-secondary w-100"
+                    onclick="return confirm('Cancel this order?');">
+              <i class="bi bi-slash-circle me-1"></i>Cancel order
+            </button>
+          </form>
+        {% endif %}
+
+        {% if actions.complete %}
+          <form method="post" action="{% url 'orders:complete' order.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-success w-100"
+                    onclick="return confirm('Mark this order as completed?');">
+              <i class="bi bi-flag-checkered me-1"></i>Complete order
+            </button>
+          </form>
+        {% endif %}
+
+        {% if not actions.accept and not actions.decline and not actions.cancel and not actions.complete %}
+          <p class="small text-muted mb-0">
+            {% if order.status == 'PENDING' %}
+              Waiting for the seller to accept or decline this order.
+            {% elif order.status == 'ACCEPTED' %}
+              {% if not order.is_fully_paid %}
+                Awaiting full payment ({{ order.balance_due|floatformat:0 }} UGX due).
+              {% elif delivery and delivery.status != 'RECEIVED' %}
+                Awaiting delivery — {{ delivery.get_status_display|lower }}.
+              {% else %}
+                Ready to complete — the seller finalises the order.
+              {% endif %}
+            {% elif order.status == 'COMPLETED' %}
+              Completed {{ order.completed_at|date:"d/m/Y" }} by {{ order.completed_by.username }}.
+            {% else %}
+              This order is closed ({{ order.get_status_display|lower }}).
+            {% endif %}
+          </p>
+        {% endif %}
+      </div>
+
+      <!-- Timeline -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Timeline</h2>
+        <ul class="list-unstyled small mb-0">
+          <li class="d-flex justify-content-between py-1 border-bottom">
+            <span class="text-muted"><i class="bi bi-plus-circle me-2 text-success"></i>Order placed</span>
+            <span class="fw-semibold">{{ order.created_at|date:"d/m/Y H:i" }}</span>
+          </li>
+          {% if order.decided_at %}
+            <li class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted"><i class="bi bi-signpost me-2 text-success"></i>{{ order.get_status_display }}</span>
+              <span class="fw-semibold">{{ order.decided_at|date:"d/m/Y H:i" }}</span>
+            </li>
+          {% endif %}
+          {% if delivery and delivery.dispatched_at %}
+            <li class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted"><i class="bi bi-truck me-2 text-success"></i>Dispatched</span>
+              <span class="fw-semibold">{{ delivery.dispatched_at|date:"d/m/Y H:i" }}</span>
+            </li>
+          {% endif %}
+          {% if delivery and delivery.received_at %}
+            <li class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted"><i class="bi bi-box-seam me-2 text-success"></i>Received</span>
+              <span class="fw-semibold">{{ delivery.received_at|date:"d/m/Y H:i" }}</span>
+            </li>
+          {% endif %}
+          {% if order.completed_at %}
+            <li class="d-flex justify-content-between py-1">
+              <span class="text-muted"><i class="bi bi-flag-checkered me-2 text-success"></i>Completed</span>
+              <span class="fw-semibold">{{ order.completed_at|date:"d/m/Y H:i" }}</span>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- Status explanation -->
+      <div class="alert alert-light border small mt-4 mb-0">
+        <i class="bi bi-info-circle me-1 text-success"></i>
+        Stock is reserved when the order is accepted and released again if
+        an accepted order is cancelled. Payments are confirmed by the
+        seller side; the buyer confirms receipt before completion.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

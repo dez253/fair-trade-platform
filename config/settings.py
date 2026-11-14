@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "cooperatives",
     "marketplace",
     "market_intel",
+    "orders",
 ]
 
 MIDDLEWARE = [

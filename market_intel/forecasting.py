@@ -10,16 +10,17 @@ Honesty rules:
   is trained — otherwise it is skipped (no guesswork).
 - Model fit (R²) and mean absolute error are stored so readers can
   judge reliability themselves.
+
+pandas / numpy / scikit-learn are imported lazily inside the functions
+that train models: they take tens of seconds to import on this
+filesystem, and Django must not pay that cost when it loads the
+URLconf at startup.
 """
 from datetime import timedelta
 from decimal import Decimal
 
-import numpy as np
-import pandas as pd
-from django.db.models import Count, Q
+from django.db.models import Count
 from django.utils import timezone
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, r2_score
 
 from .models import Forecast, PriceRecord
 
@@ -27,8 +28,11 @@ MIN_RECORDS = 8
 METHOD = "LinearRegression"
 
 
-def _features(dates: pd.Series, reference) -> pd.DataFrame:
+def _features(dates, reference):
     """Build the feature matrix: elapsed days + seasonal month encoding."""
+    import numpy as np
+    import pandas as pd
+
     days = (dates - reference).dt.days.astype(float)
     month = dates.dt.month.astype(float)
     # Cyclic encoding keeps December next to January for the model.
@@ -41,12 +45,15 @@ def _features(dates: pd.Series, reference) -> pd.DataFrame:
     )
 
 
-def _train_one(frame: pd.DataFrame, target: str):
+def _train_one(frame, target):
     """Fit a LinearRegression for one target column.
 
     Returns ``(model, reference_date, r2, mae, n)`` or ``None`` when
     there is not enough usable data.
     """
+    from sklearn.linear_model import LinearRegression
+    from sklearn.metrics import mean_absolute_error, r2_score
+
     usable = frame.dropna(subset=[target])
     if len(usable) < MIN_RECORDS:
         return None
@@ -65,9 +72,13 @@ def _train_one(frame: pd.DataFrame, target: str):
 def generate_forecasts(user=None, target_month=None):
     """Train models for every eligible commodity+district pair.
 
-    Returns a summary dict: ``{"created": int, "skipped": int,
-    "insufficient": [...]}``. Pairs below MIN_RECORDS are skipped.
+    Returns a summary dict: ``{"created": int, "target_month": date,
+    "insufficient": [...], "min_records": int}``. Pairs below
+    ``MIN_RECORDS`` are skipped.
     """
+    import numpy as np
+    import pandas as pd
+
     if target_month is None:
         today = timezone.localdate()
         # First day of next month.
@@ -123,7 +134,9 @@ def generate_forecasts(user=None, target_month=None):
         # Predict at mid-month of the target month.
         point = target_month + timedelta(days=15)
         X_new = _features(pd.Series([pd.Timestamp(point)]), price_ref)
-        predicted_price = max(Decimal("0"), Decimal(int(round(price_model.predict(X_new)[0]))))
+        predicted_price = max(
+            Decimal("0"), Decimal(int(round(price_model.predict(X_new)[0])))
+        )
 
         # Quantity model (optional — only if enough records carry a quantity).
         predicted_qty = None
