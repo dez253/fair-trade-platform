@@ -42,6 +42,7 @@
               <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="{% url 'accounts:redirect_by_role' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
                 <li><a class="dropdown-item" href="{% url 'orders:list' %}"><i class="bi bi-bag-check me-2"></i>Orders</a></li>
+                <li><a class="dropdown-item" href="{% url 'traceability:list' %}"><i class="bi bi-upc-scan me-2"></i>Traceability</a></li>
                 <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>Profile</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
@@ -100,6 +101,7 @@
             <li><a href="{% url 'market_intel:trends' %}" class="text-decoration-none opacity-75">Trends</a></li>
             <li><a href="{% url 'market_intel:scores' %}" class="text-decoration-none opacity-75">Fair-Trade Scores</a></li>
             <li><a href="{% url 'market_intel:forecasts' %}" class="text-decoration-none opacity-75">Forecasts</a></li>
+            <li><a href="{% url 'traceability:lookup' %}" class="text-decoration-none opacity-75">Trace Produce</a></li>
             <li><a href="{% url 'home' %}#how-it-works" class="text-decoration-none opacity-75">How It Works</a></li>
           </ul>
         </div>

@@ -214,6 +214,7 @@ def _detail_context(request, order, order_form=None, payment_form=None):
         "payment_status_labels": dict(Payment.Status.choices),
         "delivery_status_labels": dict(Delivery.Status.choices),
         "method_labels": dict(Payment.Method.choices),
+        "batches": order.batches.select_related("commodity", "unit"),
     }
     if order_form is not None:
         context["order_form"] = order_form

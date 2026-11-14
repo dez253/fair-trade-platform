@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Batch {{ batch.batch_code }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'traceability:list' %}" class="text-white-50">Batches</a></li>
+        <li class="breadcrumb-item active text-white">{{ batch.batch_code }}</li>
+      </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div>
+        <h1 class="h3 fw-bold mb-1"><i class="bi bi-upc-scan me-2"></i>{{ batch.batch_code }}</h1>
+        <p class="opacity-75 mb-0">
+          {{ batch.commodity.name }} · {{ batch.quantity|floatformat:2 }} {{ batch.unit.symbol }}
+          · harvested {{ batch.harvest_date|date:"d/m/Y" }}
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'traceability:public' batch.trace_token %}" class="btn btn-outline-light" target="_blank">
+          <i class="bi bi-globe me-1"></i>Public trace page
+        </a>
+        {% if event_form %}
+          <a href="{% url 'traceability:edit' batch.pk %}" class="btn btn-warning">
+            <i class="bi bi-pencil me-1"></i>Edit
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Left: facts + timeline -->
+    <div class="col-lg-7">
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">Batch facts</h2>
+        <table class="table table-borderless small mb-0">
+          <tr>
+            <td class="text-muted">Batch code</td>
+            <td class="text-end fw-semibold font-monospace">{{ batch.batch_code }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Produce</td>
+            <td class="text-end fw-semibold">{{ batch.commodity.name }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Farmer</td>
+            <td class="text-end fw-semibold">{{ batch.farmer.public_name }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Cooperative</td>
+            <td class="text-end fw-semibold">{{ batch.cooperative.name|default:"—" }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Location</td>
+            <td class="text-end fw-semibold">
+              {{ batch.farmer.parish|default:batch.farmer.sub_county }}, {{ batch.farmer.district }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Quantity</td>
+            <td class="text-end fw-semibold">{{ batch.quantity|floatformat:2 }} {{ batch.unit.symbol }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Grade</td>
+            <td class="text-end fw-semibold">{{ batch.get_quality_grade_display }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Harvest date</td>
+            <td class="text-end fw-semibold">{{ batch.harvest_date|date:"d/m/Y" }}</td>
+          </tr>
+          {% if batch.listing %}
+            <tr>
+              <td class="text-muted">Linked listing</td>
+              <td class="text-end">
+                <a href="{% url 'marketplace:detail' batch.listing.pk %}" class="fw-semibold text-decoration-none">
+                  {{ batch.listing.commodity.name }} · Grade {{ batch.listing.quality_grade }}
+                </a>
+              </td>
+            </tr>
+          {% endif %}
+          {% if batch.order %}
+            <tr>
+              <td class="text-muted">Linked order</td>
+              <td class="text-end">
+                <a href="{% url 'orders:detail' batch.order.pk %}" class="fw-semibold text-decoration-none">
+                  {{ batch.order.order_number }}
+                </a>
+              </td>
+            </tr>
+          {% endif %}
+          <tr>
+            <td class="text-muted">Recorded by</td>
+            <td class="text-end fw-semibold">{{ batch.created_by.get_full_name|default:batch.created_by.username|default:"—" }}</td>
+          </tr>
+        </table>
+        {% if batch.notes %}
+          <hr>
+          <div class="small">
+            <span class="text-muted">Handling notes:</span>
+            <div class="fst-italic">“{{ batch.notes }}”</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Timeline -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-signpost-split me-2 text-success"></i>Chain of custody ({{ events|length }} event{{ events|length|pluralize }})
+        </h2>
+        <ul class="list-unstyled mb-0">
+          {% for event in events %}
+            <li class="d-flex gap-3 py-2 {% if not forloop.last %}border-bottom{% endif %}">
+              <div class="text-success fs-5 lh-1 pt-1">
+                <i class="bi bi-{% if event.event_type == 'HARVESTED' %}flower1{% elif event.event_type == 'INSPECTED' %}search{% elif event.event_type == 'PACKED' %}box-seam{% elif event.event_type == 'LISTED' %}shop{% elif event.event_type == 'DISPATCHED' %}truck{% else %}check-circle{% endif %}"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between flex-wrap gap-2">
+                  <span class="fw-semibold">{{ event.get_event_type_display }}</span>
+                  <span class="small text-muted">{{ event.occurred_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                {% if event.description %}
+                  <div class="small text-muted">{{ event.description }}</div>
+                {% endif %}
+                <div class="small text-muted">
+                  {% if event.location %}<i class="bi bi-geo-alt me-1"></i>{{ event.location }} · {% endif %}
+                  recorded by {{ event.recorded_by.get_full_name|default:event.recorded_by.username|default:"platform" }}
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right: QR + add event -->
+    <div class="col-lg-5">
+      <div class="ft-card p-4 text-center">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">QR label</h2>
+        <img src="{% url 'traceability:qr' batch.trace_token %}"
+             alt="QR code linking to the public trace page for {{ batch.batch_code }}"
+             class="img-fluid" style="max-width: 220px;">
+        <p class="small text-muted mt-3 mb-2">
+          Scan to open the public trace page — no account needed.
+        </p>
+        <div class="font-monospace small text-break mb-3">{{ batch.trace_path }}</div>
+        <div class="d-flex gap-2 justify-content-center">
+          <a href="{% url 'traceability:public' batch.trace_token %}" class="btn btn-success btn-sm" target="_blank">
+            <i class="bi bi-globe me-1"></i>Open trace page
+          </a>
+          <button class="btn btn-outline-success btn-sm" onclick="window.print();">
+            <i class="bi bi-printer me-1"></i>Print label
+          </button>
+        </div>
+      </div>
+
+      <!-- Add event -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-plus-circle me-2 text-success"></i>Record next event
+        </h2>
+        {% if event_form %}
+          <form method="post" action="{% url 'traceability:event_create' batch.pk %}">
+            {% csrf_token %}
+            {% if event_form.non_field_errors %}
+              <div class="alert alert-danger py-2 small">
+                {% for error in event_form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+              </div>
+            {% endif %}
+            <div class="mb-2">
+              <label class="form-label small fw-semibold" for="id_event_type">Event</label>
+              {{ event_form.event_type }}
+              {% for error in event_form.event_type.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold" for="id_occurred_at">When</label>
+              {{ event_form.occurred_at }}
+              {% for error in event_form.occurred_at.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold" for="id_location">Location (optional)</label>
+              {{ event_form.location }}
+              {% for error in event_form.location.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" for="id_description">Detail (optional)</label>
+              {{ event_form.description }}
+              {% for error in event_form.description.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <button class="btn btn-success btn-sm w-100">
+              <i class="bi bi-plus-lg me-1"></i>Add event to timeline
+            </button>
+          </form>
+        {% else %}
+          <p class="small text-muted mb-0">
+            Buyers can read this timeline; the farmer, cooperative or an
+            administrator records new steps such as dispatch and receipt.
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="alert alert-light border small mt-4 mb-0">
+        <i class="bi bi-shield-check me-1 text-success"></i>
+        Events are append-only facts recorded by platform participants.
+        This is a supply-chain record, not a laboratory or government
+        certificate.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

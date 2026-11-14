@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Trace {{ batch.batch_code }} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1"><i class="bi bi-upc-scan me-2"></i>Produce Trace</h1>
+      <p class="opacity-75 mb-0">
+        Scan-verified provenance record — no account required.
+      </p>
+    </div>
+    <img src="{% url 'traceability:qr' batch.trace_token %}" alt="QR code for this trace page"
+         class="rounded border bg-white" width="72" height="72">
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+      <!-- Identity -->
+      <div class="ft-card p-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+          <div>
+            <span class="badge text-bg-success font-monospace">{{ batch.batch_code }}</span>
+            <h2 class="h4 fw-bold mt-2 mb-0">{{ batch.commodity.name }}</h2>
+            <div class="text-muted">
+              {{ batch.quantity|floatformat:2 }} {{ batch.unit.symbol }}
+              · {{ batch.get_quality_grade_display }}
+            </div>
+          </div>
+          <div class="text-end small text-muted">
+            <div>Harvested</div>
+            <div class="fw-bold text-dark fs-5">{{ batch.harvest_date|date:"d/m/Y" }}</div>
+          </div>
+        </div>
+
+        <table class="table table-borderless small mb-0">
+          <tr>
+            <td class="text-muted">Grown by</td>
+            <td class="text-end fw-semibold">{{ batch.farmer.public_name }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Location</td>
+            <td class="text-end fw-semibold">
+              {{ batch.farmer.parish|default:batch.farmer.sub_county }}, {{ batch.farmer.district }} District, Uganda
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Cooperative</td>
+            <td class="text-end fw-semibold">{{ batch.cooperative.name|default:"Independent farmer" }}</td>
+          </tr>
+          {% if listing_visible and batch.listing %}
+            <tr>
+              <td class="text-muted">Currently listed</td>
+              <td class="text-end">
+                <a href="{% url 'marketplace:detail' batch.listing.pk %}" class="fw-semibold text-decoration-none">
+                  View listing <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </td>
+            </tr>
+          {% endif %}
+        </table>
+
+        {% if batch.notes %}
+          <hr>
+          <div class="small">
+            <span class="text-muted">Handling notes:</span>
+            <div class="fst-italic">“{{ batch.notes }}”</div>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Chain of custody -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-signpost-split me-2 text-success"></i>Chain of custody
+        </h2>
+        <ul class="list-unstyled mb-0">
+          {% for event in events %}
+            <li class="d-flex gap-3 py-2 {% if not forloop.last %}border-bottom{% endif %}">
+              <div class="text-success fs-5 lh-1 pt-1">
+                <i class="bi bi-{% if event.event_type == 'HARVESTED' %}flower1{% elif event.event_type == 'INSPECTED' %}search{% elif event.event_type == 'PACKED' %}box-seam{% elif event.event_type == 'LISTED' %}shop{% elif event.event_type == 'DISPATCHED' %}truck{% else %}check-circle{% endif %}"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between flex-wrap gap-2">
+                  <span class="fw-semibold">{{ event.get_event_type_display }}</span>
+                  <span class="small text-muted">{{ event.occurred_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                {% if event.description %}
+                  <div class="small text-muted">{{ event.description }}</div>
+                {% endif %}
+                {% if event.location %}
+                  <div class="small text-muted"><i class="bi bi-geo-alt me-1"></i>{{ event.location }}</div>
+                {% endif %}
+              </div>
+            </li>
+          {% empty %}
+            <li class="small text-muted">No events recorded yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Honesty note -->
+      <div class="alert alert-light border small mt-4">
+        <i class="bi bi-info-circle me-1 text-success"></i>
+        <strong>About this record:</strong> events are recorded by the
+        farmer, their cooperative or platform administrators as the
+        produce moves. This is a supply-chain provenance record — not a
+        laboratory analysis or government certificate. Prices and buyer
+        identities are never published here.
+        <div class="mt-2">
+          Verify this page really belongs to FairTradeUG by re-scanning
+          the QR code printed on the label.
+        </div>
+      </div>
+
+      <div class="text-center small text-muted mt-3">
+        <a href="{% url 'traceability:lookup' %}" class="text-decoration-none">
+          <i class="bi bi-upc me-1"></i>Trace another batch by code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

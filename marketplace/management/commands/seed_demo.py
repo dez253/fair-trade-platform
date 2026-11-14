@@ -26,6 +26,7 @@ from farmers.models import Farmer
 from market_intel.models import Forecast, PriceRecord
 from marketplace.models import ProduceListing
 from orders.models import Delivery, Order, Payment
+from traceability.models import TraceBatch, TraceEvent
 
 DEMO_PASSWORD = "FairTradeUG-demo"  # printed by the command; demo only.
 DEMO_EMAIL_SUFFIX = "@demo.ftug.test"
@@ -234,6 +235,29 @@ class Command(BaseCommand):
         ("DEMO-ORD-005", "samuel_ssekandi", "Beans", "30", "cancelled"),
     ]
 
+    # Demo traceability batches. Each carries a fixed trace_token so the
+    # seed stays idempotent (batch codes are generated per run).
+    # (trace_token, order_number | (farmer, commodity), extra events)
+    DEMO_BATCHES = [
+        # Fulfils the accepted maize order — dispatched, not yet received.
+        ("demo-trace-001", {"order": "DEMO-ORD-001"},
+         ["INSPECTED", "PACKED", "LISTED", "DISPATCHED"]),
+        # Fulfils the completed matooke order — full journey.
+        ("demo-trace-002", {"order": "DEMO-ORD-003"},
+         ["INSPECTED", "PACKED", "LISTED", "DISPATCHED", "RECEIVED"]),
+        # A standalone beans batch still on the marketplace.
+        ("demo-trace-003", {"farmer": "samuel_ssekandi", "commodity": "Beans"},
+         ["INSPECTED", "PACKED", "LISTED"]),
+    ]
+
+    EVENT_TEXT = {
+        "INSPECTED": "Graded and inspected by the cooperative officer.",
+        "PACKED": "Bagged, tagged and stored before dispatch.",
+        "LISTED": "Offered on the FairTradeUG marketplace.",
+        "DISPATCHED": "Handed to transport for delivery to the buyer.",
+        "RECEIVED": "Received and checked by the buyer.",
+    }
+
     # ------------------------------------------------------------------
     def add_arguments(self, parser):
         parser.add_argument(
@@ -250,6 +274,7 @@ class Command(BaseCommand):
         self._seed_cooperatives()
         self._seed_farmers_and_listings()
         self._seed_orders()
+        self._seed_traceability()
         self._seed_price_records()
 
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
@@ -265,6 +290,7 @@ class Command(BaseCommand):
     def _clear(self):
         demo_users = User.objects.filter(email__endswith=DEMO_EMAIL_SUFFIX)
         # Trade records must go before the users/listings they protect.
+        TraceBatch.objects.filter(farmer__user__in=demo_users).delete()
         demo_orders = Order.objects.filter(buyer__in=demo_users)
         Payment.objects.filter(order__in=demo_orders).delete()
         demo_orders.delete()
@@ -543,6 +569,131 @@ class Command(BaseCommand):
             f"({created_count} newly created), "
             f"{Payment.objects.count()} payments, "
             f"{Delivery.objects.count()} deliveries."
+        )
+
+    # ------------------------------------------------------------------
+    def _seed_traceability(self):
+        """Demo trace batches with full chain-of-custody timelines.
+
+        Idempotent via the fixed demo trace_token values. The harvest
+        event is created automatically; later events are appended here.
+        """
+        from datetime import datetime, time as dt_time
+
+        from django.utils import timezone
+
+        def _at(date):
+            """Noon on ``date``, clamped to the present moment."""
+            moment = timezone.make_aware(
+                datetime.combine(date, dt_time(12, 0))
+            )
+            return min(moment, timezone.now())
+
+        created_count = 0
+        for token, link, extra_events in self.DEMO_BATCHES:
+            if "order" in link:
+                order = Order.objects.filter(
+                    order_number=link["order"]
+                ).select_related("listing").first()
+                if order is None:
+                    self.stdout.write(
+                        self.style.WARNING(
+                            f"  Skipping batch {token}: order "
+                            f"{link['order']} not found."
+                        )
+                    )
+                    continue
+                listing = order.listing
+                quantity = order.quantity
+                order_obj = order
+            else:
+                listing = ProduceListing.objects.filter(
+                    farmer__user__username=link["farmer"],
+                    commodity__name=link["commodity"],
+                    status=ProduceListing.Status.APPROVED,
+                ).order_by("-created_at").first()
+                if listing is None:
+                    self.stdout.write(
+                        self.style.WARNING(
+                            f"  Skipping batch {token}: no live listing "
+                            f"for {link['farmer']}'s {link['commodity']}."
+                        )
+                    )
+                    continue
+                quantity = listing.quantity_available
+                order_obj = None
+
+            batch, created = TraceBatch.objects.get_or_create(
+                trace_token=token,
+                defaults={
+                    "farmer": listing.farmer,
+                    "cooperative": listing.cooperative,
+                    "commodity": listing.commodity,
+                    "unit": listing.unit,
+                    "listing": listing,
+                    "order": order_obj,
+                    "quantity": quantity,
+                    "harvest_date": listing.harvest_date,
+                    "quality_grade": listing.quality_grade,
+                    "notes": (
+                        "Sun-dried, hand-sorted and bagged on the farm."
+                    ),
+                    "created_by": listing.farmer.user,
+                },
+            )
+            if not created:
+                continue
+            created_count += 1
+
+            officer_user = None
+            if listing.cooperative_id:
+                from cooperatives.models import CooperativeOfficer
+
+                assignment = CooperativeOfficer.objects.filter(
+                    cooperative=listing.cooperative
+                ).select_related("user").first()
+                officer_user = (
+                    assignment.user if assignment else listing.farmer.user
+                )
+            else:
+                officer_user = listing.farmer.user
+
+            day = batch.harvest_date
+            for index, event_type in enumerate(extra_events, start=1):
+                day = day + timedelta(days=1)
+                occurred = _at(day)
+                # Dispatch/receive follow the real delivery record when
+                # this batch fulfils an order.
+                if (
+                    event_type == "DISPATCHED"
+                    and order_obj is not None
+                    and hasattr(order_obj, "delivery")
+                ):
+                    delivery = order_obj.delivery
+                    if delivery.dispatched_at:
+                        occurred = delivery.dispatched_at
+                if (
+                    event_type == "RECEIVED"
+                    and order_obj is not None
+                    and hasattr(order_obj, "delivery")
+                ):
+                    delivery = order_obj.delivery
+                    if delivery.received_at:
+                        occurred = delivery.received_at
+                TraceEvent.objects.create(
+                    batch=batch,
+                    event_type=event_type,
+                    occurred_at=occurred,
+                    description=self.EVENT_TEXT.get(event_type, ""),
+                    location=f"{listing.farmer.sub_county}, "
+                    f"{listing.farmer.district}",
+                    recorded_by=officer_user,
+                )
+
+        self.stdout.write(
+            f"  {TraceBatch.objects.count()} trace batches "
+            f"({created_count} newly created), "
+            f"{TraceEvent.objects.count()} chain-of-custody events."
         )
 
     # ------------------------------------------------------------------

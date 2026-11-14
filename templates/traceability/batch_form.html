@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{% if batch %}Edit {{ batch.batch_code }}{% else %}Record Batch{% endif %} — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'traceability:list' %}" class="text-white-50">Batches</a></li>
+        <li class="breadcrumb-item active text-white">{% if batch %}Edit{% else %}Record batch{% endif %}</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-1">
+      <i class="bi bi-{% if batch %}pencil{% else %}plus-lg{% endif %} me-2"></i>
+      {% if batch %}Edit batch {{ batch.batch_code }}{% else %}Record a harvest batch{% endif %}
+    </h1>
+    <p class="opacity-75 mb-0">
+      Batches are provenance records — no prices involved. The harvest event is added automatically.
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="ft-card p-4">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% if batch_form.non_field_errors %}
+            <div class="alert alert-danger">
+              {% for error in batch_form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="id_farmer">Farmer</label>
+              {{ batch_form.farmer }}
+              {% for error in batch_form.farmer.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              <div class="form-text">You can record batches for{% if user.role == "FARMER" %} yourself{% else %} farmers in your cooperative{% endif %} only.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="id_commodity">Commodity</label>
+              {{ batch_form.commodity }}
+              {% for error in batch_form.commodity.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold" for="id_quantity">Quantity</label>
+              {{ batch_form.quantity }}
+              {% for error in batch_form.quantity.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold" for="id_harvest_date">Harvest date</label>
+              {{ batch_form.harvest_date }}
+              {% for error in batch_form.harvest_date.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold" for="id_quality_grade">Grade</label>
+              {{ batch_form.quality_grade }}
+              {% for error in batch_form.quality_grade.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="id_listing">Linked listing (optional)</label>
+              {{ batch_form.listing }}
+              {% for error in batch_form.listing.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              <div class="form-text">Only your live listings are offered.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="id_order">Linked order (optional)</label>
+              {{ batch_form.order }}
+              {% for error in batch_form.order.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+              <div class="form-text">Accepted or completed orders only.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold" for="id_notes">Handling notes (optional)</label>
+              {{ batch_form.notes }}
+              {% for error in batch_form.notes.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-success fw-semibold">
+              <i class="bi bi-check-lg me-1"></i>{% if batch %}Save changes{% else %}Record batch{% endif %}
+            </button>
+            <a href="{% url 'traceability:list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="alert alert-light border small">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-2">What happens next?</h2>
+        <ul class="mb-0 ps-3">
+          <li>The <strong>harvest event</strong> is stamped automatically.</li>
+          <li>You get a <strong>batch code</strong> and an unguessable <strong>QR code</strong>.</li>
+          <li>Buyers scan the QR to see the full chain of custody — no account needed.</li>
+          <li>Later steps (inspect, pack, dispatch, receive) are added to the timeline.</li>
+        </ul>
+      </div>
+      <div class="alert alert-light border small">
+        <i class="bi bi-eye me-1 text-success"></i>
+        The public page shows <strong>provenance only</strong>: produce,
+        farmer, cooperative, grade and dates. Never prices or buyer details.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

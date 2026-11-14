@@ -106,6 +106,11 @@ def listing_detail_context(request, listing, order_form=None):
     context = {
         "listing": listing,
         "score": score_listing(listing),
+        # Traceability batches offered through this listing (the page
+        # itself is already gated to public/participants).
+        "batches": listing.batches.select_related(
+            "commodity", "unit"
+        ).order_by("-harvest_date"),
     }
     if can_order:
         context["order_form"] = order_form or OrderForm(listing=listing)

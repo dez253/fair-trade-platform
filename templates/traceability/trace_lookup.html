@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Trace a Batch — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container">
+    <h1 class="h3 fw-bold mb-1"><i class="bi bi-upc me-2"></i>Trace a Batch</h1>
+    <p class="opacity-75 mb-0">
+      Enter the batch code printed on the label — or scan its QR code with your phone.
+    </p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="ft-card p-4">
+        <form method="post">
+          {% csrf_token %}
+          <label class="form-label small fw-semibold" for="id_code">Batch code</label>
+          <input type="text" name="code" id="id_code" class="form-control font-monospace"
+                 placeholder="e.g. FTB-261114-A3F9C2" required autofocus>
+          <button class="btn btn-success w-100 mt-3 fw-semibold">
+            <i class="bi bi-search me-1"></i>Find batch
+          </button>
+        </form>
+        <p class="small text-muted mt-3 mb-0">
+          Batch codes look like <span class="font-monospace">FTB-YYMMDD-XXXXXX</span>.
+          The trace page shows where the produce grew, who stands behind it
+          and every recorded step — no login needed.
+        </p>
+      </div>
+      <div class="text-center small text-muted mt-3">
+        <a href="{% url 'marketplace:browse' %}" class="text-decoration-none">
+          <i class="bi bi-shop me-1"></i>Browse the marketplace instead
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
