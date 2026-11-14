@@ -35,6 +35,17 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'market_intel:forecasts' %}">Forecasts</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#how-it-works">How It Works</a></li>
           {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link position-relative" href="{% url 'notifications:list' %}"
+                 title="Notifications" aria-label="Notifications">
+                <i class="bi bi-bell fs-5"></i>
+                {% if unread_count %}
+                  <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle">
+                    {{ unread_count }}
+                  </span>
+                {% endif %}
+              </a>
+            </li>
             <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="bi bi-person-circle me-1"></i>{{ user.get_full_name|default:user.username }}
@@ -43,6 +54,8 @@
                 <li><a class="dropdown-item" href="{% url 'accounts:redirect_by_role' %}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
                 <li><a class="dropdown-item" href="{% url 'orders:list' %}"><i class="bi bi-bag-check me-2"></i>Orders</a></li>
                 <li><a class="dropdown-item" href="{% url 'traceability:list' %}"><i class="bi bi-upc-scan me-2"></i>Traceability</a></li>
+                <li><a class="dropdown-item" href="{% url 'reports:summary' %}"><i class="bi bi-file-earmark-bar-graph me-2"></i>Reports</a></li>
+                <li><a class="dropdown-item" href="{% url 'notifications:list' %}"><i class="bi bi-bell me-2"></i>Notifications{% if unread_count %} <span class="badge text-bg-danger">{{ unread_count }}</span>{% endif %}</a></li>
                 <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>Profile</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>

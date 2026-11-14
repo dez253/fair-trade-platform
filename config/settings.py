@@ -79,7 +79,9 @@ INSTALLED_APPS = [
     "cooperatives",
     "marketplace",
     "market_intel",
+    "notifications",
     "orders",
+    "reports",
     "traceability",
 ]
 
@@ -105,6 +107,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "notifications.context_processors.unread_notifications",
             ],
         },
     },

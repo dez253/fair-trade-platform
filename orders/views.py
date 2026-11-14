@@ -30,6 +30,7 @@ from farmers.models import Farmer
 from marketplace.forms import OrderForm, PaymentForm
 from marketplace.models import ProduceListing
 from marketplace.views import listing_detail_context
+from notifications.services import notify, seller_side_users
 
 from .models import Delivery, Order, Payment
 
@@ -277,6 +278,13 @@ def order_create(request, pk):
     order.listing = listing
     order.unit_price = listing.price_per_unit  # frozen for this deal
     order.save()
+    notify(
+        seller_side_users(listing),
+        f"New order {order.order_number} placed for "
+        f"{listing.commodity.name}",
+        actor=request.user,
+        link=f"/orders/{order.pk}/",
+    )
     messages.success(
         request,
         f"Order {order.order_number} placed — awaiting the seller's "
@@ -305,6 +313,13 @@ def order_decide(request, pk, action):
             if not is_seller:
                 raise PermissionDenied
             order.accept(user)
+            notify(
+                [order.buyer],
+                f"Order {order.order_number} accepted — stock reserved "
+                "and delivery tracking opened.",
+                actor=user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.success(
                 request,
                 f"Order {order.order_number} accepted — stock reserved "
@@ -314,6 +329,13 @@ def order_decide(request, pk, action):
             if not is_seller:
                 raise PermissionDenied
             order.decline(user, notes)
+            notify(
+                [order.buyer],
+                f"Order {order.order_number} declined."
+                + (f" Reason: {notes}" if notes else ""),
+                actor=user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.info(
                 request, f"Order {order.order_number} declined."
             )
@@ -326,6 +348,18 @@ def order_decide(request, pk, action):
                     "the seller's decision."
                 )
             order.cancel(user, notes)
+            other_side = (
+                seller_side_users(order.listing)
+                if is_buyer
+                else [order.buyer]
+            )
+            notify(
+                other_side,
+                f"Order {order.order_number} cancelled."
+                + (f" Note: {notes}" if notes else ""),
+                actor=user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.info(
                 request, f"Order {order.order_number} cancelled."
             )
@@ -366,6 +400,13 @@ def payment_create(request, pk):
     payment.order = order
     payment.recorded_by = request.user
     payment.save()
+    notify(
+        seller_side_users(order.listing),
+        f"Payment of {payment.amount:,.0f} UGX recorded for order "
+        f"{order.order_number} — awaiting confirmation.",
+        actor=request.user,
+        link=f"/orders/{order.pk}/",
+    )
     messages.success(
         request,
         f"Payment of {payment.amount:,.0f} UGX recorded — awaiting "
@@ -392,12 +433,27 @@ def payment_decide(request, pk, action):
     try:
         if action == "confirm":
             payment.confirm(request.user, notes)
+            notify(
+                [order.buyer],
+                f"Payment of {payment.amount:,.0f} UGX confirmed for "
+                f"order {order.order_number}.",
+                actor=request.user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.success(
                 request,
                 f"Payment of {payment.amount:,.0f} UGX confirmed.",
             )
         elif action == "reject":
             payment.reject(request.user, notes)
+            notify(
+                [order.buyer],
+                f"Payment of {payment.amount:,.0f} UGX rejected for "
+                f"order {order.order_number}."
+                + (f" Reason: {notes}" if notes else ""),
+                actor=request.user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.info(request, "Payment rejected.")
         else:
             messages.error(request, "Unknown payment action.")
@@ -436,11 +492,25 @@ def delivery_transition(request, pk, action):
             if not is_seller:
                 raise PermissionDenied
             delivery.dispatch(user, notes)
+            notify(
+                [order.buyer],
+                f"Order {order.order_number} dispatched — delivery is "
+                "on its way.",
+                actor=user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.success(request, "Delivery marked as dispatched.")
         elif action == "receive":
             if not (is_buyer or is_admin):
                 raise PermissionDenied
             delivery.receive(user)
+            notify(
+                seller_side_users(order.listing),
+                f"Buyer confirmed receipt of order "
+                f"{order.order_number}.",
+                actor=user,
+                link=f"/orders/{order.pk}/",
+            )
             messages.success(
                 request,
                 "Receipt confirmed — the seller can now complete the "
@@ -465,6 +535,13 @@ def order_complete(request, pk):
 
     try:
         order.complete(request.user)
+        notify(
+            [order.buyer],
+            f"Order {order.order_number} completed — thank you for "
+            "trading fairly.",
+            actor=request.user,
+            link=f"/orders/{order.pk}/",
+        )
         messages.success(
             request,
             f"Order {order.order_number} completed. Thank you for "

@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block title %}Summary Report — FairTradeUG{% endblock %}
+
+{% block content %}
+<div class="ft-page-header">
+  <div class="container d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1"><i class="bi bi-file-earmark-bar-graph me-2"></i>Summary Report</h1>
+      <p class="opacity-75 mb-0">{{ scope_label }} — figures from your own scope of the platform.</p>
+    </div>
+    <a href="{% url 'reports:summary_pdf' %}?from={{ from_value }}&to={{ to_value }}"
+       class="btn btn-warning fw-semibold">
+      <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
+    </a>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <!-- Period filter -->
+  <form method="get" class="ft-card p-4 mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-sm-5 col-md-3">
+        <label class="form-label small fw-semibold" for="id_from">From</label>
+        <input type="date" name="from" id="id_from" value="{{ from_value }}" class="form-control">
+      </div>
+      <div class="col-sm-5 col-md-3">
+        <label class="form-label small fw-semibold" for="id_to">To</label>
+        <input type="date" name="to" id="id_to" value="{{ to_value }}" class="form-control">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-outline-success"><i class="bi bi-funnel me-1"></i>Apply period</button>
+      </div>
+      {% if from_value or to_value %}
+        <div class="col-auto">
+          <a href="{% url 'reports:summary' %}" class="btn btn-outline-secondary">Clear</a>
+        </div>
+      {% endif %}
+      <div class="col-auto small text-muted ms-auto">
+        Dates shown dd/mm/yyyy · all amounts in UGX
+      </div>
+    </div>
+  </form>
+
+  <!-- Headline figures -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="small text-muted text-uppercase">Orders in period</div>
+        <div class="fs-3 fw-bold">{{ order_total }}</div>
+        <div class="small text-muted mt-2">Across every status</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="small text-muted text-uppercase">Confirmed payments</div>
+        <div class="fs-3 fw-bold text-success">{{ revenue_ugx|floatformat:0 }}<span class="fs-6 text-muted"> UGX</span></div>
+        <div class="small text-muted mt-2">Money actually confirmed</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="small text-muted text-uppercase">Order value</div>
+        <div class="fs-3 fw-bold">{{ order_value_ugx|floatformat:0 }}<span class="fs-6 text-muted"> UGX</span></div>
+        <div class="small text-muted mt-2">Frozen prices × quantity</div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="small text-muted text-uppercase">Traceability batches</div>
+        <div class="fs-3 fw-bold">{{ batch_count }}</div>
+        <div class="small text-muted mt-2">In your scope</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Orders by status -->
+    <div class="col-lg-6">
+      <div class="ft-card p-4 h-100">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-bag-check me-2 text-success"></i>Orders by status
+        </h2>
+        <table class="table table-borderless small mb-0">
+          <thead>
+            <tr class="small text-muted">
+              <th>Status</th>
+              <th class="text-end">Orders</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for value, label, count in status_counts %}
+              <tr>
+                <td>{{ label }}</td>
+                <td class="text-end fw-semibold">{{ count }}</td>
+              </tr>
+            {% endfor %}
+            <tr class="border-top">
+              <td class="fw-bold">Total</td>
+              <td class="text-end fw-bold">{{ order_total }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Records in scope -->
+    <div class="col-lg-6">
+      <div class="ft-card p-4 h-100">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-clipboard-data me-2 text-success"></i>Records in scope
+        </h2>
+        <table class="table table-borderless small mb-0">
+          <tr>
+            <td class="text-muted">Listings</td>
+            <td class="text-end fw-semibold">{{ listing_count }} ({{ listing_live_count }} live)</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Traceability batches</td>
+            <td class="text-end fw-semibold">{{ batch_count }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Payments recorded</td>
+            <td class="text-end fw-semibold">{{ payment_count }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Average order value</td>
+            <td class="text-end fw-semibold">{{ avg_order_ugx|floatformat:0 }} UGX</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top commodities -->
+    <div class="col-12">
+      <div class="ft-card p-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-bar-chart me-2 text-success"></i>Top commodities by ordered value
+        </h2>
+        {% if top_commodities %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr class="small text-muted">
+                  <th>Commodity</th>
+                  <th class="text-end">Orders</th>
+                  <th class="text-end">Quantity</th>
+                  <th class="text-end">Value (UGX)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in top_commodities %}
+                  <tr>
+                    <td class="fw-semibold">{{ row.name }}</td>
+                    <td class="text-end">{{ row.orders }}</td>
+                    <td class="text-end">{{ row.quantity|floatformat:2 }} {{ row.unit }}</td>
+                    <td class="text-end fw-semibold">{{ row.value|floatformat:0 }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted small mb-0">No orders in this period for your scope.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <p class="small text-muted mt-4 mb-0">
+    <i class="bi bi-info-circle me-1 text-success"></i>
+    Figures cover confirmed platform records only — sample project data,
+    not audited financial statements.
+  </p>
+</div>
+{% endblock %}

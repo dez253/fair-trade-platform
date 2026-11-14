@@ -20,9 +20,16 @@
           {{ listing.commodity.name }} · placed {{ order.created_at|date:"d/m/Y" }}
         </p>
       </div>
-      <span class="badge text-bg-{% if order.status == 'COMPLETED' %}success{% elif order.status == 'ACCEPTED' %}primary{% elif order.status == 'PENDING' %}warning text-dark{% else %}secondary{% endif %} fs-6">
-        {{ order.get_status_display }}
-      </span>
+      <div class="d-flex align-items-center gap-2">
+        {% if order.status == "ACCEPTED" or order.status == "COMPLETED" %}
+          <a href="{% url 'reports:contract' order.pk %}" class="btn btn-warning btn-sm fw-semibold">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Contract (PDF)
+          </a>
+        {% endif %}
+        <span class="badge text-bg-{% if order.status == 'COMPLETED' %}success{% elif order.status == 'ACCEPTED' %}primary{% elif order.status == 'PENDING' %}warning text-dark{% else %}secondary{% endif %} fs-6">
+          {{ order.get_status_display }}
+        </span>
+      </div>
     </div>
   </div>
 </div>

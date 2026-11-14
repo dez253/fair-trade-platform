@@ -25,6 +25,7 @@ from cooperatives.models import (
 from farmers.models import Farmer
 from market_intel.models import Forecast, PriceRecord
 from marketplace.models import ProduceListing
+from notifications.models import Notification
 from orders.models import Delivery, Order, Payment
 from traceability.models import TraceBatch, TraceEvent
 
@@ -275,6 +276,7 @@ class Command(BaseCommand):
         self._seed_farmers_and_listings()
         self._seed_orders()
         self._seed_traceability()
+        self._seed_notifications()
         self._seed_price_records()
 
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
@@ -694,6 +696,68 @@ class Command(BaseCommand):
             f"  {TraceBatch.objects.count()} trace batches "
             f"({created_count} newly created), "
             f"{TraceEvent.objects.count()} chain-of-custody events."
+        )
+
+    # ------------------------------------------------------------------
+    def _seed_notifications(self):
+        """A few demo notifications so the navbar bell badge has content.
+
+        Mirrors the real events raised by the order lifecycle. Idempotent:
+        ``notify()`` dedupes on (recipient, verb, link).
+        """
+        from notifications.services import notify
+
+        # (recipient, order number, verb template)
+        specs = [
+            (
+                "grace_nakato",
+                "DEMO-ORD-001",
+                "New order {n} placed for Maize — awaiting the seller's "
+                "decision.",
+            ),
+            (
+                "buyer_kampala",
+                "DEMO-ORD-001",
+                "Order {n} accepted — stock reserved and delivery "
+                "tracking opened.",
+            ),
+            (
+                "officer_mukono",
+                "DEMO-ORD-001",
+                "Payment of {amount} UGX recorded for order {n} — "
+                "awaiting confirmation.",
+            ),
+            (
+                "buyer_kampala",
+                "DEMO-ORD-003",
+                "Order {n} completed — thank you for trading fairly.",
+            ),
+        ]
+
+        created_count = 0
+        for username, order_number, template in specs:
+            order = Order.objects.filter(order_number=order_number).first()
+            recipient = User.objects.filter(username=username).first()
+            if order is None or recipient is None:
+                self.stdout.write(
+                    self.style.WARNING(
+                        f"  Skipping notification for {username}: "
+                        f"{order_number} not found."
+                    )
+                )
+                continue
+            payment = order.payments.first()
+            amount = (
+                f"{payment.amount:,.0f}" if payment else "0"
+            )
+            verb = template.format(n=order_number, amount=amount)
+            created_count += notify(
+                [recipient], verb, link=f"/orders/{order.pk}/"
+            )
+
+        self.stdout.write(
+            f"  {Notification.objects.count()} notifications "
+            f"({created_count} newly created)."
         )
 
     # ------------------------------------------------------------------

@@ -186,7 +186,10 @@ class BatchModelTests(TraceFixtureMixin, TestCase):
             batch.full_clean()
 
     def test_future_harvest_rejected(self):
-        batch = self.make_batch(harvest_date=TODAY + timedelta(days=1))
+        # Live date at execution time (robust against midnight rollover
+        # while a long test suite runs).
+        future = timezone.localdate() + timedelta(days=1)
+        batch = self.make_batch(harvest_date=future)
         with self.assertRaises(Exception):
             batch.full_clean()
 
@@ -488,9 +491,8 @@ class BatchCreateTests(TraceFixtureMixin, TestCase):
 
     def test_future_harvest_shows_error(self):
         self.client.force_login(self.farmer1_user)
-        response = self.post_batch(
-            harvest_date=(TODAY + timedelta(days=3)).isoformat()
-        )
+        future = timezone.localdate() + timedelta(days=3)
+        response = self.post_batch(harvest_date=future.isoformat())
         self.assertEqual(response.status_code, 200)
         self.assertFormError(
             response.context["batch_form"], "harvest_date",
