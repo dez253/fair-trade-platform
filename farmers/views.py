@@ -25,8 +25,17 @@ def profile(request):
         form = FarmerProfileForm(instance=farmer)
 
     memberships = farmer.memberships.select_related("cooperative", "decided_by")
+    from reviews.services import farmer_rating
+
+    rating_avg, rating_count = farmer_rating(farmer)
     return render(
         request,
         "farmers/profile.html",
-        {"form": form, "farmer": farmer, "memberships": memberships},
+        {
+            "form": form,
+            "farmer": farmer,
+            "memberships": memberships,
+            "rating_avg": rating_avg,
+            "rating_count": rating_count,
+        },
     )

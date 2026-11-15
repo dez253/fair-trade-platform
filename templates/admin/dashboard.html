@@ -63,6 +63,20 @@
         <div class="small text-muted mt-2">Accounts pending verification.</div>
       </div>
     </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="ft-card p-4 h-100">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-muted text-uppercase">Open Disputes</div>
+            <div class="fs-3 fw-bold {% if open_dispute_count %}text-danger{% endif %}">{{ open_dispute_count }}</div>
+          </div>
+          <i class="bi bi-exclamation-triangle fs-2 {% if open_dispute_count %}text-danger{% else %}text-success{% endif %} opacity-75"></i>
+        </div>
+        <div class="small text-muted mt-2">
+          <a href="{% url 'disputes:list' %}" class="text-decoration-none">Awaiting a decision</a>.
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="row g-4 mt-1">
@@ -131,6 +145,9 @@
           </a>
           <a href="{% url 'reports:summary' %}" class="btn btn-outline-success">
             <i class="bi bi-file-earmark-bar-graph me-2"></i>Reports
+          </a>
+          <a href="{% url 'disputes:list' %}" class="btn btn-outline-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>Dispute Queue
           </a>
           <a href="{% url 'admin:index' %}" class="btn btn-outline-success">
             <i class="bi bi-shield-lock me-2"></i>Django Admin

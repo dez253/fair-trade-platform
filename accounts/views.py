@@ -16,12 +16,23 @@ from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from django.utils.http import (
+    url_has_allowed_host_and_scheme,
+    urlsafe_base64_decode,
+    urlsafe_base64_encode,
+)
 
+from . import throttling
 from .decorators import role_required
 from .forms import LoginForm, ProfileForm, RegisterForm, ResendVerificationForm
 
 User = get_user_model()
+
+
+def _farmer_profile(user):
+    from farmers.models import Farmer
+
+    return Farmer.objects.filter(user=user).first()
 
 # ------------------------------------------------------------------
 # Public pages
@@ -209,28 +220,59 @@ def resend_verification(request):
 
 
 def login(request):
-    """Log in with username or email + password."""
+    """Log in with username or email + password.
+
+    Brute-force protection: failed attempts are counted per
+    (identifier, IP). After 5 failures inside 15 minutes the form
+    refuses further attempts for 15 minutes with HTTP 429 — before any
+    password check runs. A successful login clears the counter.
+    """
     if request.user.is_authenticated:
         return redirect(request.user.dashboard_url)
 
+    context = {"next": request.GET.get("next", "")}
+
     if request.method == "POST":
+        identifier = throttling.normalize_identifier(
+            request.POST.get("username")
+        )
+        remaining = throttling.lockout_remaining(request, identifier)
+        if remaining:
+            minutes = max(1, -(-remaining // 60))  # ceiling division
+            messages.error(
+                request,
+                "Too many failed login attempts. Please wait "
+                f"{minutes} minute{'s' if minutes != 1 else ''} before "
+                "trying again.",
+            )
+            context["form"] = LoginForm(request)
+            return render(
+                request, "accounts/login.html", context, status=429
+            )
+
         form = LoginForm(request, data=request.POST)
         if form.is_valid():
+            throttling.record_attempt(
+                request, identifier, successful=True
+            )
             from django.contrib.auth import login as auth_login
 
             auth_login(request, form.user)
             next_url = request.GET.get("next")
-            if next_url:
+            # Never follow an off-site redirect planted in ?next=.
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+            ):
                 return redirect(next_url)
             return redirect(form.user.dashboard_url)
+        throttling.record_attempt(request, identifier, successful=False)
+        context["form"] = form
     else:
-        form = LoginForm(request)
+        context["form"] = LoginForm(request)
 
-    return render(
-        request,
-        "accounts/login.html",
-        {"form": form, "next": request.GET.get("next", "")},
-    )
+    return render(request, "accounts/login.html", context)
 
 
 @login_required
@@ -277,12 +319,34 @@ def redirect_by_role(request):
 @login_required
 @role_required(User.Role.FARMER)
 def farmer_dashboard(request):
-    """Dashboard for farmers."""
-    context = {
-        "listing_count": 0,   # Marketplace module (Phase 3)
-        "order_count": 0,     # Orders module (Phase 5)
-        "reputation": None,   # Reviews module (Phase 6)
-    }
+    """Dashboard for farmers (counts come from the real modules)."""
+    from reviews.services import farmer_rating
+
+    farmer = _farmer_profile(request.user)
+    if farmer is None:
+        context = {
+            "listing_count": 0,
+            "order_count": 0,
+            "reputation": None,
+            "review_count": 0,
+        }
+    else:
+        from marketplace.models import ProduceListing
+        from orders.models import Order
+
+        average, review_count = farmer_rating(farmer)
+        context = {
+            "listing_count": ProduceListing.objects.filter(
+                farmer=farmer
+            ).count(),
+            "order_count": Order.objects.filter(
+                listing__farmer=farmer
+            ).count(),
+            "reputation": (
+                round(float(average), 1) if average is not None else None
+            ),
+            "review_count": review_count,
+        }
     return render(request, "farmer/dashboard.html", context)
 
 
@@ -290,9 +354,17 @@ def farmer_dashboard(request):
 @role_required(User.Role.BUYER)
 def buyer_dashboard(request):
     """Dashboard for buyers."""
+    from disputes.models import Dispute
+    from orders.models import Order
+
     context = {
-        "order_count": 0,     # Orders module (Phase 5)
-        "dispute_count": 0,   # Disputes module (Phase 6)
+        "order_count": Order.objects.filter(
+            buyer=request.user
+        ).count(),
+        "dispute_count": Dispute.objects.filter(
+            order__buyer=request.user,
+            status=Dispute.Status.OPEN,
+        ).count(),
     }
     return render(request, "buyer/dashboard.html", context)
 
@@ -301,10 +373,34 @@ def buyer_dashboard(request):
 @role_required(User.Role.OFFICER)
 def cooperative_dashboard(request):
     """Dashboard for cooperative officers."""
+    from cooperatives.models import Cooperative, CooperativeMembership
+    from farmers.models import Farmer
+    from market_intel.models import PriceRecord
+    from marketplace.models import ProduceListing
+
+    coop_ids = list(
+        request.user.officer_assignments.values_list(
+            "cooperative_id", flat=True
+        )
+    )
+    districts = list(
+        Cooperative.objects.filter(pk__in=coop_ids).values_list(
+            "district", flat=True
+        )
+    )
     context = {
-        "farmer_count": 0,    # Cooperatives module (Phase 3)
-        "listing_count": 0,   # Marketplace module (Phase 3)
-        "price_count": 0,     # Pricing module (Phase 4)
+        "farmer_count": Farmer.objects.filter(
+            memberships__cooperative_id__in=coop_ids
+        )
+        .distinct()
+        .count(),
+        "listing_count": ProduceListing.objects.filter(
+            cooperative_id__in=coop_ids
+        ).count(),
+        # Price records observed in this cooperative's district(s).
+        "price_count": PriceRecord.objects.filter(
+            district__in=districts
+        ).count(),
     }
     return render(request, "cooperative/dashboard.html", context)
 
@@ -313,12 +409,17 @@ def cooperative_dashboard(request):
 @role_required(User.Role.ADMIN)
 def admin_dashboard(request):
     """Dashboard for system administrators (role, not Django staff)."""
+    from disputes.models import Dispute
+
     context = {
         "total_users": User.objects.count(),
         "farmer_count": User.objects.filter(role=User.Role.FARMER).count(),
         "buyer_count": User.objects.filter(role=User.Role.BUYER).count(),
         "officer_count": User.objects.filter(role=User.Role.OFFICER).count(),
         "unverified_count": User.objects.filter(is_verified=False).count(),
+        "open_dispute_count": Dispute.objects.filter(
+            status=Dispute.Status.OPEN
+        ).count(),
         "recent_users": User.objects.order_by("-created_at")[:10],
     }
     return render(request, "admin/dashboard.html", context)

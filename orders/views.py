@@ -142,7 +142,8 @@ def order_list(request):
     )
 
 
-def _detail_context(request, order, order_form=None, payment_form=None):
+def _detail_context(request, order, order_form=None, payment_form=None,
+                    review_form=None):
     """Shared context for the order detail page."""
     user = request.user
     is_buyer = order.buyer_id == user.id
@@ -203,6 +204,35 @@ def _detail_context(request, order, order_form=None, payment_form=None):
         "decide_payment": pending_payment,
     }
 
+    # Feedback (Modules 13-14): reviews and disputes for this order.
+    # Imported locally to keep the app-level import graph acyclic.
+    from disputes.forms import DisputeForm, DisputeResolutionForm
+    from disputes.models import Dispute
+    from disputes.views import _resolvable_by
+    from reviews.forms import ReviewForm
+    from reviews.services import can_review
+
+    reviews = list(
+        order.reviews.select_related("author", "recipient")
+    )
+    disputes = list(
+        order.disputes.select_related("raised_by", "resolved_by")
+    )
+    open_dispute = next(
+        (row for row in disputes if row.status == Dispute.Status.OPEN),
+        None,
+    )
+    can_review_now = can_review(user, order)
+    dispute_allowed = (
+        (is_buyer or is_seller)
+        and order.status
+        in (Order.Status.ACCEPTED, Order.Status.COMPLETED)
+        and open_dispute is None
+    )
+    can_resolve = bool(
+        open_dispute and _resolvable_by(user, order)
+    )
+
     context = {
         "order": order,
         "listing": order.listing,
@@ -216,7 +246,26 @@ def _detail_context(request, order, order_form=None, payment_form=None):
         "delivery_status_labels": dict(Delivery.Status.choices),
         "method_labels": dict(Payment.Method.choices),
         "batches": order.batches.select_related("commodity", "unit"),
+        "reviews": reviews,
+        "disputes": disputes,
+        "open_dispute": open_dispute,
+        "can_review": can_review_now,
+        "dispute_allowed": dispute_allowed,
+        "can_withdraw_dispute": bool(
+            open_dispute and open_dispute.raised_by_id == user.id
+        ),
+        "can_resolve_dispute": can_resolve,
+        "dispute_categories": Dispute.Category.choices,
+        "status_badges": dict(Dispute.Status.choices),
     }
+    if review_form is not None:
+        context["review_form"] = review_form
+    elif can_review_now:
+        context["review_form"] = ReviewForm()
+    if dispute_allowed:
+        context["dispute_form"] = DisputeForm()
+    if can_resolve:
+        context["resolution_form"] = DisputeResolutionForm()
     if order_form is not None:
         context["order_form"] = order_form
     if payment_form is not None:

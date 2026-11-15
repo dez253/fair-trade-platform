@@ -172,6 +172,40 @@
         </p>
       </div>
 
+      <!-- Seller reputation (Module 14) -->
+      <div class="ft-card p-4 mt-4">
+        <h2 class="h6 fw-bold text-uppercase text-muted mb-3">
+          <i class="bi bi-star me-2 text-warning"></i>Seller reputation
+        </h2>
+        {% if rating_count %}
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="fs-2 fw-bold text-warning">
+              {{ rating_avg|floatformat:1 }}<span class="fs-6 text-muted">/5</span>
+            </div>
+            <div class="small text-muted">
+              from {{ rating_count }} review{{ rating_count|pluralize }}<br>
+              on completed trades
+            </div>
+          </div>
+          <ul class="list-unstyled small mb-0">
+            {% for review in recent_reviews %}
+              <li class="py-2 {% if not forloop.last %}border-bottom{% endif %}">
+                <span class="text-warning">
+                  {% for i in "12345" %}{% if forloop.counter <= review.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+                </span>
+                <span class="text-muted ms-1">· {{ review.created_at|date:"d/m/Y" }}</span>
+                <div class="mt-1">{{ review.comment|truncatechars:140 }}</div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="small text-muted mb-0">
+            No reviews yet — this farmer has not completed a reviewed
+            trade on the platform.
+          </p>
+        {% endif %}
+      </div>
+
       <!-- Fair-trade score -->
       <div class="ft-card p-4 mt-4">
         <div class="d-flex justify-content-between align-items-center mb-3">

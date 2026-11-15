@@ -75,6 +75,7 @@ INSTALLED_APPS = [
     # Local applications
     "accounts",
     "commodities",
+    "disputes",
     "farmers",
     "cooperatives",
     "marketplace",
@@ -82,6 +83,7 @@ INSTALLED_APPS = [
     "notifications",
     "orders",
     "reports",
+    "reviews",
     "traceability",
 ]
 
@@ -94,6 +96,12 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+if not DEBUG:
+    # WhiteNoise serves the collected static files straight from the
+    # WSGI app in production (no web-server static configuration).
+    # In development Django's runserver serves them instead.
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "config.urls"
 
@@ -176,8 +184,44 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# WhiteNoise serves the collected static files in production; in
+# development Django's runserver serves them from STATICFILES_DIRS.
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage.CompressedStaticFilesStorage"
+            if not DEBUG
+            else "django.contrib.staticfiles.storage.StaticFilesStorage"
+        ),
+    },
+}
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+# ------------------------------------------------------------------
+# Email (account verification and password reset)
+# ------------------------------------------------------------------
+# With no EMAIL_HOST configured the console backend is used: local
+# development and the test suite need no mail credentials at all, and
+# no secret is ever hard-coded. Set EMAIL_HOST (plus credentials) in
+# .env to send real mail in production.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "").strip()
+if EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+    EMAIL_TIMEOUT = int(os.environ.get("EMAIL_TIMEOUT", "20"))
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL", "FairTradeUG <no-reply@fairtradeug.test>"
+)
 
 # ------------------------------------------------------------------
 # Authentication URLs

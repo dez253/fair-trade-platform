@@ -277,6 +277,7 @@ class Command(BaseCommand):
         self._seed_orders()
         self._seed_traceability()
         self._seed_notifications()
+        self._seed_feedback()
         self._seed_price_records()
 
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
@@ -446,6 +447,11 @@ class Command(BaseCommand):
         self.stdout.write(f"  {Farmer.objects.count()} farmer profiles.")
 
         # Listings in mixed states so every screen has content.
+        #
+        # The natural key is (farmer, commodity, description): the
+        # description text is fixed in LISTINGS, so re-running the seed
+        # — on any later date — matches the existing row instead of
+        # duplicating it (date-relative fields live only in defaults).
         today = timezone.localdate()
         created_count = 0
         for (
@@ -460,19 +466,32 @@ class Command(BaseCommand):
             listing, created = ProduceListing.objects.get_or_create(
                 farmer=farmer,
                 commodity=commodity,
-                status=status,
-                available_until=today + timedelta(days=until_offset),
+                description=description,
                 defaults={
                     "cooperative": membership.cooperative if membership else None,
                     "unit": commodity.default_unit,
                     "quantity_available": Decimal(qty),
                     "price_per_unit": Decimal(price),
                     "quality_grade": grade,
+                    "status": status,
                     "harvest_date": today + timedelta(days=harvest_offset),
-                    "description": description,
+                    "available_until": today + timedelta(days=until_offset),
                 },
             )
             if not created:
+                # Roll the relative dates forward so the demo never
+                # silently expires (or becomes "harvested tomorrow").
+                fresh_dates = {
+                    "harvest_date": today + timedelta(days=harvest_offset),
+                    "available_until": today + timedelta(days=until_offset),
+                }
+                if any(
+                    getattr(listing, field) != value
+                    for field, value in fresh_dates.items()
+                ):
+                    for field, value in fresh_dates.items():
+                        setattr(listing, field, value)
+                    listing.save(update_fields=list(fresh_dates))
                 continue
             created_count += 1
             if status == "APPROVED":
@@ -758,6 +777,95 @@ class Command(BaseCommand):
         self.stdout.write(
             f"  {Notification.objects.count()} notifications "
             f"({created_count} newly created)."
+        )
+
+    # ------------------------------------------------------------------
+    def _seed_feedback(self):
+        """Demo reviews on the completed order + one resolved dispute.
+
+        Idempotent: reviews key on (order, author), the dispute keys on
+        (order, raiser, category) and is only resolved while still open.
+        """
+        from cooperatives.models import CooperativeOfficer
+        from disputes.models import Dispute
+        from reviews.models import Review
+
+        reviews_created = 0
+
+        # --- Two-sided reviews on the completed Matooke order ---
+        completed = Order.objects.filter(
+            order_number="DEMO-ORD-003",
+            status=Order.Status.COMPLETED,
+        ).select_related("listing__farmer__user", "buyer").first()
+        if completed is not None:
+            specs = [
+                (
+                    completed.buyer,
+                    5,
+                    "Grade A matooke arrived fresh and on time. The "
+                    "chain-of-custody log matched the delivery — a "
+                    "smooth, transparent trade.",
+                ),
+                (
+                    completed.listing.farmer.user,
+                    5,
+                    "Buyer confirmed receipt the same day and the full "
+                    "agreed amount cleared without deductions. A "
+                    "pleasure to work with.",
+                ),
+            ]
+            for author, rating, comment in specs:
+                _, created = Review.objects.get_or_create(
+                    order=completed,
+                    author=author,
+                    defaults={"rating": rating, "comment": comment},
+                )
+                reviews_created += int(created)
+
+        # --- One resolved dispute on the accepted Maize order ---
+        accepted = Order.objects.filter(
+            order_number="DEMO-ORD-001"
+        ).select_related("listing", "buyer").first()
+        disputes_created = 0
+        if accepted is not None:
+            dispute, created = Dispute.objects.get_or_create(
+                order=accepted,
+                raised_by=accepted.buyer,
+                category=Dispute.Category.QUANTITY,
+                defaults={
+                    "description": (
+                        "The dispatch note shows 95 kg against the "
+                        "100 kg ordered. Please confirm the weight "
+                        "before I accept the delivery."
+                    ),
+                },
+            )
+            disputes_created = int(created)
+            if dispute.status == Dispute.Status.OPEN:
+                assignment = (
+                    CooperativeOfficer.objects.filter(
+                        cooperative=accepted.listing.cooperative
+                    )
+                    .select_related("user")
+                    .first()
+                )
+                resolver = (
+                    assignment.user
+                    if assignment is not None
+                    else accepted.buyer
+                )
+                dispute.resolve(
+                    resolver,
+                    "Cooperative re-weighed at the weighbridge: 100 kg "
+                    "confirmed and the dispatch note corrected. The "
+                    "buyer will confirm the weight on receipt.",
+                )
+
+        self.stdout.write(
+            f"  {Review.objects.count()} reviews "
+            f"({reviews_created} newly created), "
+            f"{Dispute.objects.count()} disputes "
+            f"({disputes_created} newly created)."
         )
 
     # ------------------------------------------------------------------

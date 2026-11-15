@@ -17,6 +17,8 @@ urlpatterns = [
     path("orders/", include("orders.urls")),
     path("notifications/", include("notifications.urls")),
     path("reports/", include("reports.urls")),
+    path("reviews/", include("reviews.urls")),
+    path("disputes/", include("disputes.urls")),
     path("", include("traceability.urls")),
     path("", include("market_intel.urls")),
 ]

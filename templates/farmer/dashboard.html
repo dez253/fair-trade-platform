@@ -44,11 +44,17 @@
         <div class="d-flex justify-content-between">
           <div>
             <div class="small text-muted text-uppercase">Reputation</div>
-            <div class="fs-3 fw-bold">{% if reputation %}{{ reputation }}{% else %}—{% endif %}</div>
+            <div class="fs-3 fw-bold">{% if reputation %}{{ reputation }}<span class="fs-6 text-muted">/5</span>{% else %}—{% endif %}</div>
           </div>
           <i class="bi bi-star fs-2 text-success opacity-75"></i>
         </div>
-        <div class="small text-muted mt-2">Based on deliveries and reviews.</div>
+        <div class="small text-muted mt-2">
+          {% if review_count %}
+            Average of {{ review_count }} review{{ review_count|pluralize }} on completed trades.
+          {% else %}
+            No reviews on completed trades yet.
+          {% endif %}
+        </div>
       </div>
     </div>
     <div class="col-md-6 col-lg-3">

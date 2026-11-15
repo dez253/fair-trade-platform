@@ -103,6 +103,16 @@ def listing_detail_context(request, listing, order_form=None):
         and listing.is_publicly_visible
         and listing.farmer.user_id != user.id
     )
+    # Seller reputation from completed-order reviews (Module 14).
+    from reviews.models import Review
+    from reviews.services import farmer_rating
+
+    rating_avg, rating_count = farmer_rating(listing.farmer)
+    recent_reviews = list(
+        Review.objects.filter(recipient=listing.farmer.user)
+        .select_related("author")
+        .order_by("-created_at")[:3]
+    )
     context = {
         "listing": listing,
         "score": score_listing(listing),
@@ -111,6 +121,9 @@ def listing_detail_context(request, listing, order_form=None):
         "batches": listing.batches.select_related(
             "commodity", "unit"
         ).order_by("-harvest_date"),
+        "rating_avg": rating_avg,
+        "rating_count": rating_count,
+        "recent_reviews": recent_reviews,
     }
     if can_order:
         context["order_form"] = order_form or OrderForm(listing=listing)

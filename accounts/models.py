@@ -79,3 +79,33 @@ class User(AbstractUser):
             self.Role.ADMIN: "accounts:admin_dashboard",
         }
         return reverse(mapping.get(self.role, "home"))
+
+
+class LoginAttempt(models.Model):
+    """One recorded login attempt (feeds the brute-force throttle).
+
+    Rows are written by ``accounts.throttling`` around every login
+    POST; the view consults them *before* running any password check.
+    """
+
+    identifier = models.CharField(
+        max_length=254,
+        help_text="Username or email as typed (lower-cased).",
+    )
+    ip_address = models.GenericIPAddressField()
+    successful = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(
+                fields=["identifier", "ip_address", "successful",
+                        "-created_at"],
+                name="login_attempt_lookup",
+            ),
+        ]
+
+    def __str__(self):
+        state = "ok" if self.successful else "failed"
+        return f"{self.identifier} from {self.ip_address} ({state})"
