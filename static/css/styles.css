@@ -41,6 +41,17 @@ main {
   box-shadow: 0 2px 12px rgba(20, 83, 45, 0.25);
 }
 
+.ft-navbar .navbar-brand {
+  padding: 0;
+}
+
+.ft-brand-logo {
+  height: 44px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
 .ft-navbar .nav-link {
   color: rgba(255, 255, 255, 0.88);
   font-weight: 500;
@@ -54,6 +65,14 @@ main {
 }
 
 /* ---------- Hero ---------- */
+.ft-hero-logo {
+  width: 130px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
 .ft-hero {
   background:
     linear-gradient(135deg, rgba(20, 83, 45, 0.94), rgba(21, 128, 61, 0.88)),
