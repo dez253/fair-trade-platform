@@ -2,6 +2,9 @@
 
 Plain-SQL export of `fair_trade_db`, ready to paste into Supabase.
 
+See [ERD.md](ERD.md) for the entity relationship diagram of all 29 tables and
+55 foreign-key relationships (renders directly on GitHub).
+
 | File | What it contains |
 |---|---|
 | `supabase_schema.sql` | Schema only: 29 tables, 83 indexes, 55 foreign keys, Django migration history |
