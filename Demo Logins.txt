@@ -1,0 +1,82 @@
+========================================================
+  FAIRTRADEUG — DEMO LOGINS
+  Digital Platform for Fair Trade, Produce Traceability
+  and Farmer Cooperative Support
+========================================================
+
+START THE WEBSITE:
+  Open terminal in the project folder, then:
+      ./start.sh
+  Then open in your browser:
+      http://127.0.0.1:8000/
+  Login at:
+      http://127.0.0.1:8000/accounts/login/
+  (Username OR email both work. Stop with Ctrl+C.)
+
+--------------------------------------------------------
+  DEFAULT PASSWORD FOR ALL DEMO ACCOUNTS:
+      FairTradeUG-demo
+--------------------------------------------------------
+
+--- FARMERS ------------------------------------------------
+  Username          Full Name           District
+  grace_nakato      Grace Nakato        Mukono
+  peter_muwonge     Peter Muwonge       Mukono
+  sarah_nabirye     Sarah Nabirye       Kayunga
+  john_okello       John Okello         Luweero
+  mary_auma         Mary Auma           Masaka
+  david_kiggundu    David Kiggundu      Kiira
+  esther_namutebi   Esther Namutebi     Masaka
+  samuel_ssekandi   Samuel Ssekandi     Luweero
+
+  Role: Farmer
+  Can do: create produce listings, respond to orders,
+          view prices, raise disputes, build reputation
+
+--- BUYER --------------------------------------------------
+  Username          Full Name
+  buyer_kampala     (Kampala buyer)
+
+  Role: Buyer
+  Can do: browse marketplace, place orders, record
+          contract acceptance, track deliveries, pay,
+          review farmers, raise disputes
+
+--- COOPERATIVE OFFICERS -----------------------------------
+  Username          Full Name             Cooperative district
+  officer_mukono    Agnes Kyomuhendo      Mukono
+  officer_kiira     Robert Ssekaletonde   Kiira
+  officer_kayunga   Florence Nakiganda    Kayunga
+  officer_masaka    Joseph Bbale          Masaka
+  officer_luwero    Christine Aciro       Luweero
+
+  Role: Cooperative Officer
+  Can do: approve listings, monitor orders, resolve
+          disputes for their cooperative, view reports
+
+--- ADMIN (SUPERUSER) -------------------------------------
+  Username:  admin_ftug
+  Password:  FairTradeUG-demo-admin   <-- DIFFERENT!
+  Email:     admin@fairtradeug.test
+
+  Role: Admin
+  Can do: everything — manage users, commodities and
+          price data, resolve all disputes, full reports
+
+========================================================
+  DEMO ORDERS (for testing reviews/disputes)
+    DEMO-ORD-001  Accepted   (1 resolved dispute)
+    DEMO-ORD-002  Pending
+    DEMO-ORD-003  Completed  (has reviews)
+    DEMO-ORD-004  Declined
+    DEMO-ORD-005  Cancelled
+
+  TRACEABILITY PAGES (public, no login needed):
+    /trace/demo-trace-001/
+    /trace/demo-trace-002/
+    /trace/demo-trace-003/
+
+  NOTE: demo accounts are created by:
+      python manage.py seed_demo
+  (safe to re-run; use --clear to wipe demo data first)
+========================================================

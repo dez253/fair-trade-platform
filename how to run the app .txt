@@ -1,0 +1,3 @@
+t/c/Users/ADMIN/Desktop/fair_trade_platform"
+./start.sh
+run on wsl

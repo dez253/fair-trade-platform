@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Poster — Digital Platform for Fair Trade and Farmer Cooperative Support</title>
+<style>
+  /* ---------- A0 landscape: 1189mm x 841mm ---------- */
+  @page { size: 1189mm 841mm; margin: 0; }
+
+  :root {
+    --green-900: #14532d;
+    --green-700: #15803d;
+    --green-500: #22c55e;
+    --gold: #f59e0b;
+    --gold-soft: #fef3c7;
+    --cream: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --card-border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #e5e7eb;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .poster {
+    width: 1189mm;
+    height: 841mm;
+    margin: 10mm auto;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 6px 40px rgba(0,0,0,.35);
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .poster { margin: 0; box-shadow: none; }
+    .no-print { display: none !important; }
+  }
+
+  /* ================= HEADER ================= */
+  header {
+    background: linear-gradient(135deg, var(--green-900) 0%, #166534 55%, var(--green-700) 100%);
+    color: #fff;
+    padding: 10mm 16mm 8mm;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 6mm; background: var(--gold);
+  }
+  .uni {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 25px; letter-spacing: .5px; opacity: .95;
+    border-bottom: 2px solid rgba(255,255,255,.35);
+    padding-bottom: 4mm; margin-bottom: 6mm;
+  }
+  .uni b { font-size: 29px; }
+  h1 {
+    font-size: 98px; line-height: 1.08; font-weight: 800;
+    text-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  h1 .accent { color: var(--gold); }
+  .author {
+    margin-top: 7mm; font-size: 32px; line-height: 1.5;
+    display: flex; flex-wrap: wrap; gap: 5mm 14mm; align-items: center;
+  }
+  .author .name { font-size: 42px; font-weight: 700; color: var(--gold); }
+  .chip {
+    background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.4);
+    padding: 2mm 5mm; border-radius: 30px; font-size: 29px;
+  }
+
+  /* ================= STATS ================= */
+  .stats {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--green-900); color: #fff;
+    padding: 5mm 16mm; gap: 8mm;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-size: 66px; font-weight: 800; color: var(--gold); line-height: 1; }
+  .stat .lbl { font-size: 27px; margin-top: 2mm; opacity: .9; }
+
+  /* ================= BODY GRID ================= */
+  .body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: min-content;
+    align-content: space-between;
+    gap: 7mm;
+    padding: 7mm 16mm;
+  }
+
+  .card {
+    background: #fff; border: 2px solid var(--card-border);
+    border-radius: 14px; padding: 7mm 8mm;
+    box-shadow: 0 3px 10px rgba(15,23,42,.06);
+    break-inside: avoid;
+  }
+  .card.wide { grid-column: span 2; }
+  .card h2 {
+    font-size: 40px; color: var(--green-900);
+    display: flex; align-items: center; gap: 4mm;
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 3mm; margin-bottom: 5mm;
+  }
+  .card h2 .n {
+    background: var(--green-900); color: var(--gold);
+    font-size: 32px; width: 13mm; height: 13mm; min-width: 13mm;
+    border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+  .card p, .card li { font-size: 30px; line-height: 1.42; color: var(--muted); }
+  .card ul { list-style: none; }
+  .card ul li { padding-left: 9mm; position: relative; margin-bottom: 3.5mm; }
+  .card ul li::before {
+    content: "▸"; position: absolute; left: 0; top: 0;
+    color: var(--green-500); font-weight: 700;
+  }
+  .card strong { color: var(--ink); }
+
+  /* ---- objectives / methodology numbered ---- */
+  ol.steps { list-style: none; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s; position: relative;
+    padding-left: 12mm; margin-bottom: 4mm;
+    font-size: 30px; line-height: 1.4; color: var(--muted);
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1.5mm;
+    width: 8.5mm; height: 8.5mm; border-radius: 50%;
+    background: var(--green-700); color: #fff;
+    font-size: 28px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.steps li b { color: var(--ink); }
+
+  .obj li::before { content: "🎯"; font-size: 24px; }
+
+  /* ---- architecture diagram ---- */
+  .arch { display: flex; gap: 5mm; }
+  .arch .actors {
+    display: flex; flex-direction: column; gap: 3mm;
+    justify-content: space-between; min-width: 34mm;
+    padding: 2mm 0;
+  }
+  .arch .actors span {
+    background: var(--gold-soft); border: 2px solid var(--gold);
+    color: #92400e; font-size: 30px; font-weight: 700;
+    padding: 5mm 2mm; border-radius: 8px; text-align: center;
+  }
+  .arch .layers { flex: 1; display: flex; flex-direction: column; gap: 4mm; }
+  .layer {
+    border-radius: 10px; padding: 7.5mm 5mm; text-align: center;
+    border: 2px solid transparent; position: relative;
+  }
+  .layer b { display: block; font-size: 35px; }
+  .layer span { font-size: 29px; opacity: .92; }
+  .l1 { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+  .l2 { background: #dcfce7; border-color: var(--green-500); color: var(--green-900); }
+  .l3 { background: #fef3c7; border-color: var(--gold); color: #92400e; }
+  .l4 { background: #ede9fe; border-color: #8b5cf6; color: #4c1d95; }
+  .arrow { text-align: center; font-size: 30px; color: var(--muted); line-height: 1; }
+
+  .arch-note {
+    margin-top: 6mm; background: var(--cream);
+    border: 2px solid var(--card-border); border-left: 7px solid var(--gold);
+    border-radius: 8px; padding: 5mm 6mm;
+    font-size: 28px; line-height: 1.4; color: var(--muted);
+  }
+  .arch-note b { color: var(--green-900); }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 6mm; }
+  .stack span {
+    font-size: 27px; background: var(--green-900); color: #fff;
+    padding: 2.5mm 4.5mm; border-radius: 6px; font-weight: 600;
+  }
+
+  /* ---- features grid ---- */
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .feat {
+    background: var(--cream); border: 2px solid var(--card-border);
+    border-left: 7px solid var(--green-500);
+    border-radius: 8px; padding: 3mm 4mm;
+  }
+  .feat b { display: block; font-size: 29px; color: var(--green-900); }
+  .feat span { font-size: 25px; color: var(--muted); line-height: 1.3; display: block; margin-top: 1mm; }
+  .feat .ico { font-size: 28px; margin-right: 2mm; }
+
+  /* ---- bottom band ---- */
+  .bottom {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 7mm; padding: 0 16mm 8mm;
+  }
+  .card.results { background: linear-gradient(180deg, #f0fdf4, #fff); border-color: var(--green-500); }
+  .badges { display: flex; flex-wrap: wrap; gap: 4mm; margin-top: 4mm; }
+  .badge {
+    background: var(--green-900); color: #fff; font-size: 26px;
+    font-weight: 700; padding: 3mm 5mm; border-radius: 8px;
+  }
+  .badge.gold { background: var(--gold); color: #78350f; }
+
+  /* ================= FOOTER ================= */
+  footer {
+    background: var(--green-900); color: #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10mm; padding: 5mm 16mm; font-size: 26px; line-height: 1.4;
+    border-top: 6mm solid var(--gold);
+  }
+  footer .contact { font-size: 30px; color: #fff; }
+  footer .contact b { color: var(--gold); }
+  footer .disclaimer { max-width: 640mm; opacity: .9; text-align: right; }
+
+  .hint { display: none; }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="uni">
+      <span><b>UGANDA CHRISTIAN UNIVERSITY</b><br>
+        Faculty of Engineering, Design &amp; Technology · Department of Computing &amp; Technology</span>
+      <span style="text-align:right">Final-Year Research Project<br>BSc Information Technology · 2026</span>
+    </div>
+
+    <h1>Digital Platform for <span class="accent">Fair Trade</span>, Produce Traceability &amp; Farmer Cooperative Support</h1>
+
+    <div class="author">
+      <span class="name">Ocen Deo Lino</span>
+      <span class="chip">Reg. No: S25B13/073</span>
+      <span class="chip">Student No: B34949</span>
+      <span class="chip">ocendeo25@gmail.com</span>
+      <span class="chip">0776581294</span>
+      <span class="chip">Study Area: District — Mukono</span>
+      <span class="chip">Sub-county — Nakisunga</span>
+    </div>
+  </header>
+
+  <!-- ==================== STATS ==================== -->
+  <div class="stats">
+    <div class="stat"><div class="num">16</div><div class="lbl">Integrated modules</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">User roles (server-side RBAC)</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">Development phases</div></div>
+    <div class="stat"><div class="num">524</div><div class="lbl">Automated tests passing</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Role checks enforced in code</div></div>
+  </div>
+
+  <!-- ==================== BODY ==================== -->
+  <div class="body">
+
+    <!-- Problem -->
+    <div class="card">
+      <h2><span class="n">1</span> Problem Statement</h2>
+      <p style="margin-bottom:4mm"><strong>Farmers and cooperatives lack
+      reliable information and well-documented processes to trade
+      effectively.</strong></p>
+      <ul>
+        <li><strong>Incomplete price data</strong> — offers cannot be compared on evidence.</li>
+        <li><strong>Unclear terms, poor records</strong> — deliveries hard to track.</li>
+        <li><strong>Weak traceability</strong> — origin and quality of produce hard to verify.</li>
+        <li><strong>Informal disputes</strong> — no accountability or history.</li>
+        <li><strong>Fragmented tools</strong> — paper, calls and spreadsheets.</li>
+      </ul>
+    </div>
+
+    <!-- Objectives -->
+    <div class="card">
+      <h2><span class="n">2</span> Objectives</h2>
+      <ul class="obj">
+        <li>Investigate existing produce-marketing and cooperative record processes.</li>
+        <li>Design a platform integrating listings, prices, transactions, QR traceability and cooperative administration.</li>
+        <li>Develop a web prototype meeting the identified functional and non-functional requirements.</li>
+        <li>Evaluate functional correctness, usability and suitability for stakeholder needs.</li>
+      </ul>
+    </div>
+
+    <!-- Methodology -->
+    <div class="card wide">
+      <h2><span class="n">3</span> Methodology — Design Science Approach</h2>
+      <ol class="steps">
+        <li><b>Requirements gathering</b> — semi-structured interviews, questionnaires, document review and observation in the study area (District: Mukono, Sub-county: Nakisunga), subject to ethical approval and consent.</li>
+        <li><b>Analysis &amp; design</b> — use-case model, Level-0/Level-1 DFDs, activity diagram, ERD and interface designs.</li>
+        <li><b>Incremental development</b> — 8 phased builds; core functions tested before each new phase.</li>
+        <li><b>Testing</b> — unit, integration, functional and security tests; role-permission matrices (404 for strangers, 403 for wrong role).</li>
+        <li><b>Evaluation</b> — functional checklist and usability sessions with cooperative members.</li>
+      </ol>
+    </div>
+
+    <!-- Architecture -->
+    <div class="card wide">
+      <h2><span class="n">4</span> System Architecture</h2>
+      <div class="arch">
+        <div class="actors">
+          <span>👤 Farmer</span>
+          <span>🛒 Buyer</span>
+          <span>🏫 Officer</span>
+          <span>🛠 Admin</span>
+        </div>
+        <div class="layers">
+          <div class="layer l1"><b>Presentation</b><span>Web UI — HTML5 · CSS3 · JavaScript · Bootstrap 5 · Chart.js</span></div>
+          <div class="arrow">▼</div>
+          <div class="layer l2"><b>Application</b><span>Python / Django — authentication &amp; RBAC · marketplace · orders · disputes · reports</span></div>
+          <div class="arrow">▼</div>
+          <div class="layer l3"><b>Supporting Services</b><span>QR generation · notifications · PDF contracts · price forecasting (ML)</span></div>
+          <div class="arrow">▼</div>
+          <div class="layer l4"><b>Database</b><span>PostgreSQL — users · cooperatives · listings · orders · prices · traceability · disputes</span></div>
+        </div>
+      </div>
+      <div class="stack">
+        <span>Django 5.2 LTS</span><span>PostgreSQL</span><span>Python 3.14</span>
+        <span>scikit-learn</span><span>ReportLab</span><span>QR codes</span><span>Gunicorn · WhiteNoise</span>
+      </div>
+      <div class="arch-note">
+        <b>Cross-cutting:</b> role checks enforced in every view · hashed
+        passwords · rate-limited login · validated redirects ·
+        append-only traceability log · idempotent notifications
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="card wide" style="grid-column: span 2;">
+      <h2><span class="n">5</span> Key Features — 16 Modules</h2>
+      <div class="features">
+        <div class="feat"><b><span class="ico">🔐</span>Accounts &amp; Roles</b><span>Registration, verification, 4 role dashboards; access enforced server-side</span></div>
+        <div class="feat"><b><span class="ico">🌾</span>Cooperatives &amp; Farmers</b><span>Farmer profiles, officer assignments, membership records</span></div>
+        <div class="feat"><b><span class="ico">🧺</span>Produce Marketplace</b><span>Multi-crop listings with cooperative approval workflow</span></div>
+        <div class="feat"><b><span class="ico">📊</span>Market Prices</b><span>Recorded price observations with Chart.js trends — no invented prices</span></div>
+        <div class="feat"><b><span class="ico">⚖️</span>Fair-Trade Scoring</b><span>Transparent formula: price 40 · grade 20 · coop 15 · completeness 15 · freshness 10</span></div>
+        <div class="feat"><b><span class="ico">📈</span>Price Forecasting</b><span>ML estimates from history, honestly labelled — never guaranteed prices</span></div>
+        <div class="feat"><b><span class="ico">📦</span>Orders &amp; Payments</b><span>State-machine lifecycle, frozen prices, stock committed on acceptance</span></div>
+        <div class="feat"><b><span class="ico">🚚</span>Delivery Tracking</b><span>Guarded status transitions with buyer/seller confirmations</span></div>
+        <div class="feat"><b><span class="ico">📄</span>Digital Contracts</b><span>PDF supply contract generated per accepted order</span></div>
+        <div class="feat"><b><span class="ico">📱</span>QR Traceability</b><span>Public batch pages that never leak prices, buyers or order numbers</span></div>
+        <div class="feat"><b><span class="ico">⭐</span>Reviews &amp; Reputation</b><span>Two-sided ratings on completed orders; public seller reputation</span></div>
+        <div class="feat"><b><span class="ico">🧯</span>Dispute Resolution</b><span>Raise → officer/admin resolve queue; one open dispute per order</span></div>
+        <div class="feat"><b><span class="ico">🔔</span>Notifications</b><span>In-app bell with idempotent alerts on every order event</span></div>
+        <div class="feat"><b><span class="ico">📑</span>Reports</b><span>Role-scoped summary reports in HTML and PDF</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== BOTTOM BAND ==================== -->
+  <div class="bottom">
+    <div class="card results">
+      <h2><span class="n">6</span> Verification &amp; Testing</h2>
+      <ul>
+        <li><strong>Phase-gated quality</strong> — each build phase tested before the next began.</li>
+        <li><strong>524 automated tests</strong> covering access rules, state machines and data integrity.</li>
+        <li><strong>Security checks:</strong> rate-limited login, redirect validation, hashed passwords, env-only secrets.</li>
+        <li><strong>Live walkthroughs</strong> backed by a realistic Ugandan demo dataset.</li>
+      </ul>
+      <div class="badges">
+        <span class="badge">✓ Unit &amp; integration</span>
+        <span class="badge gold">✓ Functional &amp; security</span>
+        <span class="badge">✓ Usability planned</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">7</span> Expected Impact</h2>
+      <ul>
+        <li><strong>Fairer prices</strong> — recorded market data farmers can compare and negotiate with.</li>
+        <li><strong>Organised records</strong> — searchable cooperative data replaces scattered paper.</li>
+        <li><strong>Accountable disputes</strong> — every complaint and decision leaves a visible trail.</li>
+        <li><strong>Buyer confidence</strong> — QR scanning proves produce origin before payment.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">8</span> Conclusion &amp; Next Steps</h2>
+      <p>The prototype demonstrates how an integrated digital platform can improve
+      access to trade information, transaction transparency, traceability and
+      cooperative record management.</p>
+      <p style="margin-top:4mm"><strong>Next:</strong> validate requirements with cooperative members
+      in the study area, run usability evaluation, then pilot deployment with
+      connectivity-aware, offline-tolerant workflows.</p>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="contact">
+      <b>Ocen Deo Lino</b> · BSc Information Technology · Uganda Christian University<br>
+      ocendeo25@gmail.com · 0776581294 · Registration Number S25B13/073
+    </div>
+    <div class="disclaimer">
+      Research prototype: payments are <b>recorded manually</b> (no payment gateway);
+      price forecasts are <b>estimates, not guaranteed prices</b>;
+      electronic signatures record acceptance only and do not assert legal enforceability.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

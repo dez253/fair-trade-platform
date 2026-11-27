@@ -1,0 +1,1304 @@
+% =====================================================================
+%  Research Proposal — Digital Platform for Fair Trade and Farmer
+%  Cooperative Support in Uganda
+%  Uganda Christian University — Faculty of Engineering, Design &
+%  Technology — Department of Computing & Technology
+%  Compile with: pdflatex proposal.tex (run twice for TOC)
+% =====================================================================
+\documentclass[12pt, a4paper]{report}
+
+% ------------------------------ Packages -----------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}\onehalfspacing
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    pdftitle={Digital Platform for Fair Trade and Farmer Cooperative Support},
+    pdfauthor={Ocen Deo Lino}
+}
+
+% Page numbering: roman in front matter, arabic in main body
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ocen Deo Lino — S25B13/073}
+\fancyhead[R]{\small \leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ---------------------------- Acronyms ------------------------------
+\newcommand{\acrolist}{
+\begin{description}[style=nextline, leftmargin=3.5cm, font=\bfseries]
+    \item[API] Application Programming Interface
+    \item[CRUD] Create, Read, Update, Delete
+    \item[DFD] Data Flow Diagram
+    \item[ERD] Entity Relationship Diagram
+    \item[GBM] Gradient Boosting Machine
+    \item[HTML] HyperText Markup Language
+    \item[ICT] Information and Communication Technology
+    \item[MAE] Mean Absolute Error
+    \item[MDFA] Mukono District Farmers Association
+    \item[PDF] Portable Document Format
+    \item[QR] Quick Response
+    \item[RBAC] Role-Based Access Control
+    \item[REST] Representational State Transfer
+    \item[SQL] Structured Query Language
+    \item[UGX] Ugandan Shilling
+    \item[UI] User Interface
+    \item[UX] User Experience
+    \item[UML] Unified Modeling Language
+    \item[URL] Uniform Resource Locator
+    \item[VM] Virtual Machine
+    \item[WSGI] Web Server Gateway Interface
+\end{description}
+}
+
+\begin{document}
+\pagenumbering{roman}
+
+% ============================ TITLE PAGE =============================
+\begin{titlepage}
+\begin{center}
+    \vspace*{0.5cm}
+    {\LARGE\bfseries UGANDA CHRISTIAN UNIVERSITY}\\[0.3cm]
+    {\large FACULTY OF ENGINEERING, DESIGN \& TECHNOLOGY}\\[0.1cm]
+    {\large DEPARTMENT OF COMPUTING \& TECHNOLOGY}\\[0.4cm]
+    \rule{\textwidth}{1.5pt}\\[1.2cm]
+
+    {\LARGE\bfseries Digital Platform for Fair Trade, Produce Traceability\\[0.2cm]
+    and Farmer Cooperative Support}\\[1.5cm]
+
+    {\large BY}\\[0.8cm]
+    {\Large\bfseries Ocen Deo Lino}\\[0.4cm]
+    {\large Registration Number: S25B13/073}\\[0.15cm]
+    {\large Student Number: B34949}\\[0.15cm]
+    {\large Email: \texttt{ocendeo25@gmail.com}}\\[0.15cm]
+    {\large Telephone: 0776581294}\\[1.2cm]
+
+    \rule{\textwidth}{1.5pt}\\[1.0cm]
+
+    {\large A research proposal submitted to the Faculty of Engineering,
+    Design \& Technology in\\ partial fulfilment of the requirements for
+    the award of the Bachelor of Science in\\ Information Technology of
+    Uganda Christian University.}\\[1.0cm]
+
+    {\large SPECIALIZATION: Information Technology}\\[2.0cm]
+    {\large\today}
+\end{center}
+\end{titlepage}
+
+% ========================= AI DECLARATION ============================
+\chapter*{Ethical Generative AI Usage Declaration}
+\addcontentsline{toc}{chapter}{Ethical Generative AI Usage Declaration}
+\markboth{Ethical Generative AI Usage Declaration}{}
+
+Any generative artificial intelligence tools used during the preparation
+of this proposal will be disclosed in accordance with Uganda Christian
+University's applicable academic integrity and research guidelines. The
+student remains responsible for verifying the accuracy of information,
+references, analysis, and submitted work.
+
+\bigskip
+\noindent
+\textbf{Student signature:} \underline{\hspace{6cm}}\\[0.8cm]
+\textbf{Date:} \underline{\hspace{6cm}}
+
+\clearpage
+
+% ============================ ABSTRACT ===============================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+
+Agricultural trade is an important source of income and livelihood for
+many farming households in Uganda. However, smallholder farmers and
+farmer cooperatives may experience challenges relating to access to
+reliable market-price information, buyer transparency, transaction
+documentation, produce traceability, and the management of cooperative
+records. These challenges can make it difficult for farmers to assess
+market opportunities, negotiate favourable terms, and maintain reliable
+records of agricultural transactions.
+
+This study proposes the design and development of a Digital Platform for
+Fair Trade and Farmer Cooperative Support in a selected farmer
+cooperative, the Mukono District Farmers Association (MDFA) Uganda. The
+proposed platform will support farmer and cooperative management,
+produce listings, buyer transactions, market-price information,
+commodity price predictions, QR-based traceability, digital contract
+records, delivery tracking, payment records, dispute management, and
+farmer reputation information.
+
+The study will adopt a design science-oriented approach supported by
+requirements gathering, system analysis, database design, software
+development, and system evaluation. Data will be collected from selected
+stakeholders using appropriate methods such as interviews,
+questionnaires, and document review, subject to institutional approval
+and participant consent. The proposed system will be developed as a
+web-based application with a relational database.
+
+The expected outcome is a working prototype that demonstrates how
+digital tools can improve access to agricultural trade information,
+transaction transparency, traceability, and cooperative record
+management. The effectiveness of the prototype will be evaluated against
+functional requirements, usability criteria, and selected system
+quality measures.
+
+\bigskip
+\noindent\textbf{Keywords:} Digital agriculture, fair trade, farmer
+cooperatives, market information, traceability, price prediction,
+Uganda.
+
+\clearpage
+
+% ============================ CONTENTS ===============================
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% =========================== ACRONYMS ===============================
+\chapter*{List of Acronyms}
+\addcontentsline{toc}{chapter}{List of Acronyms}
+\markboth{List of Acronyms}{}
+\acrolist
+
+\clearpage
+\pagenumbering{arabic}
+
+% ====================================================================
+%                        CHAPTER 1
+% ====================================================================
+\chapter{Introduction}
+
+\section{Background of the Study}
+Agriculture contributes to livelihoods, employment, food availability,
+and economic activity in Uganda. Smallholder farmers frequently depend
+on agricultural markets to sell their produce and obtain income.
+Farmer cooperatives can help members coordinate production, aggregate
+produce, share information, and negotiate with buyers. Nevertheless, the
+benefits of cooperative participation depend partly on the availability
+of reliable information, transparent transactions, and effective record
+management.
+
+Information and communication technologies provide opportunities to
+improve the exchange of agricultural information. Digital platforms can
+connect market participants, make produce information accessible, and
+support the recording of transactions. Research on mobile phones and
+agricultural markets has demonstrated that access to market information
+can influence the way traders and producers obtain and use price
+information \cite{aker2010}.
+
+Digital agricultural platforms can also support the management of
+produce listings, contracts, deliveries, payments, and disputes. QR
+codes may provide a practical way of linking a physical produce batch to
+its recorded origin and transaction information. However, the
+reliability of traceability depends on the accuracy of the information
+entered into the system and the processes used to verify it.
+
+This research proposes a web-based platform for a selected farmer
+cooperative, the Mukono District Farmers Association (MDFA) Uganda. The
+platform will support multiple crop types and will bring together
+cooperative management, agricultural market information, transaction
+documentation, traceability, and dispute management in one system.
+
+\section{Problem Statement}
+Farmers and farmer cooperatives require reliable information and
+well-documented processes to participate effectively in agricultural
+markets. Where market-price information is incomplete, buyer terms are
+unclear, or transaction records are poorly maintained, farmers may find
+it difficult to compare offers, monitor deliveries and payments, and
+resolve disagreements with buyers. Limited traceability records can also
+make it difficult to verify the recorded origin and movement of
+produce.
+
+Although digital tools can support individual agricultural activities,
+the proposed study will investigate the local requirements for
+integrating these functions into a single platform for selected farmer
+cooperatives in Mukono District. The extent to which the identified
+challenges occur in the selected cooperatives will be established
+through field research rather than assumed in advance.
+
+The research problem is therefore the absence, within the defined study
+context, of a verified and evaluated integrated prototype designed to
+support cooperative records, agricultural market information, produce
+traceability, and transparent transaction management. The study will
+assess the relevant needs and develop a prototype intended to address
+them.
+
+\section{Purpose of the Study}
+The purpose of this study is to design, develop, and evaluate a digital
+platform that supports fairer and more transparent agricultural trade
+and improved farmer cooperative management in the selected farmer
+cooperative, Mukono District Farmers Association (MDFA) Uganda.
+
+\section{General Objective}
+To design, develop, and evaluate a Digital Platform for Fair Trade and
+Farmer Cooperative Support for selected farmer cooperatives in Mukono
+District, Uganda, specifically the Mukono District Farmers Association
+(MDFA) Uganda.
+
+\section{Specific Objectives}
+\begin{enumerate}[leftmargin=2cm]
+    \item To investigate the existing processes and challenges involved
+    in produce marketing, cooperative record management, and
+    agricultural transactions in the selected farmer cooperatives.
+    \item To design a digital platform that integrates produce
+    listings, market-price information, transaction management,
+    QR-based traceability, and cooperative administration.
+    \item To develop a web-based prototype that implements the
+    identified functional and non-functional requirements.
+    \item To evaluate the prototype in terms of functional
+    correctness, usability, and its suitability for the identified
+    stakeholder needs.
+\end{enumerate}
+
+\section{Research Questions}
+\begin{enumerate}[leftmargin=2cm]
+    \item What challenges do the selected farmer cooperatives
+    experience in produce marketing, market information, record
+    management, and agricultural transactions?
+    \item How can a digital platform be designed to integrate
+    cooperative management, market-price information, traceability,
+    and transaction documentation?
+    \item How can the proposed platform be implemented to support
+    the identified stakeholder requirements?
+    \item To what extent does the developed prototype satisfy its
+    functional requirements and usability criteria?
+\end{enumerate}
+
+\section{Scope of the Study}
+
+\subsection{Geographical Scope}
+The study will focus on selected farmer cooperatives in Mukono
+District, Uganda. Specific cooperatives and their locations will be
+identified during the planning and stakeholder-access stage, subject to
+permission and availability of participants. The primary target is the
+Mukono District Farmers Association (MDFA) Uganda.
+
+\subsection{Content Scope}
+The system will support multiple crop types rather than being
+restricted to one commodity. Its main functions will include:
+\begin{itemize}[leftmargin=2cm]
+    \item Farmer, buyer, and cooperative account management.
+    \item Produce listing and marketplace browsing.
+    \item Recording and displaying market-price information.
+    \item A prototype commodity price-prediction component, subject to
+    availability of suitable historical data.
+    \item QR-based produce-batch traceability.
+    \item Order, contract, delivery, and payment record management.
+    \item Dispute submission, evidence recording, and resolution.
+    \item Farmer reviews, reputation information, and reports.
+\end{itemize}
+
+The system will record payments and transaction references. It will not
+be presented as a payment processor unless a payment provider is
+separately integrated and tested. Likewise, digital contract acceptance
+will be recorded by the application, but its legal enforceability will
+not be assumed merely because an electronic signature is captured.
+
+\subsection{Technical Scope}
+The proposed system will be a web application with a relational
+database. The implementation will use technologies selected according
+to development requirements and available resources. The proposed
+architecture consists of a user interface, application logic, database,
+and supporting services for QR generation and price analysis.
+
+\section{Justification of the Study}
+The study is justified by the need to investigate practical ways of
+supporting agricultural trade and cooperative administration through
+digital technology. A platform that makes produce details, recorded
+market prices, transaction statuses, and batch information accessible
+could help stakeholders make better-informed decisions and maintain
+more complete records.
+
+The study will also provide an opportunity to apply software
+engineering, database design, information systems analysis, and system
+evaluation techniques to a locally relevant problem. The resulting
+prototype may provide a foundation for further research and future
+development, although its actual benefits will depend on adoption, data
+quality, connectivity, and the suitability of its implementation.
+
+\section{Significance of the Study}
+
+\subsection{Farmers}
+Farmers may benefit from access to recorded market-price information,
+produce listings, transaction histories, delivery statuses, and
+dispute records.
+
+\subsection{Farmer Cooperatives}
+Cooperative officers may use the platform to manage farmer records,
+coordinate produce listings, monitor transactions, and generate
+reports.
+
+\subsection{Buyers}
+Buyers may use the system to browse produce listings, review available
+batch information, document contracts, and monitor orders and
+deliveries.
+
+\subsection{Researchers and Developers}
+The research may provide a reference for future work on digital
+agriculture, cooperative information systems, and agricultural
+traceability.
+
+\section{Conceptual Framework}
+The study assumes that a well-designed digital platform can support
+improvements in information availability and record management. The
+proposed relationship will be examined through requirements analysis and
+prototype evaluation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.6cm and 1.2cm,
+    box/.style={draw, rounded corners, minimum width=3.6cm,
+                minimum height=2.6cm, align=center, font=\small,
+                text width=3.2cm},
+    arr/.style={-{Latex[length=3mm]}, thick}
+]
+\node[box, fill=blue!8] (inputs) {\textbf{Inputs}\\[3pt]
+    \footnotesize Stakeholder requirements\\
+    Produce and market data\\
+    Cooperative records};
+\node[box, fill=green!10, right=1.4cm of inputs] (system)
+    {\textbf{Digital Platform}\\[3pt]
+     \footnotesize Listings, transactions,\\
+     prices, traceability,\\
+     reporting};
+\node[box, fill=orange!10, right=1.4cm of system] (outputs)
+    {\textbf{Expected Outputs}\\[3pt]
+     \footnotesize Better-organised records\\
+     Improved information access\\
+     Traceable transactions};
+\draw[arr] (inputs) -- (system);
+\draw[arr] (system) -- (outputs);
+\end{tikzpicture}
+\caption{Conceptual framework for the proposed study}
+\label{fig:conceptual}
+\end{figure}
+
+The expected outputs are objectives for design and evaluation, not
+outcomes that will be assumed to have been achieved.
+
+% ====================================================================
+%                        CHAPTER 2
+% ====================================================================
+\chapter{Literature Review}
+
+\section{Introduction}
+This chapter reviews literature relevant to agricultural market
+information, farmer cooperatives, digital platforms, traceability,
+price prediction, and transaction transparency. It also identifies the
+research gap and explains how the proposed system relates to existing
+approaches.
+
+\section{Agricultural Market Information}
+Market information can help agricultural producers and traders compare
+prices and make decisions about when and where to sell produce. Aker's
+study of mobile phones and grain markets in Niger provides evidence
+that information and communication technologies can affect market
+information and price dispersion \cite{aker2010}. This work provides a
+basis for examining how digital access to agricultural information may
+support market participation.
+
+However, the availability of information does not guarantee that
+farmers will obtain better prices. The usefulness of market information
+depends on its accuracy, timeliness, geographical relevance, and the
+ability of users to act on it. A platform must therefore distinguish
+recorded historical prices from predicted prices and identify the source
+and date of each observation.
+
+For the proposed system, market-price records will be organised by
+commodity, market, price, and recording date. Where sufficient reliable
+historical observations can be obtained, a prediction component will be
+investigated. Predictions will be presented as estimates rather than
+guaranteed future prices.
+
+\section{Digital Platforms and Farmer Cooperatives}
+Farmer cooperatives can coordinate members, organise collective
+marketing, and facilitate communication between farmers and buyers.
+Digital systems may support these activities by centralising records
+and providing authorised users with access to shared information.
+
+Dawson Jr. et al. (2024) examine the development of a digital platform
+for agricultural cooperative systems through interorganizational
+collaboration \cite{dawson2024}. Their work is relevant to this study
+because it highlights the importance of considering relationships
+between organisations when designing digital systems for agricultural
+cooperatives.
+
+The proposed platform will therefore include distinct roles for
+farmers, buyers, cooperative officers, and system administrators.
+Role-based access will be used to control which functions and records
+each category of user can access.
+
+\section{Produce Traceability}
+Traceability involves maintaining information that helps identify a
+product's origin and relevant events in its movement through a supply
+chain. Digital records can support traceability by associating produce
+batches with information such as commodity, farmer, cooperative,
+harvest date, and quality details.
+
+QR codes provide a convenient mechanism for retrieving information
+through a camera-enabled device. In the proposed system, each traceable
+produce batch will be associated with a unique identifier and QR code.
+Scanning the code will retrieve the information recorded for that batch,
+subject to access permissions.
+
+A QR code alone does not prove that the recorded information is
+accurate or that the produce is authentic. Verification procedures,
+authorised record updates, and an audit trail will therefore be
+important parts of the design.
+
+\section{Commodity Price Prediction}
+Price prediction uses historical observations and analytical methods to
+estimate future values. A prediction component could help users
+interpret historical price movements, but its usefulness depends on the
+quantity, quality, and consistency of the available data.
+
+The study will investigate whether suitable historical price data can
+be collected for selected commodities and markets. If the data are
+adequate, a baseline forecasting method will be implemented and
+compared against a simple benchmark, such as a naive forecast using the
+most recent observed price.
+
+Prediction accuracy may be assessed using mean absolute error (MAE):
+\begin{equation}
+    \text{MAE} = \frac{1}{n} \sum_{i=1}^{n} \left| y_i - \hat{y}_i
+    \right|
+\end{equation}
+where $y_i$ is the observed price, $\hat{y}_i$ is the predicted price,
+and $n$ is the number of test observations.
+
+If sufficient data are not available, the prototype will display
+verified recorded market prices without presenting an inadequately
+tested model as reliable.
+
+\section{Transaction Transparency and Dispute Management}
+Agricultural transactions can involve agreements about commodity type,
+quantity, quality, price, delivery dates, and payment. Keeping these
+details in a structured record can make it easier for parties to review
+their commitments and identify differences between agreed and actual
+outcomes.
+
+The proposed system will record orders, contract terms, delivery
+quantities, payment status, and dispute information. A dispute workflow
+will allow a party to submit a complaint, attach supporting evidence,
+receive a response, and obtain a recorded decision from an authorised
+cooperative officer or administrator.
+
+The platform will facilitate documentation and communication. It will
+not guarantee that every dispute will be resolved fairly or that every
+recorded contract will be legally enforceable.
+
+\section{Review of Existing Approaches}
+Existing approaches to agricultural information and transactions may
+include face-to-face communication, telephone calls, messaging
+applications, paper records, spreadsheets, market information services,
+and specialised digital platforms. These approaches vary in their
+coverage, accessibility, verification methods, and functionality.
+
+Table~\ref{tab:approaches} compares general approaches to agricultural
+trade.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of general approaches to agricultural trade}
+\label{tab:approaches}
+\small
+\begin{tabular}{@{}p{3.2cm}p{5.4cm}p{5.4cm}@{}}
+\toprule
+\textbf{Approach} & \textbf{Potential strengths} &
+\textbf{Potential limitations} \\
+\midrule
+Paper records &
+Familiar and can be used without internet access &
+Difficult to search, share, aggregate, and back up consistently \\
+Telephone and messaging &
+Fast communication and broad familiarity &
+Information may be fragmented across individuals and conversations \\
+Spreadsheets &
+Structured records and basic calculations &
+May lack integrated workflows, controlled access, and traceability \\
+Specialised digital services &
+May provide focused market or supply-chain functionality &
+Features, local coverage, data access, and interoperability vary \\
+\textbf{Proposed platform} &
+Integrates cooperative records, listings, prices, transactions,
+traceability, and disputes in one prototype &
+Requires reliable data, stakeholder adoption, maintenance, and
+appropriate security controls \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This comparison describes general approaches rather than claiming that
+every existing service has the same limitations. A more detailed
+assessment of relevant local systems and services will be conducted
+during requirements gathering.
+
+\section{Research Gap}
+The reviewed literature indicates that digital technologies can support
+agricultural market information and cooperative activities. However,
+the suitability of an integrated system for the specific needs of
+selected farmer cooperatives in Mukono District requires local
+investigation.
+
+The proposed study will examine the requirements for combining
+cooperative management, multi-commodity produce listings,
+market-price information, optional price prediction, QR-based
+traceability, contracts, delivery and payment records, and dispute
+management in one web-based platform.
+
+The research contribution will be the design, implementation, and
+evaluation of a prototype based on requirements obtained from the
+selected study context. The study will not assume that no comparable
+system exists anywhere; instead, it will document relevant systems
+identified during the literature and existing-solution review.
+
+\section{Summary}
+The literature reviewed supports the relevance of digital market
+information, cooperative collaboration, traceability, and transaction
+records. It also indicates the importance of data quality and
+stakeholder needs. The next chapter describes the methods that will be
+used to investigate these needs, develop the prototype, and evaluate its
+suitability.
+
+% ====================================================================
+%                        CHAPTER 3
+% ====================================================================
+\chapter{Methodology}
+
+\section{Introduction}
+This chapter describes the research design, study population, sampling
+approach, data collection methods, system development process,
+evaluation strategy, and ethical considerations.
+
+\section{Research Design}
+The study will use a design science-oriented research approach. This is
+appropriate because the research involves investigating a practical
+problem and developing an IT artefact intended to address identified
+needs.
+
+The study will proceed through the following stages:
+\begin{enumerate}[leftmargin=2cm]
+    \item Investigate the current practices and stakeholder needs.
+    \item Define and document system requirements.
+    \item Design the architecture, database, and interfaces.
+    \item Implement the core system functions.
+    \item Test the application and evaluate it with suitable users.
+    \item Document findings, limitations, and recommendations.
+\end{enumerate}
+
+\section{Study Area}
+The research will be carried out at farmer cooperatives selected in
+Mukono District, Uganda. Specific cooperatives will be identified based
+on relevance to agricultural product marketing, willingness to
+participate, and permission to collect research data. The primary
+cooperative of interest is the Mukono District Farmers Association
+(MDFA) Uganda.
+
+\section{Study Population}
+The target population will comprise human subjects who take part in
+activities that facilitate agricultural cooperative transactions, such
+as:
+\begin{itemize}[leftmargin=2cm]
+    \item Farmers who sell and market their produce via cooperatives.
+    \item Cooperative officers responsible for records and operations.
+    \item People who buy agricultural produce or produce traders.
+    \item Appropriate personnel whose responsibilities involve market
+    information, where access and relevance can be determined.
+\end{itemize}
+
+\section{Sampling Procedure and Sample Size}
+Purposive sampling will be used to identify participants who have
+hands-on experience of the processes being studied. These can consist
+of cooperative officers and buyers who know how to market and manage
+produce transactions. The farmers will be chosen from the cooperatives
+that will participate, using a feasible sampling approach agreed with
+the supervisor.
+
+The final sample size will be calculated once the samples are
+identified, permission to access the study population is obtained, and
+taking into account the amount of time available for the research. Data
+collection will begin only after ethical approval is granted. The
+research will not claim statistical representativeness of the sample
+unless there is a sampling design to support it.
+
+\section{Data Collection Methods}
+
+\subsection{Interviews}
+Selected stakeholders will be interviewed using semi-structured
+interviews. Cooperative officers and other stakeholders will be asked
+about current record management practices, market information, buyer
+interactions, delivery monitoring, and dispute handling.
+
+\subsection{Questionnaires}
+Questionnaires will be given to participating farmers and buyers to
+collect structured information about their existing practices, problems,
+access to technology, and thoughts about the proposed platform.
+
+\subsection{Document Review}
+Where possible, existing forms, transaction records, registers, or
+cooperative procedures may be reviewed to comprehend the information
+that the system needs to capture. Personally or commercially sensitive
+information will be managed in a suitable manner.
+
+\subsection{Observation}
+Where possible and permitted, observations of selected cooperative
+processes will help clarify how produce information is noted, orders are
+arranged, and transactions are documented.
+
+\section{Data Analysis}
+
+\subsection{Qualitative Data}
+Interview and observation notes will be organised by theme. Likely
+themes include record management, price information, produce marketing,
+traceability, delivery coordination, and dispute handling. The final
+themes will be based on the data collected.
+
+\subsection{Quantitative Data}
+Questionnaire responses will be summarised using appropriate
+descriptive statistics, including frequencies, percentages, and tables.
+The analysis will be limited to the sample and variables actually
+collected.
+
+\subsection{Price Data}
+If sufficient historical price data are obtained, the study will
+prepare the data for forecasting, separate training and testing
+observations in chronological order, and compare a selected baseline
+forecasting method against an appropriate benchmark. The resulting error
+measures and limitations will be reported.
+
+\section{System Development Method}
+The system will be developed incrementally so that core functions can be
+tested before additional features are introduced.
+
+\subsection{Requirements Analysis}
+Functional and non-functional requirements will be derived from
+interviews, questionnaires, observation, and document review.
+Requirements will be prioritised according to stakeholder needs,
+feasibility, and the project schedule.
+
+\subsection{System Design}
+The design stage will specify the system architecture, user roles, use
+cases, data flows, database entities, relationships, and user
+interfaces. Security and privacy requirements will be considered during
+the design process.
+
+\subsection{Implementation}
+The proposed implementation will use:
+\begin{itemize}[leftmargin=2cm]
+    \item HTML, CSS, JavaScript, and a suitable interface framework
+    (Bootstrap~5) for the web interface.
+    \item Python and Django for application logic and APIs.
+    \item PostgreSQL for relational data storage.
+    \item A QR-code library to generate identifiers for produce
+    batches.
+    \item Python data-analysis libraries (pandas, scikit-learn) for
+    price analysis, where sufficient data are available.
+    \item ReportLab for PDF contract and report generation.
+\end{itemize}
+
+The final selection of libraries and tools may be refined during
+implementation, provided that the system requirements are met.
+
+\subsection{System Testing}
+Testing will include:
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{Unit testing:} testing individual functions.
+    \item \textbf{Integration testing:} testing communication between
+    the interface, application logic, and database.
+    \item \textbf{Functional testing:} checking whether system features
+    satisfy documented requirements.
+    \item \textbf{Security checks:} checking access controls, input
+    validation, and protection of sensitive records.
+    \item \textbf{Usability evaluation:} collecting feedback from
+    suitable participants on navigation, clarity, and ease of
+    completing selected tasks.
+\end{itemize}
+
+\section{System Requirements}
+
+\subsection{Functional Requirements}
+The system shall:
+\begin{enumerate}[leftmargin=2cm]
+    \item Allow authorised users to register, log in, and manage their
+    profiles.
+    \item Allow farmers or authorised cooperative officers to create
+    and update produce listings.
+    \item Allow buyers to browse produce and submit orders.
+    \item Store and display market-price observations.
+    \item Display price predictions only where a suitable forecasting
+    method and data are available.
+    \item Generate QR codes linked to produce-batch records.
+    \item Record contracts and the parties' recorded acceptance.
+    \item Track order and delivery statuses.
+    \item Record payment information and transaction references.
+    \item Allow authorised parties to submit disputes and evidence.
+    \item Support review records, reputation information, and
+    authorised reporting.
+\end{enumerate}
+
+\subsection{Non-functional Requirements}
+The system should:
+\begin{itemize}[leftmargin=2cm]
+    \item Provide a clear and consistent user interface.
+    \item Enforce role-based access to protected functions.
+    \item Validate inputs and protect against common web attacks.
+    \item Maintain consistent and recoverable database records.
+    \item Respond within an acceptable time under the test conditions.
+    \item Provide clear error messages and preserve data integrity.
+    \item Be maintainable and usable on commonly available devices.
+\end{itemize}
+
+\section{Ethical Considerations}
+The study will seek the necessary university and site permissions
+before collecting research data. Participants will be informed about
+the purpose of the study and their participation will be voluntary.
+Consent will be obtained as required by the approved research
+procedures.
+
+Personally identifiable and commercially sensitive data will be limited
+to what is necessary. Access to collected information will be
+restricted, and data will be stored and handled securely. Findings will
+be reported honestly, including limitations and results that do not
+support the initial expectations.
+
+\section{Methodological Limitations}
+The study may be constrained by limited access to cooperatives, the
+time available for development, internet connectivity, and the
+availability of reliable historical price data. These limitations will
+be documented. If suitable price data cannot be obtained, the system
+will prioritise historical market-price records and the prediction
+component will be treated as a limited or future enhancement.
+
+% ====================================================================
+%                        CHAPTER 4
+% ====================================================================
+\chapter{Proposed System Design}
+
+\section{Introduction}
+This chapter presents the proposed architecture and the principal
+system-design models. The designs will be refined after the requirements
+study and will guide implementation of the prototype.
+
+\section{System Architecture}
+The system will use a layered web architecture. Users will access the
+application through a browser. The application layer will validate
+requests, enforce permissions, and process business rules. A relational
+database will store user, produce, transaction, and traceability
+records. Supporting services will handle QR-code generation and price
+analysis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    layer/.style={draw, rounded corners, minimum width=13cm,
+                  minimum height=1.7cm, align=center, font=\small,
+                  text width=12.4cm},
+    arr/.style={-{Latex[length=3mm]}, thick}
+]
+\node[layer, fill=blue!8] (p)
+    {\textbf{Presentation Layer}\\
+     \footnotesize Farmer, Buyer, Cooperative Officer, Administrator
+     $\cdot$ Web Interface $\cdot$ Pages, forms, dashboards, listings,
+     reports};
+\node[layer, fill=green!8, below=0.55cm of p] (a)
+    {\textbf{Application Layer}\\
+     \footnotesize Authentication, business rules, orders, contracts,
+     disputes, APIs};
+\node[layer, fill=orange!8, below=0.55cm of a] (s)
+    {\textbf{Supporting Services}\\
+     \footnotesize QR generation, notifications, price analysis};
+\node[layer, fill=red!6, below=0.55cm of s] (d)
+    {\textbf{Database Layer}\\
+     \footnotesize Users, cooperatives, listings, orders, prices,
+     contracts, deliveries, disputes};
+\draw[arr] (p) -- (a);
+\draw[arr] (a) -- (s);
+\draw[arr] (s) -- (d);
+\end{tikzpicture}
+\caption{Proposed system architecture}
+\label{fig:architecture}
+\end{figure}
+
+\section{Use Case Model}
+The main actors are Farmer, Buyer, Cooperative Officer, and System
+Administrator. Table~\ref{tab:actors} summarises their principal
+functions.
+
+\begin{table}[htbp]
+\centering
+\caption{Actors and their principal system functions}
+\label{tab:actors}
+\small
+\begin{tabular}{@{}p{3.2cm}p{12.2cm}@{}}
+\toprule
+\textbf{Actor} & \textbf{Principal functions} \\
+\midrule
+Farmer &
+Manage profile and produce listings; view prices and predictions;
+respond to orders; manage contracts; access traceability records; raise
+disputes. \\
+\addlinespace
+Buyer &
+Browse produce; place orders; review contracts; record acceptance;
+track deliveries; view traceability; submit reviews and disputes. \\
+\addlinespace
+Cooperative Officer &
+Manage farmer and cooperative records; review listings; coordinate
+transactions; review disputes; access reports. \\
+\addlinespace
+System Administrator &
+Manage users, commodities, system settings, price data, access
+permissions, and system reports. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data Flow Diagram: Level 0}
+The context diagram represents the platform as a single process and
+shows its exchanges with external entities. The detailed internal
+processes and data stores are expanded in the Level~1 DFD.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    ent/.style={draw, rounded corners, minimum width=2.6cm,
+                minimum height=1.4cm, align=center, font=\small},
+    proc/.style={draw, circle, minimum size=3.2cm, align=center,
+                 font=\small},
+    arr/.style={-{Latex[length=3mm]}, thick}
+]
+\node[ent] (farmer) {Farmer};
+\node[ent, below=1.0cm of farmer] (buyer) {Buyer};
+\node[ent, below=1.0cm of buyer] (officer) {Cooperative\\Officer};
+\node[ent, below=1.0cm of officer] (admin) {Administrator};
+\node[proc, fill=green!10, right=3.2cm of buyer] (sys)
+    {Digital Fair\\Trade Platform};
+\draw[arr] (farmer) -- node[above, font=\footnotesize]{Produce and
+    transaction data} (sys);
+\draw[arr] (sys) -- node[above, font=\footnotesize]{Prices and
+    transaction status} (farmer);
+\draw[arr] (buyer) -- node[above, font=\footnotesize]{Orders and
+    listing queries} (sys);
+\draw[arr] (sys) -- node[below, font=\footnotesize]{Listing and order
+    information} (buyer);
+\draw[arr] (officer) -- node[above, font=\footnotesize]{Cooperative
+    and review records} (sys);
+\draw[arr] (sys) -- node[below, font=\footnotesize]{Reports and
+    transaction data} (officer);
+\draw[arr] (admin) -- node[below, font=\footnotesize]{User and system
+    management} (sys);
+\draw[arr] (sys) -- node[below, font=\footnotesize]{System reports
+    and summaries} (admin);
+\end{tikzpicture}
+\caption{Context-level data flow diagram}
+\label{fig:dfd0}
+\end{figure}
+
+\section{Data Flow Diagram: Level 1}
+The following principal processes and data stores will be included in
+the Level~1 DFD:
+\begin{enumerate}[leftmargin=2cm]
+    \item User and cooperative management.
+    \item Produce listing and marketplace management.
+    \item Order and delivery management.
+    \item Contract and payment record management.
+    \item Market-price information and prediction.
+    \item QR-based produce traceability.
+    \item Dispute and reputation management.
+    \item Reporting and system administration.
+\end{enumerate}
+
+User information, cooperative records, produce listings, orders and
+deliveries, contracts and payments, price records, traceability
+records, and dispute and review records will be stored in the
+corresponding data stores. External actors will exchange data with the
+appropriate processes. The detailed Level~1 diagram will be finalised
+after requirements gathering to ensure that the data flows match the
+implemented features.
+
+\section{Activity Diagram: Produce Trading Process}
+The activity diagram shows the desired transaction workflow from the
+produce listing to delivery, recording payment, and dispute resolution
+(Figure~\ref{fig:activity}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.5cm,
+    act/.style={draw, rounded corners, minimum width=4.2cm,
+                minimum height=0.95cm, align=center, font=\small},
+    dec/.style={draw, diamond, aspect=2.2, inner sep=1pt,
+                font=\footnotesize},
+    arr/.style={-{Latex[length=3mm]}, thick}
+]
+\node[act, fill=blue!8] (l1) {Farmer creates produce listing};
+\node[dec, below=0.5cm of l1] (d1) {Approved?};
+\node[act, fill=blue!8, left=1.6cm of d1] (fix)
+    {Farmer corrects listing};
+\node[act, fill=green!8, below=0.7cm of d1] (l2)
+    {Buyer browses and places order};
+\node[act, fill=green!8, below=0.7cm of l2] (ct)
+    {Parties record contract acceptance};
+\node[act, fill=orange!8, below=0.7cm of ct] (dl)
+    {Farmer delivers; buyer verifies batch};
+\node[dec, below=0.5cm of dl] (d2) {Accepted?};
+\node[act, fill=red!8, left=1.9cm of d2] (dis)
+    {Submit evidence and review dispute};
+\node[act, fill=green!8, below=0.7cm of d2] (pay)
+    {Confirm delivery and record payment};
+\node[act, fill=blue!6, below=0.7cm of pay] (rev)
+    {Record review and close transaction};
+\draw[arr] (l1) -- (d1);
+\draw[arr] (d1) -- node[right, font=\footnotesize]{Yes} (l2);
+\draw[arr] (d1) -| node[near start, above, font=\footnotesize]{No}
+    (fix);
+\draw[arr] (fix) |- (l1);
+\draw[arr] (l2) -- (ct);
+\draw[arr] (ct) -- (dl);
+\draw[arr] (dl) -- (d2);
+\draw[arr] (d2) -- node[right, font=\footnotesize]{Yes} (pay);
+\draw[arr] (d2) -| node[near start, above, font=\footnotesize]{No}
+    (dis);
+\draw[arr] (dis) |- (ct);
+\draw[arr] (pay) -- (rev);
+\end{tikzpicture}
+\caption{Activity diagram for the produce trading process}
+\label{fig:activity}
+\end{figure}
+
+The dispute branch is provided for the recording of the complaint,
+evidence and review, and resolution. An accurate status transition will
+be established during system implementation.
+
+\section{Database Design and ERD}
+The database will have a relational structure. The principal entities
+and their purposes are summarised in Table~\ref{tab:entities}.
+
+\begin{table}[htbp]
+\centering
+\caption{Proposed database entities and their purpose}
+\label{tab:entities}
+\small
+\begin{tabular}{@{}p{3.4cm}p{12cm}@{}}
+\toprule
+\textbf{Entity} & \textbf{Purpose} \\
+\midrule
+User &
+Stores login details, contact information, role, and account status. \\
+Farmer &
+Stores farmer-specific details and links to a user and cooperative. \\
+Cooperative &
+Stores cooperative name, registration details, and location. \\
+Buyer &
+Stores buyer or business details and verification status. \\
+Commodity &
+Defines the supported crop or commodity types and units. \\
+Produce Listing &
+Stores the commodity, quantity, price, quality, and status of listed
+produce. \\
+Traceability Record &
+Stores batch identifiers, QR references, origin, and related
+information. \\
+Order &
+Records the buyer, listing, quantity, amount, date, and status. \\
+Contract &
+Records contract terms, amount, acceptance status, and timestamps. \\
+Delivery &
+Stores expected and actual delivery details and confirmation. \\
+Payment &
+Records payment amount, method, reference, and status. \\
+Dispute &
+Records complaints, evidence, responses, decisions, and resolution. \\
+Review &
+Stores transaction-related ratings and comments. \\
+Price Record &
+Stores observed prices by commodity, market, and date. \\
+Price Prediction &
+Stores model estimates, forecast dates, and model versions. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Principal Relationships}
+The database will implement the following relationships:
+\begin{itemize}[leftmargin=2cm]
+    \item One user account may be associated with one farmer profile
+    or one buyer profile, according to its role.
+    \item One cooperative may have many registered farmers.
+    \item One farmer may create many produce listings.
+    \item One commodity may appear in many produce listings.
+    \item One listing may have a traceability record or multiple batch
+    records if the final requirements demand it.
+    \item One buyer may place many orders.
+    \item One listing may be referenced by many orders over time,
+    subject to available quantity and listing status.
+    \item One order may have a contract and delivery record, with
+    multiple payment records where necessary.
+    \item One order may be associated with disputes and reviews.
+    \item One commodity may have many price observations and price
+    predictions.
+\end{itemize}
+
+These relationships will be shaped in the normalisation process and
+database implementation. Primary keys and foreign keys will be used to
+ensure referential integrity.
+
+\section{Security and Privacy Design}
+The proposed system will be based on Role-Based Access Control (RBAC),
+limiting operations based on the user's role. Passwords will be
+protected using an appropriate password-hashing system. Inputs will be
+validated, protected routes will require authentication, and sensitive
+operations will be logged where appropriate.
+
+The system will also use database constraints to limit unauthorised
+modification of contracts, payment documentation, disputes, and
+traceability information. Backup and error handling will be discussed
+during implementation. Additional safeguards will include login
+throttling to slow brute-force attempts and validated redirect handling
+to prevent open-redirect attacks.
+
+\section{User Interface Design}
+The following main interfaces will be part of the prototype:
+\begin{itemize}[leftmargin=2cm]
+    \item Login and registration pages.
+    \item Farmer dashboard and produce-listing form.
+    \item Buyer marketplace, order, and transaction pages.
+    \item Market-price and prediction dashboard.
+    \item QR batch information and traceability page.
+    \item Contract, delivery, and payment record pages.
+    \item Dispute submission and review interface.
+    \item Cooperative administration and reporting dashboard.
+\end{itemize}
+
+The interfaces will have consistent navigation, clear field labels,
+readable status messages, appropriate validation, and accessible
+colour contrast. The design will be tested with users, taking into
+account the availability and approval of participants.
+
+% ====================================================================
+%                        CHAPTER 5
+% ====================================================================
+\chapter{Expected Results and Project Plan}
+
+\section{Expected Results}
+The study is expected to produce the following:
+\begin{enumerate}[leftmargin=2cm]
+    \item A documented analysis of stakeholder needs and existing
+    cooperative transaction processes.
+    \item A complete system design comprising architecture, use-case
+    descriptions, data flow models, activity diagrams, database
+    design, and interface designs.
+    \item A working web-based prototype supporting user management,
+    produce listings, market-price records, orders, traceability, and
+    selected transaction workflows.
+    \item A price-prediction component if sufficient and suitable
+    historical data can be obtained and evaluated.
+    \item Test results documenting functional correctness, selected
+    security checks, usability feedback, and identified limitations.
+    \item A final research report that includes the methodology,
+    implementation, evaluation, conclusions, and recommendations.
+\end{enumerate}
+
+\section{Project Work Plan}
+The following suggested activity sequence provides for about 12 weeks.
+The actual dates will be modified to reflect the approved university
+timetable and supervisor feedback.
+
+\begin{table}[htbp]
+\centering
+\caption{Proposed project implementation schedule}
+\label{tab:schedule}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{6}{c}{\textbf{Weeks}} \\
+\cmidrule(lr){2-7}
+\textbf{Activity} & 1--2 & 3--4 & 5--6 & 7--8 & 9--10 & 11--12 \\
+\midrule
+Literature review and problem refinement
+    & $\times$ & $\times$ & & & & \\
+Permissions and requirements gathering
+    & $\times$ & $\times$ & & & & \\
+System analysis and design
+    & & $\times$ & $\times$ & & & \\
+Database and interface development
+    & & & $\times$ & $\times$ & & \\
+Core system implementation
+    & & & & $\times$ & $\times$ & \\
+Integration and system testing
+    & & & & & $\times$ & $\times$ \\
+User evaluation and analysis
+    & & & & & $\times$ & $\times$ \\
+Final report and presentation
+    & & & & & & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Required Resources}
+The following resources are anticipated:
+\begin{itemize}[leftmargin=2cm]
+    \item A laptop or desktop computer for development and testing.
+    \item A code editor and version-control software (Git).
+    \item Python, Django, and a relational database management system
+    (PostgreSQL).
+    \item A web browser and testing tools.
+    \item Access to selected cooperative stakeholders, subject to
+    permission and consent.
+    \item Suitable agricultural price data, if available.
+    \item Internet access for research, communication, and software
+    installation.
+\end{itemize}
+
+The project will prioritise a locally runnable prototype to keep
+development and demonstration costs manageable. Hosting and deployment
+will be considered according to available resources.
+
+\section{Potential Risks and Mitigation}
+Table~\ref{tab:risks} identifies potential project risks and
+corresponding mitigation measures.
+
+\begin{table}[htbp]
+\centering
+\caption{Potential project risks and mitigation measures}
+\label{tab:risks}
+\small
+\begin{tabular}{@{}p{3.2cm}p{4.4cm}p{7.0cm}@{}}
+\toprule
+\textbf{Risk} & \textbf{Potential effect} &
+\textbf{Mitigation} \\
+\midrule
+Limited stakeholder access & Incomplete requirements &
+Seek permissions early and arrange alternative interview times. \\
+\addlinespace
+Insufficient price data & Unreliable predictions &
+Use a baseline method only when justified; otherwise report the
+limitation and prioritise historical prices. \\
+\addlinespace
+Time constraints & Incomplete features &
+Prioritise core workflows and implement optional features
+incrementally. \\
+\addlinespace
+Connectivity problems & Difficulty using online services &
+Develop and test locally before considering deployment. \\
+\addlinespace
+Data privacy concerns & Risk to participants &
+Minimise collected personal data and apply access controls. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+This proposal presents a research and development plan for a Digital
+Platform for Fair Trade and Farmer Cooperative Support, targeting
+selected farmer groups in Mukono District through the Mukono District
+Farmers Association (MDFA), Uganda. The study will lay the groundwork
+for stakeholder requirements, develop a web-based prototype, and
+evaluate its functionality and usability.
+
+The system will integrate produce listings, market-price information,
+traceability, transaction records, and cooperative management. The
+study will also investigate the feasibility of price prediction where
+sufficient data is available. Final conclusions will be based on
+findings from research and evaluation rather than assumptions about
+the effectiveness of the system.
+
+% ====================================================================
+%                        BIBLIOGRAPHY
+% ====================================================================
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{9}
+\bibitem{aker2010}
+J.~C. Aker, ``Information from markets near and far: Mobile phones and
+agricultural markets in Niger,'' \emph{American Economic Journal:
+Applied Economics}, vol.~2, no.~3, pp.~46--59, 2010.
+doi:~\href{https://doi.org/10.1257/app.2.3.46}{10.1257/app.2.3.46}.
+
+\bibitem{dawson2024}
+J.~Dawson~Jr., J.~Antunes, C.~Wegner, and R.~Adami, ``Creating a
+digital platform for the agricultural cooperative system through
+interorganizational collaboration,'' \emph{Journal of Rural Studies},
+vol.~110, article 103388, 2024.
+doi:~\href{https://doi.org/10.1016/j.jrurstud.2024.103388}{10.1016/j.jrurstud.2024.103388}.
+\end{thebibliography}
+
+% ====================================================================
+%                        APPENDICES
+% ====================================================================
+\clearpage
+\appendix
+
+\chapter{Sample Stakeholder Interview Questions}
+The following questions are preliminary and will be refined before data
+collection.
+\begin{enumerate}[leftmargin=2cm]
+    \item How are farmers and their produce records currently
+    registered and maintained?
+    \item How do farmers obtain information about prices for their
+    commodities?
+    \item How do farmers identify and communicate with buyers?
+    \item How are produce orders and agreed quantities recorded?
+    \item How are contracts and payment records maintained?
+    \item How is produce delivery confirmed?
+    \item What information is currently recorded about the origin and
+    quality of produce?
+    \item How are disagreements between farmers and buyers handled?
+    \item Which digital tools do participants currently use?
+    \item What features would make the proposed platform useful and
+    practical for their work?
+\end{enumerate}
+
+\chapter{Sample System Evaluation Checklist}
+Table~\ref{tab:evalcheck} presents the sample system evaluation
+checklist to be completed during prototype evaluation.
+
+\begin{table}[htbp]
+\centering
+\caption{Sample system evaluation checklist}
+\label{tab:evalcheck}
+\small
+\begin{tabular}{@{}p{11.5cm}c@{}}
+\toprule
+\textbf{Test item} & \textbf{Result} \\
+\midrule
+A user can register and log in successfully. & Pass / Fail \\
+A farmer can create and update a produce listing. & Pass / Fail \\
+A buyer can browse listings and place an order. & Pass / Fail \\
+An authorised user can view recorded market prices. & Pass / Fail \\
+A QR code retrieves the correct batch record. & Pass / Fail \\
+An authorised user can record contract acceptance. & Pass / Fail \\
+Delivery details can be recorded and retrieved. & Pass / Fail \\
+A user can submit a dispute and supporting evidence. & Pass / Fail \\
+Access restrictions prevent unauthorised operations. & Pass / Fail \\
+Users can complete selected tasks and provide feedback.
+    & Pass / Fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
