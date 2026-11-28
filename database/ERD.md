@@ -2,6 +2,8 @@
 
 Generated directly from `supabase_schema.sql` (the Supabase-ready `pg_dump` export).
 
+Static versions: [PNG](ERD.png) · [PDF](ERD.pdf)
+
 **29 tables · 227 columns · 29 primary keys · 55 foreign-key relationships.**
 
 ```mermaid
