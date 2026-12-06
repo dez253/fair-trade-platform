@@ -1,0 +1,14 @@
+{
+ "merged_raw": 897,
+ "dup_doi": 6,
+ "dup_title": 32,
+ "unique": 859,
+ "title_excluded": 162,
+ "title_pass": 697,
+ "with_abstract": 356,
+ "abs_pass": 241,
+ "abs_fail": 115,
+ "no_abstract": 341,
+ "noabs_title_pass": 125,
+ "candidates": 366
+}

@@ -1,0 +1,31 @@
+{
+ "stage1": {
+  "merged_raw": 897,
+  "dup_doi": 6,
+  "dup_title": 32,
+  "unique": 859,
+  "title_excluded": 162,
+  "title_pass": 697,
+  "with_abstract": 356,
+  "abs_pass": 241,
+  "abs_fail": 115,
+  "no_abstract": 341,
+  "noabs_title_pass": 125,
+  "candidates": 366
+ },
+ "eligibility_reasons": {
+  "did not address the focal domains": 69,
+  "population/context outside scope": 15,
+  "not a peer-reviewed journal article (preprint/repository)": 20
+ },
+ "eligibility_n": 262,
+ "ft_excluded": {
+  "E6": 33,
+  "E3": 18,
+  "E5": 10,
+  "E2": 3,
+  "E1": 13
+ },
+ "ft_excluded_n": 77,
+ "final_before_verification": 185
+}

@@ -1,0 +1,1468 @@
+{
+ "traceability": [
+  {
+   "doi": "10.53730/tcsie.v2n2.17",
+   "key": "reftcsiev2n217",
+   "y": 2025,
+   "t": "QR code\u2013based food traceability and consumer behavior toward food safety in Vietnam",
+   "au": "Yen et al.",
+   "j": "Tennessee Community Service International of Empowerment"
+  },
+  {
+   "doi": "10.47363/jeast/2026(8)385",
+   "key": "refjeast20268385",
+   "y": 2026,
+   "t": "From Farm Records to a Digital Control Tower: Integrating Production, Harvest, Finance, Markets, and Traceability for Independent Oil Palm Smallholders \u2014 A Review",
+   "au": "Judijanto",
+   "j": "Journal of Engineering and Applied Sciences Technology"
+  },
+  {
+   "doi": "10.1108/bfj-07-2023-0591",
+   "key": "refbfj0720230591",
+   "y": 2024,
+   "t": "The potential for blockchain to improve small-scale agri-food business\u2019 supply chain resilience: a\u00a0systematic review",
+   "au": "Jellason et al.",
+   "j": "British Food Journal"
+  },
+  {
+   "doi": "10.1007/s13165-016-0155-5",
+   "key": "refs1316501601555",
+   "y": 2017,
+   "t": "Factors influencing extent of traceability along organic fresh produce value chains: case of kale in Nairobi, Kenya",
+   "au": "Gichure et al.",
+   "j": "Organic Agriculture"
+  }
+ ],
+ "contracts_transactions": [
+  {
+   "doi": "10.1073/pnas.1909501116",
+   "key": "ref:pnastransactions",
+   "y": 2019,
+   "t": "Smallholder farmers and contract farming in developing countries",
+   "au": "Meemken et al.",
+   "j": "Proceedings of the National Academy of Sciences"
+  },
+  {
+   "doi": "10.1111/1467-8489.12462",
+   "key": "ref1467848912462",
+   "y": 2021,
+   "t": "Contract farming, contract design and smallholder livelihoods*",
+   "au": "Ruml et al.",
+   "j": "Australian Journal of Agricultural and Resource Economics"
+  },
+  {
+   "doi": "10.57054/ad.v49i4.5423",
+   "key": "refadv49i45423",
+   "y": 2026,
+   "t": "3 - Contract Farming and Multidimensional Poverty in Low-Income Countries: An Analysis of Smallholder Farmers",
+   "au": "Meister et al.",
+   "j": "Africa Development"
+  },
+  {
+   "doi": "10.1111/agec.12012",
+   "key": "ref:agec2013quality",
+   "y": 2013,
+   "t": "Contract farming and smallholder incentives to produce high quality: experimental evidence from the Vietnamese dairy sector",
+   "au": "Saenger et al.",
+   "j": "Agricultural Economics"
+  },
+  {
+   "doi": "10.31413/nat.v12i3.17477",
+   "key": "refnatv12i317477",
+   "y": 2024,
+   "t": "IMPACT OF CONTRACT FARMING ON SMALLHOLDER FARMERS\u2019 INCOME AND FOOD SECURITY IN MOZAMBIQUE. A REVIEW",
+   "au": "Ponguane",
+   "j": "Nativa"
+  },
+  {
+   "doi": "10.18697/ajfand.120.22745",
+   "key": "refajfand12022745",
+   "y": 2023,
+   "t": "Impact of contract farming on the income of smallholder dairy farmers from Nyagatare district in the Eastern Province of Rwanda",
+   "au": "Ntaganira et al.",
+   "j": "African Journal of Food, Agriculture, Nutrition and Development"
+  },
+  {
+   "doi": "10.3389/fsufs.2023.1179423",
+   "key": "reffsufs20231179423",
+   "y": 2023,
+   "t": "Can contract farming improve farmers\u2019 technical efficiency and income? Evidence from beef cattle farmers in China",
+   "au": "Liang et al.",
+   "j": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.33423/jabe.v22i6.3082",
+   "key": "refjabev22i63082",
+   "y": 2020,
+   "t": "Drivers of Transformations in Smallholder Indigenous Vegetable Value Chains in Western Kenya: Evolution of Contract Farming",
+   "au": "Alulu et al.",
+   "j": "Journal of Applied Business and Economics"
+  },
+  {
+   "doi": "10.9734/ajaees/2021/v39i1130785",
+   "key": "refajaees2021v39i1130785",
+   "y": 2021,
+   "t": "Factors Influencing Participation of Farmer in Contract Farming in Narsingdi District of Bangladesh",
+   "au": "Taslim et al.",
+   "j": "Asian Journal of Agricultural Extension, Economics &amp; Sociology"
+  },
+  {
+   "doi": "10.9734/jeai/2025/v47i83674",
+   "key": "refjeai2025v47i83674",
+   "y": 2025,
+   "t": "Contract Farming and Its Economics Implications for Small and Marginal Farmers: A Critical Review of Policy and Practices",
+   "au": "Singh et al.",
+   "j": "Journal of Experimental Agriculture International"
+  },
+  {
+   "doi": "10.1111/agec.12606",
+   "key": "refagec12606",
+   "y": 2021,
+   "t": "New evidence regarding the effects of contract farming on agricultural labor use",
+   "au": "Ruml et al.",
+   "j": "Agricultural Economics"
+  },
+  {
+   "doi": "10.38140/sjch.v48i1.6979",
+   "key": "refsjchv48i16979",
+   "y": 2023,
+   "t": "\\\"A Fractious Lot\u201d: Farmer and Arda Relations in the Rusitu Dairy Farming Contract Scheme in Zimbabwe, From c.1985 to 1997",
+   "au": "Garwi",
+   "j": "Southern Journal for Contemporary History"
+  },
+  {
+   "doi": "10.11648/j.ajaf.20241205.15",
+   "key": "refjajaf2024120515",
+   "y": 2024,
+   "t": "Contract Farming in Low and Lower-Middle-Income Countries: Using Meta-Analysis and Factor Analysis",
+   "au": "Abreham et al.",
+   "j": "American Journal of Agriculture and Forestry"
+  },
+  {
+   "doi": "10.1111/1477-9552.12646",
+   "key": "ref1477955212646",
+   "y": 2025,
+   "t": "Double Moral Hazard in Contract Farming: An Experimental Analysis",
+   "au": "Karakostas et al.",
+   "j": "Journal of Agricultural Economics"
+  },
+  {
+   "doi": "10.1186/s40066-026-00614-y",
+   "key": "refs4006602600614y",
+   "y": 2026,
+   "t": "Do contract farming arrangements in staple chains improve farmers\u2019 welfare?: New insights from Senegal",
+   "au": "Ndip et al.",
+   "j": "Agriculture &amp; Food Security"
+  },
+  {
+   "doi": "10.47030/tadj.v5i2.1039",
+   "key": "reftadjv5i21039",
+   "y": 2025,
+   "t": "Integration of Digital Finance, Contract Farming, and Supply Chain Finance: Empirical Evidence from Smallholder Oil Palm Farmers in West Kalimantan",
+   "au": "Denashurya et al.",
+   "j": "Tarjih : Agribusiness Development Journal"
+  },
+  {
+   "doi": "10.5539/jsd.v9n2p230",
+   "key": "refjsdv9n2p230",
+   "y": 2016,
+   "t": "Determinants of Smallholder Farmers\u2019 Participation in Zambian Dairy Sector\u2019s Interlocked Contractual Arrangements",
+   "au": "Kiwanuka et al.",
+   "j": "Journal of Sustainable Development"
+  },
+  {
+   "doi": "10.36956/rwae.v7i2.2735",
+   "key": "refrwaev7i22735",
+   "y": 2026,
+   "t": "The Role of Mobile Technology Adoption in Developing Sustainable Agricultural Marketing Efficiency and Reducing Transaction Costs Among Smallholder Farmers",
+   "au": "Ali et al.",
+   "j": "Research on World Agricultural Economy"
+  },
+  {
+   "doi": "10.13189/ujm.2016.041005",
+   "key": "refujm2016041005",
+   "y": 2016,
+   "t": "Marketing Strategies and Market Performance of M-Sente a Mobile Money Product of Uganda Telecom Ltd.",
+   "au": "Waiswa et al.",
+   "j": "Universal Journal of Management"
+  },
+  {
+   "doi": "10.1080/09614524.2020.1789068",
+   "key": "ref0961452420201789068",
+   "y": 2020,
+   "t": "Do transaction costs influence smallholder rubber farmers\u2019 choice of selling outlets? Evidence from Liberia",
+   "au": "Mulbah et al.",
+   "j": "Development in Practice"
+  },
+  {
+   "doi": "10.1016/j.worlddev.2011.09.006",
+   "key": "ref:worlddev2011contracts",
+   "y": 2011,
+   "t": "Smallholder Participation in Contract Farming: Comparative Evidence from Five Countries",
+   "au": "Barrett et al.",
+   "j": "World Development"
+  },
+  {
+   "doi": "10.1016/j.foodpol.2013.01.002",
+   "key": "ref:foodpol2013contract",
+   "y": 2013,
+   "t": "Contract farming configuration: Smallholders\u2019 preferences for contract design attributes",
+   "au": "Abebe et al.",
+   "j": "Food Policy"
+  },
+  {
+   "doi": "10.1016/j.worlddev.2017.11.015",
+   "key": "refjworlddev201711015",
+   "y": 2017,
+   "t": "Contract farming for improving smallholder incomes: What can we learn from effectiveness studies?",
+   "au": "Ton et al.",
+   "j": "World Development"
+  },
+  {
+   "doi": "10.1007/s10113-023-02151-x",
+   "key": "refs1011302302151x",
+   "y": 2023,
+   "t": "Contract farming and smallholder farmers\u2019 resilience to climate change and variability in northern Ghana",
+   "au": "Dapilah",
+   "j": "Regional Environmental Change"
+  },
+  {
+   "doi": "10.1016/j.wdp.2026.100799",
+   "key": "refjwdp2026100799",
+   "y": 2026,
+   "t": "Contract farming through cooperatives and smallholder satisfaction: Evidence from Malawi",
+   "au": "Mugwagwa et al.",
+   "j": "World Development Perspectives"
+  },
+  {
+   "doi": "10.25518/2295-8010.1257",
+   "key": "ref229580101257",
+   "y": 2017,
+   "t": "Contract Farming Preferences of Smallholder Rice Producers in Benin: A Stated Choice Model Using Mixed Logit Erodibility",
+   "au": "Arouna et al.",
+   "j": ""
+  },
+  {
+   "doi": "10.1007/s44279-024-00097-0",
+   "key": "refs44279024000970",
+   "y": 2024,
+   "t": "Farmer\u2019s literacy and contract farming participation in Tanzania\u2019s cash crops agriculture: application of human capital theory",
+   "au": "Dogeje et al.",
+   "j": "Discover Agriculture"
+  },
+  {
+   "doi": "10.1007/s10668-025-06720-4",
+   "key": "refs10668025067204",
+   "y": 2025,
+   "t": "High-value farm product transformation in contract marketing: evidence from smallholder farmers in central Ethiopia",
+   "au": "Hailu et al.",
+   "j": "Environment, Development and Sustainability"
+  },
+  {
+   "doi": "10.1111/agec.12360",
+   "key": "ref:agec2022mobilemoney",
+   "y": 2017,
+   "t": "Mobile Money, Agricultural Marketing, and Off-Farm Income in Uganda",
+   "au": "Sekabira et al.",
+   "j": "Agricultural Economics"
+  }
+ ],
+ "cooperatives_records": [
+  {
+   "doi": "10.13057/asianjagric/g060205",
+   "key": "refasianjagricg060205",
+   "y": 2022,
+   "t": "Factors influencing smallholder cardava banana farmers\u2019 participation in collective marketing in Southern Philippines",
+   "au": "OREJUDOS et al.",
+   "j": "Asian Journal of Agriculture"
+  },
+  {
+   "doi": "10.46676/ij-fanres.v5i1.165",
+   "key": "refijfanresv5i1165",
+   "y": 2024,
+   "t": "Factors Influencing Smallholder Bean Producer\u2019s Participation in Collective Marketing in Kawambwa, Luwingu and Senga Hill Districts of Zambia",
+   "au": "Chikuta et al.",
+   "j": "International Journal on Food, Agriculture and Natural Resources"
+  },
+  {
+   "doi": "10.55041/ijsrem53216",
+   "key": "refijsrem53216",
+   "y": 2025,
+   "t": "The Role of Farmer Producer Organizations (FPOs) in Bargaining for Better Credit Terms and Market Access: A Comprehensive Review",
+   "au": "Gupta",
+   "j": "INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT"
+  },
+  {
+   "doi": "10.1108/ijse-09-2015-0253",
+   "key": "refijse0920150253",
+   "y": 2017,
+   "t": "Measuring trust and commitment in collective actions: Evidence from farmers\u2019 marketing organizations in rural Ethiopia",
+   "au": "Tadesse et al.",
+   "j": "International Journal of Social Economics"
+  },
+  {
+   "doi": "10.3389/fsufs.2025.1607329",
+   "key": "reffsufs20251607329",
+   "y": 2025,
+   "t": "Collective action under risk and uncertainty: assessing impacts on smallholder farmers' income and food security in Malawi",
+   "au": "Suh et al.",
+   "j": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.20525/ijrbs.v15i4.4536",
+   "key": "refijrbsv15i44536",
+   "y": 2026,
+   "t": "The role of cooperative membership in improving global value chain participation among smallholder maize farmers in the Eastern Cape, South Africa",
+   "au": "Madini et al.",
+   "j": "International Journal of Research in Business and Social Science (2147- 4478)"
+  },
+  {
+   "doi": "10.9734/cjast/2020/v39i2230850",
+   "key": "refcjast2020v39i2230850",
+   "y": 2020,
+   "t": "Critical Review on Cooperative Societies in Agricultural Development in India",
+   "au": "Sahoo et al.",
+   "j": "Current Journal of Applied Science and Technology"
+  },
+  {
+   "doi": "10.35410/ijaeb.2022.5782",
+   "key": "refijaeb20225782",
+   "y": 2022,
+   "t": "CHALLENGES AND OPPORTUNITIES OF AGRICULTURAL COOPERATIVES IN COFFEE PRODUCTION AND MARKETING IN BUSHENYI AND SHEEMA DISTRICTS IN UGANDA",
+   "au": "Katwesigye et al.",
+   "j": "International Journal of Agriculture, Environment and Bioresearch"
+  },
+  {
+   "doi": "10.1108/iimtjm-03-2025-0012",
+   "key": "refiimtjm0320250012",
+   "y": 2026,
+   "t": "Enhancing the financial sustainability of agricultural marketing cooperative societies (AMCOS) in Tanzania: lessons from longitudinal financial data",
+   "au": "Makwani et al.",
+   "j": "IIMT Journal of Management"
+  },
+  {
+   "doi": "10.56741/jmsd.v4i03.1225",
+   "key": "refjmsdv4i031225",
+   "y": 2025,
+   "t": "Institutional Challenges Constraining the Performance of Agricultural Marketing Cooperative Societies (AMCOs) amid Climate Change: Insights from Coffee Farming in Nyasa District",
+   "au": "Ndunguru et al.",
+   "j": "Journal of Management Studies and Development"
+  },
+  {
+   "doi": "10.9734/ajaees/2026/v44i113052",
+   "key": "refajaees2026v44i113052",
+   "y": 2026,
+   "t": "Farmer Organisations in the Digital Economy: Platforms, Market Linkages, Advisory Services and Collective Bargaining",
+   "au": "Meena et al.",
+   "j": "Asian Journal of Agricultural Extension, Economics &amp; Sociology"
+  },
+  {
+   "doi": "10.9734/jsrr/2026/v32i64263",
+   "key": "refjsrr2026v32i64263",
+   "y": 2026,
+   "t": "Farmer Producer Organisations and Rural Market Power: A Review of Economic and Extension Perspectives",
+   "au": "Sardar et al.",
+   "j": "Journal of Scientific Research and Reports"
+  },
+  {
+   "doi": "10.4314/jsasa.v58i1.6",
+   "key": "refjsasav58i16",
+   "y": 2025,
+   "t": "Record-keeping on smallholder maize farmers\u2019 welfare in Ruvuma region, Tanzania",
+   "au": "Kemirembe et al.",
+   "j": "Journal of the South African Society of Archivists"
+  },
+  {
+   "doi": "10.9734/ajaees/2026/v44i42924",
+   "key": "refajaees2026v44i42924",
+   "y": 2026,
+   "t": "The Role of Farm Record\u2011keeping in Linking Agricultural Training to Agripreneurship Development: Evidence from Smallholder Farmers in Cameroon\u2019s North\u2011West Region",
+   "au": "Ntoh et al.",
+   "j": "Asian Journal of Agricultural Extension, Economics &amp; Sociology"
+  },
+  {
+   "doi": "10.3389/fsufs.2026.1644827",
+   "key": "reffsufs20261644827",
+   "y": 2026,
+   "t": "Assessing the determinants and impact of financial record-keeping among smallholder vegetable farmers in the Eastern Cape Province: an empirical study",
+   "au": "Mdoda et al.",
+   "j": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.1177/0266666919879728",
+   "key": "ref0266666919879728",
+   "y": 2020,
+   "t": "The role of record keeping and maintenance in enhancing decision making among smallholder dairy farmers in Gitugi Ward in Murang\u2019a County, Kenya",
+   "au": "Gichohi",
+   "j": "Information Development"
+  },
+  {
+   "doi": "10.24203/ajafs.v11i2.7208",
+   "key": "refajafsv11i27208",
+   "y": 2023,
+   "t": "Statistical Farm Records: Drivers and Challenges Among Smallholder Rice Farmers in Ndop Plain, Cameroon",
+   "au": "Njingun et al.",
+   "j": "Asian Journal of Agriculture and Food Sciences"
+  },
+  {
+   "doi": "10.1007/s11250-024-04024-9",
+   "key": "refs11250024040249",
+   "y": 2024,
+   "t": "A review of on-farm recording tools for smallholder dairy farming in developing countries",
+   "au": "Resti et al.",
+   "j": "Tropical Animal Health and Production"
+  },
+  {
+   "doi": "10.5897/jdae2024.1408",
+   "key": "refjdae20241408",
+   "y": 2024,
+   "t": "Factors influencing poultry farmers behaviour on record keeping in Akwa Ibom State, Nigeria",
+   "au": "Otu et al.",
+   "j": "Journal of Development and Agricultural Economics"
+  },
+  {
+   "doi": "10.1016/j.wds.2024.100170",
+   "key": "refjwds2024100170",
+   "y": 2024,
+   "t": "Social capital enhances the resilience of agricultural cooperatives: Comparative case studies in the Mekong Delta, Vietnam",
+   "au": "Hua et al.",
+   "j": "World Development Sustainability"
+  },
+  {
+   "doi": "10.7176/jesd/11-9-01",
+   "key": "refjesd11901",
+   "y": 2020,
+   "t": "Determinants of Success and Coping Strategies of Collective Action in Ethiopia:- The Case of Agricultural Cooperatives",
+   "au": "Bati",
+   "j": "Journal of Economics and Sustainable Development"
+  },
+  {
+   "doi": "10.5897/ajbm2018.8517",
+   "key": "refajbm20188517",
+   "y": 2018,
+   "t": "Financing challenges of smallholder farmers: A study on members of agricultural cooperatives in Southwest Oromia Region, Ethiopia",
+   "au": "Deresse et al.",
+   "j": "African Journal of Business Management"
+  },
+  {
+   "doi": "10.2212/spr.2008.5.1",
+   "key": "refspr200851",
+   "y": 2008,
+   "t": "Challenges for smallholder market access: a review of literature on institutional arrangements in collective marketing",
+   "au": "Ton",
+   "j": "Stewart Postharvest Review"
+  },
+  {
+   "doi": "10.33899/magrj.2021.129721.1119",
+   "key": "refmagrj20211297211119",
+   "y": 2021,
+   "t": "ASSESSMENT OF FACTORS HINDERING MARKETING AMONG SMALLHOLDER VEGETABLE COOPERATIVE FARMERS IN POLOKWANE MUNICIPALITY, LIMPOPO PROVINCE, SOUTH AFRICA",
+   "au": "Oluwatayo et al.",
+   "j": "Mesopotamia Journal of Agriculture"
+  },
+  {
+   "doi": "10.1111/j.1541-1338.2010.00462.x",
+   "key": "ref:ajae2010collective",
+   "y": 2010,
+   "t": "Collective Action for Smallholder Market Access: Evidence and Implications for Africa",
+   "au": "Markelova et al.",
+   "j": "Review of Policy Research"
+  },
+  {
+   "doi": "10.1016/j.worlddev.2011.11.018",
+   "key": "ref:worlddev2011kenya",
+   "y": 2012,
+   "t": "Linking Smallholders to Markets: Determinants and Impacts of Farmer Collective Action in Kenya",
+   "au": "Fischer et al.",
+   "j": "World Development"
+  }
+ ],
+ "market_information": [
+  {
+   "doi": "10.4018/jictrda.2010040101",
+   "key": "ref:jictrda2010",
+   "y": 2010,
+   "t": "Effect of Access to Formal Market Information on Prices Received by Smallholder Farmers in Uganda",
+   "au": "Kiiza et al.",
+   "j": "International Journal of ICT Research and Development in Africa"
+  },
+  {
+   "doi": "10.1002/isd2.12097",
+   "key": "refisd212097",
+   "y": 2019,
+   "t": "Smallholder farmers' market participation and mobile phone\u2010based market information services in Lilongwe, Malawi",
+   "au": "Chikuni et al.",
+   "j": "THE ELECTRONIC JOURNAL OF INFORMATION SYSTEMS IN DEVELOPING COUNTRIES"
+  },
+  {
+   "doi": "10.65221/0049",
+   "key": "ref0049",
+   "y": 2025,
+   "t": "Market information needs and access barriers of smallholder orange farmers in Tanzania",
+   "au": "Mbedule et al.",
+   "j": "African Research Reports"
+  },
+  {
+   "doi": "10.1007/s43545-026-01514-5",
+   "key": "refs43545026015145",
+   "y": 2026,
+   "t": "Enhancing access to market information for multidimensional poverty reduction among smallholder tomato farmers in Nigeria",
+   "au": "Akinola et al.",
+   "j": "SN Social Sciences"
+  },
+  {
+   "doi": "10.3390/su10124441",
+   "key": "refsu10124441",
+   "y": 2018,
+   "t": "Analysis of the Factors Influencing Market Participation among Smallholder Rice Farmers in Magway Region, Central Dry Zone of Myanmar",
+   "au": "Kyaw et al.",
+   "j": "Sustainability"
+  },
+  {
+   "doi": "10.3390/su13095047",
+   "key": "refsu13095047",
+   "y": 2021,
+   "t": "Determinants of Rice Farmer Participation in the Direct Marketing Channel in Ghana",
+   "au": "Donkor et al.",
+   "j": "Sustainability"
+  },
+  {
+   "doi": "10.22434/ifamr2023.0065",
+   "key": "refifamr20230065",
+   "y": 2024,
+   "t": "Can digital technology promote market participation among smallholder farmers?",
+   "au": "Nwangwu et al.",
+   "j": "International Food and Agribusiness Management Review"
+  },
+  {
+   "doi": "10.3389/fsufs.2026.1858591",
+   "key": "reffsufs20261858591",
+   "y": 2026,
+   "t": "Determinants of market intelligence usage among smallholder potato Agri-enterprises in Kenya",
+   "au": "Kariuki et al.",
+   "j": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.59557/rpj.25.2.2023.61",
+   "key": "refrpj252202361",
+   "y": 2024,
+   "t": "Cost\u2013Benefit Efficiency and Factors for Marketing Channel Choices among Avocado Farmers in Rungwe District, Tanzania",
+   "au": "Nyamboga et al.",
+   "j": "Rural Planning Journal"
+  },
+  {
+   "doi": "10.52589/ajesd-qedgfk",
+   "key": "refajesdqedgfk",
+   "y": 2026,
+   "t": "Market Constraints and Commercialisation among Smallholder Farmers in Northern Ghana",
+   "au": "Iddrisu et al.",
+   "j": "African Journal of Economics and Sustainable Development"
+  },
+  {
+   "doi": "10.66363/managenex.002.02.0086",
+   "key": "refmanagenex002020086",
+   "y": 2025,
+   "t": "Market Access as a Service Delivery Model of Agricultural Extension for Smallholder Farmers in District Quetta, Balochistan, Pakistan",
+   "au": "Raza et al.",
+   "j": "ManageNex-Journal of Management Leadership, Innovation and Strategy"
+  },
+  {
+   "doi": "10.4018/jictrda.2012010103",
+   "key": "refjictrda2012010103",
+   "y": 2012,
+   "t": "Transformative Potential of Agricultural Mobile Market Information System in Tamilnadu, India: An Exploratory Study",
+   "au": "Priya et al.",
+   "j": "International Journal of ICT Research and Development in Africa"
+  },
+  {
+   "doi": "10.59557/rpj.1.1.2025.180",
+   "key": "refrpj112025180",
+   "y": 2025,
+   "t": "Can Mobile Phones Bridge the Information Gap? An Assessment of Mobile Phone Usage and Agricultural Market Information Access for Smallholder Farmers in Kasulu District, Tanzania",
+   "au": "Mabuga et al.",
+   "j": "Rural Planning Journal"
+  },
+  {
+   "doi": "10.23962/10539/26171",
+   "key": "ref1053926171",
+   "y": 2018,
+   "t": "Mobile Phone Use by Zimbabwean Smallholder Farmers: A Baseline Study",
+   "au": "Musungwini",
+   "j": "The African Journal of Information and Communication (AJIC)"
+  },
+  {
+   "doi": "10.1177/0266666910385556",
+   "key": "ref0266666910385556",
+   "y": 2010,
+   "t": "An agricultural market information service (AMIS) in Bangladesh: evaluating a mobile phone based e-service in a rural context",
+   "au": "Islam et al.",
+   "j": "Information Development"
+  },
+  {
+   "doi": "10.51867/ajernet.5.2.70",
+   "key": "refajernet5270",
+   "y": 2024,
+   "t": "Mobile Phone-Enabled Services Relevant for Accessing Agricultural Information by Smallholder Farmers in Bungoma County, Kenya",
+   "au": "Lusike et al.",
+   "j": "African Journal of Empirical Research"
+  },
+  {
+   "doi": "10.1108/techs-01-2023-0002",
+   "key": "reftechs0120230002",
+   "y": 2023,
+   "t": "Use of mobile phone technologies for accessing agricultural marketing information by grape smallholder farmers: a technological acceptance model (TAM) perspective",
+   "au": "Nyagango et al.",
+   "j": "Technological Sustainability"
+  },
+  {
+   "doi": "10.54156/cbe.bej.10.1.248",
+   "key": "refcbebej101248",
+   "y": 2021,
+   "t": "ICT AND MARKETING FOR AGRICULTURAL PRODUCTS: DETERMINANTS OF MOBILE PHONE USAGE TO SMALL SCALE ORANGE FARMERS IN TANZANIA",
+   "au": "Mazana et al.",
+   "j": "Business Education Journal"
+  },
+  {
+   "doi": "10.1002/j.1681-4835.2015.tb00492.x",
+   "key": "refj168148352015tb00492x",
+   "y": 2015,
+   "t": "Assessing the Role of Mobile Phones in Offering Price Information and Market Linkages: The Case of M\u2010Farm in Kenya",
+   "au": "Baum\u00fcller",
+   "j": "THE ELECTRONIC JOURNAL OF INFORMATION SYSTEMS IN DEVELOPING COUNTRIES"
+  },
+  {
+   "doi": "10.3390/su12020485",
+   "key": "refsu12020485",
+   "y": 2020,
+   "t": "The Revolution of Mobile Phone-Enabled Services for Agricultural Development (m-Agri Services) in Africa: The Challenges for Sustainability",
+   "au": "Emeana et al.",
+   "j": "Sustainability"
+  },
+  {
+   "doi": "10.17159/2413-3221/2025/v53n6a21616",
+   "key": "ref241332212025v53n6a21616",
+   "y": 2025,
+   "t": "Dialing into Agricultural Innovation Via Mobile Phones: Experiences of Smallholder Cocoa Farmers in Sekyere South, Ghana.",
+   "au": "Tham-Agyekum et al.",
+   "j": "South African Journal of Agricultural Extension (SAJAE)"
+  },
+  {
+   "doi": "10.4314/jpds.v17i1.20",
+   "key": "refjpdsv17i120",
+   "y": 2024,
+   "t": "Use of mobile phones for market accessibility and price transparency among smallholder farmers in Tanzania: A case of Mbarali District",
+   "au": "Mwakifwamba et al.",
+   "j": "Journal of Policy and Development Studies"
+  },
+  {
+   "doi": "10.3167/ame.2023.180107",
+   "key": "refame2023180107",
+   "y": 2023,
+   "t": "Mobile Phones, Farmers, and the Unsettling of Geertz's Moroccan Suq/Bazaar Economy",
+   "au": "Ilahiane",
+   "j": "Anthropology of the Middle East"
+  },
+  {
+   "doi": "10.17159/2413-3221/2023/v51n4a15337",
+   "key": "ref241332212023v51n4a15337",
+   "y": 2023,
+   "t": "Utilisation of Digital Technologies by Smallholder Farmers in South Africa",
+   "au": "Bontsa et al.",
+   "j": "South African Journal of Agricultural Extension (SAJAE)"
+  },
+  {
+   "doi": "10.29121/shodhkosh.v5.i4.2024.6093",
+   "key": "refshodhkoshv5i420246093",
+   "y": 2024,
+   "t": "ELECTRONIC NATIONAL AGRICULTURE MARKET (ENAM) AND ITS ROLE IN TRANSFORMING AGRICULTURAL MARKETING: A LITERATURE PERSPECTIVE",
+   "au": "Pawar et al.",
+   "j": "ShodhKosh: Journal of Visual and Performing Arts"
+  },
+  {
+   "doi": "10.3390/su16156496",
+   "key": "refsu16156496",
+   "y": 2024,
+   "t": "The Influence of E-Commerce Platforms on Sustainable Agriculture Practices among Smallholder Farmers in Sub-Saharan Africa",
+   "au": "Morepje et al.",
+   "j": "Sustainability"
+  },
+  {
+   "doi": "10.3390/land10030245",
+   "key": "refland10030245",
+   "y": 2021,
+   "t": "How Are Smallholder Farmers Involved in Digital Agriculture in Developing Countries: A Case Study from China",
+   "au": "Xie et al.",
+   "j": "Land"
+  },
+  {
+   "doi": "10.3390/info15120816",
+   "key": "refinfo15120816",
+   "y": 2024,
+   "t": "A Farmers\u2019 Digital Information System (FDIS) for Sustainable Agriculture Among Smallholder Farmers in Tanzania",
+   "au": "Mushi et al.",
+   "j": "Information"
+  },
+  {
+   "doi": "10.3389/fsufs.2026.1745276",
+   "key": "reffsufs20261745276",
+   "y": 2026,
+   "t": "Effects of digital platforms on improved market access and reduced food losses for emerging farmers in South Africa",
+   "au": "Sithole et al.",
+   "j": "Frontiers in Sustainable Food Systems"
+  },
+  {
+   "doi": "10.37745/gjar.2013/vol14n1118",
+   "key": "refgjar2013vol14n1118",
+   "y": 2026,
+   "t": "Infrastructure and Market Factors Influencing Implementation of Agri E-Commerce Platforms among Smallholder Potato Farmers in Kenya",
+   "au": "Livondo et al.",
+   "j": "Global Journal of Agricultural Research"
+  },
+  {
+   "doi": "10.56279/jgat.v46i1.387",
+   "key": "refjgatv46i1387",
+   "y": 2026,
+   "t": "Smallholder Farmers\u2019 Access and Use of Local and Global Markets on Avocado Commercialisation for Livelihood Enhancement in Mufindi District, Tanzania",
+   "au": "Mung\u2019ong\u2019o",
+   "j": "JOURNAL OF THE GEOGRAPHICAL ASSOCIATION OF TANZANIA"
+  },
+  {
+   "doi": "10.51244/ijrsi.2026.1303000065",
+   "key": "refijrsi20261303000065",
+   "y": 2026,
+   "t": "From Soil to Market: Enhancing Hill Farmer Incomes Through Digital Platforms",
+   "au": "Vatsa et al.",
+   "j": "International Journal of Research and Scientific Innovation"
+  },
+  {
+   "doi": "10.65755/jpa-20264701-124",
+   "key": "refjpa20264701124",
+   "y": 2026,
+   "t": "Empowering Smallholder Farmers in KP: Market Linkages, Challenges, Opportunities, and Strategic Interventions",
+   "au": "Tahir",
+   "j": "Journal of Pakistan Administration"
+  },
+  {
+   "doi": "10.70382/caijaat.v9i1.008",
+   "key": "refcaijaatv9i1008",
+   "y": 2025,
+   "t": "DIGITAL MARKETING AND MECHANIZED AGRICULTURE FOR SMALLHOLDER FARMERS IN SUB-SAHARAN AFRICA: BOOSTING ADOPTION AND SUSTAINABILITY",
+   "au": "AJIBOLA",
+   "j": "International Journal of Agriculture and Agricultural Technology"
+  },
+  {
+   "doi": "10.51867/ajernet.7.2.14",
+   "key": "refajernet7214",
+   "y": 2026,
+   "t": "Factors influencing the adoption of digital platforms for accessing agricultural marketing information in Mbarali District, Tanzania",
+   "au": "Nchimbi et al.",
+   "j": "African Journal of Empirical Research"
+  },
+  {
+   "doi": "10.1108/bl-03-2023-0075",
+   "key": "refbl0320230075",
+   "y": 2024,
+   "t": "ICT acceptance, language use and information culture as tools for enhancing information literacy within smallholder maize farmers in Uganda",
+   "au": "Lunkuse et al.",
+   "j": "The Bottom Line"
+  },
+  {
+   "doi": "10.4018/jictrda.2011010103",
+   "key": "refjictrda2011010103",
+   "y": 2011,
+   "t": "The Role of Market Information in Adoption of Agricultural Seed Technology in Rural Uganda",
+   "au": "Kiiza et al.",
+   "j": "International Journal of ICT Research and Development in Africa"
+  },
+  {
+   "doi": "10.1057/s41599-026-07065-7",
+   "key": "refs41599026070657",
+   "y": 2026,
+   "t": "Advancing rural e-commerce: examining farmers\u2019 behavioral intention toward e-commerce platforms in China",
+   "au": "Weng et al.",
+   "j": "Humanities and Social Sciences Communications"
+  },
+  {
+   "doi": "10.3390/agriculture14040518",
+   "key": "refagriculture14040518",
+   "y": 2024,
+   "t": "TAM-Based Study of Farmers\u2019 Live Streaming E-Commerce Adoption Intentions",
+   "au": "Chen et al.",
+   "j": "Agriculture"
+  },
+  {
+   "doi": "10.54097/y9jb8c54",
+   "key": "refy9jb8c54",
+   "y": 2026,
+   "t": "Empowering Smallholder Farmers in Jinchuan County: Personalized Marketing Through Rural E-Commerce Platforms",
+   "au": "Chen et al.",
+   "j": "Highlights in Business, Economics and Management"
+  },
+  {
+   "doi": "10.63313/ebm.9055",
+   "key": "refebm9055",
+   "y": 2025,
+   "t": "E-commerce in Agriculture: A Study on Adoption Intentions and Challenges for Farmers in Pakistan",
+   "au": "Raza et al.",
+   "j": "Economics &amp; Business Management"
+  },
+  {
+   "doi": "10.3390/agriculture10020044",
+   "key": "refagriculture10020044",
+   "y": 2020,
+   "t": "Adoption of ICT-Based Information Sources and Market Participation among Smallholder Livestock Farmers in South Africa",
+   "au": "Nwafor et al.",
+   "j": "Agriculture"
+  },
+  {
+   "doi": "10.1108/irjms-11-2022-0104",
+   "key": "refirjms1120220104",
+   "y": 2023,
+   "t": "I share because I care! Smallholder farmers\u2019 perceptions of the usefulness of word of mouth for their market participation decisions",
+   "au": "Ismail et al.",
+   "j": "IIM Ranchi Journal of Management Studies"
+  },
+  {
+   "doi": "10.9734/ajahr/2026/v13i2458",
+   "key": "refajahr2026v13i2458",
+   "y": 2026,
+   "t": "Smallholder Farmers' Participation in the Agricultural Market Systems in Rangpur District, Bangladesh: Challenges and Opportunities",
+   "au": "Islam et al.",
+   "j": "Asian Journal of Agricultural and Horticultural Research"
+  },
+  {
+   "doi": "10.37284/eajab.7.2.2452",
+   "key": "refeajab722452",
+   "y": 2024,
+   "t": "Barriers to Smallholder Farmers in Production and Marketing of Wheat in Karatu District, North Tanzania",
+   "au": "Tarimo et al.",
+   "j": "East African Journal of Agriculture and Biotechnology"
+  },
+  {
+   "doi": "10.1111/agec.12863",
+   "key": "refagec12863",
+   "y": 2024,
+   "t": "Liquidity constraints for variable inputs at planting time and the maize production and marketing decisions of smallholder farmers in Zambia",
+   "au": "Melkani et al.",
+   "j": "Agricultural Economics"
+  },
+  {
+   "doi": "10.3390/land14010054",
+   "key": "refland14010054",
+   "y": 2024,
+   "t": "Does Participation in Digital Supply and Marketing Promote Smallholder Farmers\u2019 Adoption of Green Agricultural Production Technologies?",
+   "au": "Li et al.",
+   "j": "Land"
+  },
+  {
+   "doi": "10.17159/2413-3221/2025/v53n2a17279",
+   "key": "ref241332212025v53n2a17279",
+   "y": 2025,
+   "t": "Factors Affecting Smallholder Farmers' Production and Marketing of Tomatoes (Solanum Lycopersicum L.) in North-Central Namibia",
+   "au": "Thomas et al.",
+   "j": "South African Journal of Agricultural Extension (SAJAE)"
+  },
+  {
+   "doi": "10.9734/jaeri/2026/v27i5789",
+   "key": "refjaeri2026v27i5789",
+   "y": 2026,
+   "t": "ICT Use in Agricultural Marketing among Farmers in Lagelu, Oyo State, Nigeria",
+   "au": "Oyedokun et al.",
+   "j": "Journal of Agriculture and Ecology Research International"
+  },
+  {
+   "doi": "10.56027/joasd.262023",
+   "key": "refjoasd262023",
+   "y": 2023,
+   "t": "The Contribution of Agricultural Marketing Co-operative Societies to Farmers\u2019 Livelihoods in Mvomero and Kilombero Districts, Tanzania",
+   "au": "RWELA",
+   "j": "JOURNAL OF OASIS AGRICULTURE AND SUSTAINABLE DEVELOPMENT"
+  },
+  {
+   "doi": "10.1257/app.2.3.46",
+   "key": "ref:aker2010",
+   "y": 2010,
+   "t": "Information from Markets Near and Far: Mobile Phones and Agricultural Markets in Niger",
+   "au": "Aker",
+   "j": "American Economic Journal: Applied Economics"
+  },
+  {
+   "doi": "10.1177/0266666912473765",
+   "key": "ref0266666912473765",
+   "y": 2013,
+   "t": "Preliminary insights into the influence of mobile phones in micro-trading activities of market women in Nigeria",
+   "au": "Boateng et al.",
+   "j": "Information Development"
+  },
+  {
+   "doi": "10.1177/2050157915619212",
+   "key": "ref2050157915619212",
+   "y": 2015,
+   "t": "Situated empowerment: Mobile phones practices among market women in Kampala",
+   "au": "Svensson et al.",
+   "j": "Mobile Media &amp; Communication"
+  },
+  {
+   "doi": "10.22541/au.168923930.09276704/v1",
+   "key": "refau16892393009276704v1",
+   "y": 2023,
+   "t": "Synthesising the Usability and Impact Evaluations of the Mobile Phones-Based Agricultural Market Information Services on the Rural Small-Scale Farmers in Developing Countries: A Systematic Literature Review",
+   "au": "Awanda et al.",
+   "j": ""
+  },
+  {
+   "doi": "10.53771/ijlsra.2023.4.1.0023",
+   "key": "refijlsra2023410023",
+   "y": 2023,
+   "t": "Effects of marketing information on coffee farmers and trader\u2019s performance in Kibinge sub county, Bukomasimbi district of Central Uganda",
+   "au": "Rugerinyange et al.",
+   "j": "International Journal of Life Science Research Archive"
+  },
+  {
+   "doi": "10.35877/soshum3623",
+   "key": "refsoshum3623",
+   "y": 2025,
+   "t": "Essential Electronic Marketing Skills Needed by Rural Farmers in Agrarian Communities for Alleviating Middlemen Profiteering",
+   "au": "Babalulu et al.",
+   "j": "ARRUS Journal of Social Sciences and Humanities"
+  },
+  {
+   "doi": "10.26524/jms.14.25",
+   "key": "refjms1425",
+   "y": 2024,
+   "t": "Analysis of the Current Marketing Channels among Small-Scale Coffee and Cashew Nut Farmers\u2019 Households in Tanzania: A Case of Selected Co-Operatives in Coffee and Cashew Nuts Farming Districts",
+   "au": "Kimaro et al.",
+   "j": "Journal of Management and Science"
+  },
+  {
+   "doi": "10.68598/mjet.1907",
+   "key": "refmjet1907",
+   "y": 2026,
+   "t": "The Role of ICT in Online Shopping and E-Commerce in Kampala, Uganda",
+   "au": "Abubaker et al.",
+   "j": "Metropolitan Journal of Engineering and Technology"
+  },
+  {
+   "doi": "10.36948/ijfmr.2024.v06i04.24956",
+   "key": "refijfmr2024v06i0424956",
+   "y": 2024,
+   "t": "Harnessing Ai for Socio-economic Equity in Uganda: Bridging the Digital Divide through Agricultural Innovation",
+   "au": "- et al.",
+   "j": "International Journal For Multidisciplinary Research"
+  },
+  {
+   "doi": "10.46545/aijas.v8i1.271",
+   "key": "refaijasv8i1271",
+   "y": 2023,
+   "t": "RICE FARMER'S USING MOBILE IN MARKETING OPERATIONS: AN ANALYTICAL STUDY IN THE SPECIFIC REGION OF BANGLADESH",
+   "au": "Shila et al.",
+   "j": "American International Journal of Agricultural Studies"
+  },
+  {
+   "doi": "10.17159/2413-3221/2016/v44n2a406",
+   "key": "ref241332212016v44n2a406",
+   "y": 2016,
+   "t": "Mobile phone use by small-scale farmers: a potential to transform production and marketing in Zimbabwe",
+   "au": "Masuka et al.",
+   "j": "South African Journal of Agricultural Extension (SAJAE)"
+  },
+  {
+   "doi": "10.21608/svuijas.2023.225742.1303",
+   "key": "refsvuijas20232257421303",
+   "y": 2023,
+   "t": "Reflections on promotion of digital payments among smallholder tea farmers in kanungu district",
+   "au": "Turyatemba et al.",
+   "j": "SVU-International Journal of Agricultural Sciences"
+  },
+  {
+   "doi": "10.17348/era.10.0.058-068",
+   "key": "refera100058068",
+   "y": 2012,
+   "t": "Adoption of agroforestry systems by farmers in Masaka district of Uganda",
+   "au": "Sebukyu et al.",
+   "j": "Ethnobotany Research and Applications"
+  },
+  {
+   "doi": "10.4238/m68x1n50",
+   "key": "refm68x1n50",
+   "y": 2026,
+   "t": "DIGITAL LITERACY AND TECHNOLOGY ADOPTION IN  AGRICULTURE: A SYSTEMATIC LITERATURE REVIEW",
+   "au": "P et al.",
+   "j": "Genetics and Molecular Research"
+  },
+  {
+   "doi": "10.3390/su18021138",
+   "key": "refsu18021138",
+   "y": 2026,
+   "t": "The Role of Digital Literacy in Agricultural Technology Adoption and Efficiency: A Systematic Literature Review",
+   "au": "Xu et al.",
+   "j": "Sustainability"
+  },
+  {
+   "doi": "10.1177/02666669221148694",
+   "key": "ref02666669221148694",
+   "y": 2023,
+   "t": "Correlates of smallholder poultry farmers extension and marketing information needs: Evidence from north-eastern South Africa",
+   "au": "Masephula et al.",
+   "j": "Information Development"
+  },
+  {
+   "doi": "10.59953/paperasia.v42i4b.1309",
+   "key": "refpaperasiav42i4b1309",
+   "y": 2026,
+   "t": "Determinants of digital technology adoption among small ruminant farmers in Terengganu, Malaysia",
+   "au": "Mazlan et al.",
+   "j": "PaperASIA"
+  },
+  {
+   "doi": "10.24925/turjaf.v13i4.907-913.7295",
+   "key": "refturjafv13i49079137295",
+   "y": 2025,
+   "t": "Farmers\u2019 Perspectives on Agricultural Marketing Information in Developing Countries: The Case of Tanzania",
+   "au": "Maleko et al.",
+   "j": "Turkish Journal of Agriculture - Food Science and Technology"
+  },
+  {
+   "doi": "10.59413/ajocs/v7.i4.11",
+   "key": "refajocsv7i411",
+   "y": 2026,
+   "t": "Determining the Factors Affecting Goat Marketing Systems among Smallholder Farmers in Chirundu District of Zambia",
+   "au": "Samba et al.",
+   "j": "African Journal of Commercial Studies"
+  },
+  {
+   "doi": "10.22434/ifamr.1213",
+   "key": "refifamr1213",
+   "y": 2026,
+   "t": "Tea marketing channels in developing countries: does informal marketing impact household income resilience in Kenya?",
+   "au": "Kipkogei et al.",
+   "j": "International Food and Agribusiness Management Review"
+  },
+  {
+   "doi": "10.20525/ijrbs.v12i5.2696",
+   "key": "refijrbsv12i52696",
+   "y": 2023,
+   "t": "The contribution of cassava production and marketing on smallholder farmers\u2019 livelihood in Dodoma Region, Tanzania",
+   "au": "Mashenene et al.",
+   "j": "International Journal of Research in Business and Social Science (2147- 4478)"
+  },
+  {
+   "doi": "10.1007/s44279-025-00312-6",
+   "key": "refs44279025003126",
+   "y": 2025,
+   "t": "Does entrepreneurial orientation influence formal milk market participation? Evidence from smallholder dairy farmers in central Kenya",
+   "au": "Chelang\u2019a et al.",
+   "j": "Discover Agriculture"
+  },
+  {
+   "doi": "10.5296/ber.v13i4.21492",
+   "key": "refberv13i421492",
+   "y": 2023,
+   "t": "Smallholder Vegetable Farmers\u2019 Choice of Agricultural Marketing Channels in Maekel Region, Eritrea",
+   "au": "Teame et al.",
+   "j": "Business and Economic Research"
+  },
+  {
+   "doi": "10.18697/ajfand.129.23595",
+   "key": "refajfand12923595",
+   "y": 2024,
+   "t": "Postharvest practices and loss determinants for interventions among smallholder potato farmers in Tiyo district, Arsi zone, Ethiopia",
+   "au": "Yimenu et al.",
+   "j": "African Journal of Food, Agriculture, Nutrition and Development"
+  },
+  {
+   "doi": "10.18697/ajfand.129.23970",
+   "key": "refajfand12923970",
+   "y": 2024,
+   "t": "Production, postharvest practice, marketing and challenges of smallholder vegetable producers in Tanzania",
+   "au": "Makule et al.",
+   "j": "African Journal of Food, Agriculture, Nutrition and Development"
+  },
+  {
+   "doi": "10.33003/fjs-2026-1008-5267",
+   "key": "reffjs202610085267",
+   "y": 2026,
+   "t": "BRIDGING MARKET GAPS: A WEB-BASED E-COMMERCE SYSTEM FOR EMPOWERING SMALLHOLDER FARMERS IN NIGERIA",
+   "au": "Anifowose et al.",
+   "j": "FUDMA JOURNAL OF SCIENCES"
+  },
+  {
+   "doi": "10.37425/adz4kr24",
+   "key": "refadz4kr24",
+   "y": 2026,
+   "t": "Pepper (Piper nigrum L.) harvest and postharvest handling practices used by smallholder farmers in Morogoro district, Tanzania",
+   "au": "Christian et al.",
+   "j": "East African Journal of Science, Technology and Innovation"
+  },
+  {
+   "doi": "10.1684/agr.2014.0708",
+   "key": "ref:agro2014",
+   "y": 2014,
+   "t": "Making market information services work better for the poor in Uganda",
+   "au": "Ferris et al.",
+   "j": "Cahiers Agricultures"
+  },
+  {
+   "doi": "10.9734/ajravs/2025/v8i2344",
+   "key": "refajravs2025v8i2344",
+   "y": 2025,
+   "t": "Access to Market Information for Smallholder Indigenous Chicken Farmers Improvement in Misungwi District, Mwanza Region, Tanzania",
+   "au": "Kikoti et al.",
+   "j": "Asian Journal of Research in Animal and Veterinary Sciences"
+  },
+  {
+   "doi": "10.9734/ajravs/2026/v9i1392",
+   "key": "refajravs2026v9i1392",
+   "y": 2026,
+   "t": "Market Information Access as a Driver of Economic Sustainability among Smallholder Goat Farmers in the Goat Value Chain of Misungwi District, Tanzania",
+   "au": "Rwiza et al.",
+   "j": "Asian Journal of Research in Animal and Veterinary Sciences"
+  },
+  {
+   "doi": "10.1016/j.foodpol.2018.10.008",
+   "key": "refjfoodpol201810008",
+   "y": 2018,
+   "t": "Farmers\u2019 choice of market channels and producer prices in India: Role of transportation and communication networks",
+   "au": "Negi et al.",
+   "j": "Food Policy"
+  },
+  {
+   "doi": "10.1080/23311932.2023.2191850",
+   "key": "ref2331193220232191850",
+   "y": 2023,
+   "t": "Determinants of maize farmers market participation in Southern Ethiopia: Emphasis on demographic, socioeconomic and institutional factors",
+   "au": "Tafesse et al.",
+   "j": "Cogent Food &amp; Agriculture"
+  },
+  {
+   "doi": "10.1080/20421338.2020.1844854",
+   "key": "ref2042133820201844854",
+   "y": 2021,
+   "t": "Commercialization level and determinants of market participation of smallholder wheat farmers in northern Ethiopia",
+   "au": "Abate et al.",
+   "j": "African Journal of Science, Technology, Innovation and Development"
+  },
+  {
+   "doi": "10.7176/jesd/11-10-17",
+   "key": "refjesd111017",
+   "y": 2020,
+   "t": "Determinants of Smallholder Maize Farmers\u2019 Choice of Selling Point: A Case of Kwanza District, Trans-Nzoia County, Kenya",
+   "au": "Macharia et al.",
+   "j": "Journal of Economics and Sustainable Development"
+  },
+  {
+   "doi": "10.11648/j.ijae.20160102.14",
+   "key": "refjijae2016010214",
+   "y": 2016,
+   "t": "Determinants of Smallholder Farmers Participation Decision in Potato Market in Kofele District, Oromia Region, Ethiopia",
+   "au": "Ahmed et al.",
+   "j": ""
+  },
+  {
+   "doi": "10.1080/00036846.2018.1490693",
+   "key": "ref0003684620181490693",
+   "y": 2018,
+   "t": "Identification of strategies to improve goat marketing in the lowlands of Ethiopia: a hedonic price analysis",
+   "au": "Yitayew et al.",
+   "j": "Applied Economics"
+  },
+  {
+   "doi": "10.21776/ub.agrise.2020.020.2.8",
+   "key": "refubagrise202002028",
+   "y": 2020,
+   "t": "ANALYSIS OF ANCHOTE (Coccinia Abyssinica (Lam.) Cogn) MARKETING IN GIMBI DISTRICT, OROMIA REGIONAL STATE, ETHIOPIA",
+   "au": "Negasa et al.",
+   "j": "Agricultural Social Economic Journal"
+  },
+  {
+   "doi": "10.1016/j.heliyon.2022.e09142",
+   "key": "refjheliyon2022e09142",
+   "y": 2022,
+   "t": "Value chain analysis of potato in Farta District of South Gondar Zone, Amhara National Regional State of Ethiopia",
+   "au": "Wubet et al.",
+   "j": "Heliyon"
+  },
+  {
+   "doi": "10.1080/02681102.2015.1048184",
+   "key": "ref:wyche2015",
+   "y": 2015,
+   "t": "Why Don't Farmers Use Cell Phones to Access Market Prices? Technology Affordances and Barriers to Market Information Services Adoption in Rural Kenya",
+   "au": "Wyche et al.",
+   "j": "Information Technology for Development"
+  },
+  {
+   "doi": "10.1093/wber/lhu006",
+   "key": "refwberlhu006",
+   "y": 2014,
+   "t": "Mobile Phone Coverage and Producer Markets: Evidence from West Africa",
+   "au": "Aker et al.",
+   "j": "The World Bank Economic Review"
+  },
+  {
+   "doi": "10.1016/j.wdp.2020.100178",
+   "key": "refjwdp2020100178",
+   "y": 2020,
+   "t": "Determinants of the adoption of mobile phones for fruit marketing by Vietnamese farmers",
+   "au": "Hoang",
+   "j": "World Development Perspectives"
+  },
+  {
+   "doi": "10.1016/j.worlddev.2009.05.004",
+   "key": "ref:worlddev2009",
+   "y": 2009,
+   "t": "The Impact of Mobile Phone Coverage Expansion on Market Participation: Panel Data Evidence from Uganda",
+   "au": "Muto et al.",
+   "j": "World Development"
+  },
+  {
+   "doi": "10.1016/j.foodpol.2015.03.006",
+   "key": "ref:foodpol2015niger",
+   "y": 2015,
+   "t": "Can mobile phones improve agricultural outcomes? Evidence from a randomized experiment in Niger",
+   "au": "Aker et al.",
+   "j": "Food Policy"
+  },
+  {
+   "doi": "10.9790/487x-1901077782",
+   "key": "ref487x1901077782",
+   "y": 2017,
+   "t": "Application of Mobile Phone in Agricultural Marketing in Bangladesh",
+   "au": "Huq et al.",
+   "j": "IOSR Journal of Business and Management"
+  },
+  {
+   "doi": "10.1080/03031853.2021.1980410",
+   "key": "ref0303185320211980410",
+   "y": 2021,
+   "t": "Smallholder farmers\u2019 willingness to pay for access to agricultural market information in Tanzania",
+   "au": "Magesa et al.",
+   "j": "Agrekon"
+  },
+  {
+   "doi": "10.1080/23311886.2018.1505415",
+   "key": "ref2331188620181505415",
+   "y": 2018,
+   "t": "Socioeconomic drivers of mobile phone adoption for marketing among smallholder irrigation farmers in South Africa",
+   "au": "Sikundla et al.",
+   "j": "Cogent Social Sciences"
+  },
+  {
+   "doi": "10.5897/jaerd2020.1191",
+   "key": "refjaerd20201191",
+   "y": 2021,
+   "t": "Mobile phone technology for increasing banana productivity among smallholder farmers in Uganda",
+   "au": "William et al.",
+   "j": "Journal of Agricultural Extension and Rural Development"
+  },
+  {
+   "doi": "10.1080/23311932.2023.2273634",
+   "key": "ref2331193220232273634",
+   "y": 2023,
+   "t": "A review article on the impact and challenges of mobile phone usage on agricultural production in Africa",
+   "au": "Erlangga et al.",
+   "j": "Cogent Food &amp; Agriculture"
+  },
+  {
+   "doi": "10.35219/jards.2026.2.08",
+   "key": "refjards2026208",
+   "y": 2026,
+   "t": "Digital Marketplaces and E-Commerce Platforms for Rural Farmers in Limpopo Province, South Africa: Transforming Agricultural Value Chains and Rural Entrepreneurship",
+   "au": "Ngwepe et al.",
+   "j": "Journal of Agriculture and Rural Development Studies"
+  },
+  {
+   "doi": "10.1016/j.njas.2018.06.001",
+   "key": "refjnjas201806001",
+   "y": 2018,
+   "t": "Digital platforms for smallholder credit access: The mediation of trust for cooperation in maize value chain financing",
+   "au": "Agyekumhene et al.",
+   "j": "NJAS: Wageningen Journal of Life Sciences"
+  },
+  {
+   "doi": "10.1007/s44279-025-00184-w",
+   "key": "refs4427902500184w",
+   "y": 2025,
+   "t": "Determinants of market participation and its effect on profit margins among smallholder wheat producing farmers in Rwanda",
+   "au": "Claude et al.",
+   "j": "Discover Agriculture"
+  },
+  {
+   "doi": "10.33545/26648792.2026.v9.i3a.1012",
+   "key": "ref266487922026v9i3a1012",
+   "y": 2026,
+   "t": "Role of digital agricultural platforms in improving farmers\u2019 income and market accessibility in India",
+   "au": "Dubey",
+   "j": "International Journal of Research in Management"
+  },
+  {
+   "doi": "10.17306/j.jard.2024.00004r1",
+   "key": "refjjard202400004r1",
+   "y": 2024,
+   "t": "IMPACT OF ACCESS TO TRADITIONAL MARKET INFORMATION ON HOUSEHOLD COMMERCIALISATION AND FARM INCOME OF SMALLHOLDER COWPEA FARMERS",
+   "au": "Shehu et al.",
+   "j": "Journal of Agribusiness and Rural Development"
+  },
+  {
+   "doi": "10.1080/09718524.2025.2557649",
+   "key": "ref0971852420252557649",
+   "y": 2025,
+   "t": "Gender perspectives on mobile phone ownership and use: a case study of smallholder farmers in Uganda",
+   "au": "Mulungu",
+   "j": "Gender, Technology and Development"
+  },
+  {
+   "doi": "10.33545/26179210.2026.v9.i9.952",
+   "key": "ref261792102026v9i9952",
+   "y": 2026,
+   "t": "Agricultural value chains, market access, and income enhancement among smallholder farmers in the Himalayan region: An empirical analysis",
+   "au": "Kumar",
+   "j": "International Journal of Financial Management and Economics"
+  },
+  {
+   "doi": "10.5897/jdae12.081",
+   "key": "ref:jdae2012",
+   "y": 2012,
+   "t": "Determinants for adoption of information and communications technology (ICT)-based market information services by smallholder farmers and traders in Mayuge District, Uganda",
+   "au": "Sekabira et al.",
+   "j": ""
+  },
+  {
+   "doi": "10.1016/j.telpol.2012.01.001",
+   "key": "refjtelpol201201001",
+   "y": 2012,
+   "t": "ICT-based market information and adoption of agricultural seed technologies: Insights from Uganda",
+   "au": "Kiiza et al.",
+   "j": "Telecommunications Policy"
+  },
+  {
+   "doi": "10.33545/26180723.2023.v6.i2a.187",
+   "key": "ref261807232023v6i2a187",
+   "y": 2023,
+   "t": "Re-examining the factors influencing the adoption of ICT for agricultural information dissemination in Uganda (Rubanda, Mayuge districts, and Mbarara city)",
+   "au": "Byamukama et al.",
+   "j": "International Journal of Agriculture Extension and Social Development"
+  },
+  {
+   "doi": "10.20431/2454-8677.1001002",
+   "key": "ref245486771001002",
+   "y": 2025,
+   "t": "Leveraging ICT to Enable Value Addition and Comprehensive Value Chain Participation for Smallholder Farmers in Kigezi Region: A Case Study of Potato Growers",
+   "au": "Mpora et al.",
+   "j": "International Journal of Research in Sociology and Anthropology"
+  },
+  {
+   "doi": "10.12677/ecl.2025.1462069",
+   "key": "refecl20251462069",
+   "y": 2025,
+   "t": "The Impact of E-Commerce Platforms on the Market Access Capacity of Small-Scale Farmers",
+   "au": "\u674e",
+   "j": "E-Commerce Letters"
+  },
+  {
+   "doi": "10.25147/ijcsr.2017.001.1.140",
+   "key": "refijcsr20170011140",
+   "y": 2023,
+   "t": "Agricultural E-Commerce: A New Business Platform for Smallholders in Quirino Province",
+   "au": "Duldulao et al.",
+   "j": "International Journal of Computing Sciences Research"
+  },
+  {
+   "doi": "10.52783/eel.v15i2.2989",
+   "key": "refeelv15i22989",
+   "y": 2025,
+   "t": "Digitalization of agricultual products by e-commerce platforms in india",
+   "au": "Khan",
+   "j": "European Economic Letters"
+  },
+  {
+   "doi": "10.1016/j.inpa.2023.03.001",
+   "key": "refjinpa202303001",
+   "y": 2023,
+   "t": "Artificial intelligence solutions to reduce information asymmetry for Colombian cocoa small-scale farmers",
+   "au": "Pe\u00f1a et al.",
+   "j": "Information Processing in Agriculture"
+  },
+  {
+   "doi": "10.1016/j.worlddev.2014.06.011",
+   "key": "refjworlddev201406011",
+   "y": 2014,
+   "t": "Impact of Information and Communication Technology-Based Market Information Services on Smallholder Farm Input Use and Productivity: The Case of Kenya",
+   "au": "Ogutu et al.",
+   "j": "World Development"
+  },
+  {
+   "doi": "10.1016/j.jafr.2024.101286",
+   "key": "refjjafr2024101286",
+   "y": 2024,
+   "t": "Digitalisation in agriculture: A scoping review of technologies in practice, challenges, and opportunities for smallholder farmers in sub-saharan africa",
+   "au": "Choruma et al.",
+   "j": "Journal of Agriculture and Food Research"
+  },
+  {
+   "doi": "10.1016/j.heliyon.2023.e17039",
+   "key": "refjheliyon2023e17039",
+   "y": 2023,
+   "t": "Smallholder rice farmers profitability in Agricultural Marketing Co-operative Societies in Tanzania: A case of Mvomero and Mbarali districts",
+   "au": "Mauki et al.",
+   "j": "Heliyon"
+  },
+  {
+   "doi": "10.1080/10496505.2015.1110030",
+   "key": "ref1049650520151110030",
+   "y": 2016,
+   "t": "Challenges and Strategies for Improving the Agricultural Marketing Environment in Developing Countries: Evidence From Ghana",
+   "au": "Yankson et al.",
+   "j": "Journal of Agricultural &amp; Food Information"
+  },
+  {
+   "doi": "10.7176/jesd/17-3-01",
+   "key": "refjesd17301",
+   "y": 2026,
+   "t": "Drivers of Marketing Behaviour among Smallholder Vegetable Farmers in Ondo State, Nigeria",
+   "au": "Ale",
+   "j": "Journal of Economics and Sustainable Development"
+  },
+  {
+   "doi": "10.1080/14735903.2019.1591658",
+   "key": "ref1473590320191591658",
+   "y": 2019,
+   "t": "Constraints to the sustainability of a \u2018systematised\u2019 approach to livestock marketing amongst smallholder cattle producers in South Africa",
+   "au": "Gwiriri et al.",
+   "j": "International Journal of Agricultural Sustainability"
+  },
+  {
+   "doi": "10.1016/j.foodpol.2015.10.005",
+   "key": "ref:foodpol2015cambodia",
+   "y": 2015,
+   "t": "Mobile phones and market information: Evidence from rural Cambodia",
+   "au": "Shimamoto et al.",
+   "j": "Food Policy"
+  },
+  {
+   "doi": "10.1007/978-94-007-1201-0_7",
+   "key": "ref97894007120107",
+   "y": 2011,
+   "t": "Mobile Phone Coverage and Market Participation: The Case of Banana Marketing in Uganda",
+   "au": "Muto et al.",
+   "j": "Emerging Development of Agriculture in East Africa"
+  },
+  {
+   "doi": "10.4314/boje.v12i2",
+   "key": "refbojev12i2",
+   "y": 2014,
+   "t": "Credit Demand Amongst Farmers in Mukono District, Uganda",
+   "au": "Ssonko et al.",
+   "j": ""
+  }
+ ],
+ "digital_platforms": [
+  {
+   "doi": "10.31328/jsed.v5i1.3483",
+   "key": "refjsedv5i13483",
+   "y": 2022,
+   "t": "Assessing the determinants of agricultural commercialization and challenges confronting cassava farmers in Oyo State, Nigeria",
+   "au": "Otekunrin et al.",
+   "j": "Journal of Socioeconomics and Development"
+  }
+ ]
+}
